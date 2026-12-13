@@ -7,15 +7,12 @@
 #  - Zet tekst met een dubbele punt (:) erin tussen "aanhalingstekens".
 # ------------------------------------------------------------------
 
-# De naam van de organisatie. Deze staat ALLEEN hier en wordt overal
-# op de site automatisch ingevuld (logo, paginatitels, footer).
-naam: "Stillness and Strokes"
-
-# Een naam om uit te proberen (story 042). Alleen zichtbaar in Daan opzet 2;
-# de andere opzetten, het tabblad en zoekmachines houden "naam". Schrijf hem
-# zoals hij midden in een zin staat ("de ..."); aan het begin van een zin
-# krijgt hij vanzelf een hoofdletter. Leeg laten ("") zet de proef uit.
-proefnaam: "de StilteSmederij"
+# De naam van de organisatie (besloten 13 dec 2026, story 044). Deze staat
+# ALLEEN hier en wordt overal op de site automatisch ingevuld (logo,
+# paginatitels, voettekst, teksten). Schrijf hem zoals hij midden in een zin
+# staat ("de ..."): aan het begin van een zin en in het logo krijgt hij
+# vanzelf een hoofdletter, en na "Stichting" valt "de" weg.
+naam: "de StilteSmederij"
 
 # Het webadres van de site, zonder / aan het eind. Wordt gebruikt in de
 # agenda-bestanden (links terug naar de site). Pas aan bij een eigen domein.

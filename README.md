@@ -1,4 +1,4 @@
-# Stillness and Strokes: website
+# De StilteSmederij: website
 
 De website is gebouwd met [Eleventy](https://www.11ty.dev/). Eleventy maakt van
 templates en tekstbestanden een gewone website (HTML en CSS) die je overal
