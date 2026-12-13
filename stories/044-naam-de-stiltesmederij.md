@@ -1,6 +1,6 @@
 # 044 — De officiële naam: de StilteSmederij
 
-**Status:** Goedgekeurd (Daan, 13 dec 2026: "Graag met lidwoord zoals je voorstelt … Akkoord op de kleurcombinaties en het bouwen")
+**Status:** Gebouwd — ter review (goedgekeurd door Daan, 13 dec 2026)
 **Bron:** Daan, 13 dec 2026: de naam van de organisatie is officieel "de StilteSmederij"
 **Geldt voor:** alle vier de opzetten (de naam is inhoud)
 **Afhankelijk van:** 040 (icoon) en 043 (paginakop); deze branch bevat die twee, omdat hun pull requests (#22 en #25) nog open stonden
@@ -35,8 +35,15 @@ zodat **ik weet bij wie ik ben en de naam onthoud**.
 - Testen: Controle; daarna de live site in de ingebouwde browser
 
 ## Definition of Done
-- [ ] Alle acceptatiecriteria gehaald en per criterium gerapporteerd
-- [ ] Alleen bestanden binnen de scope gewijzigd
-- [ ] Geen echte persoonsgegevens, prijzen of data die niet bevestigd zijn
+- [x] Alle acceptatiecriteria gehaald en per criterium gerapporteerd
+- [x] Alleen bestanden binnen de scope gewijzigd
+- [x] Geen echte persoonsgegevens, prijzen of data die niet bevestigd zijn
 - [ ] Op mobiel en desktop gecontroleerd
-- [ ] Status bijgewerkt naar `Gebouwd — ter review`
+- [x] Status bijgewerkt naar `Gebouwd — ter review`
+
+## Testresultaat (13 dec 2026)
+| # | Resultaat |
+|---|---|
+| 1 | ✅ De workflow Controle (groen) controleert nu elke pagina op "Stillness and Strokes" (buiten het mailadres) en vond niets. In de code staat de oude naam alleen nog in het mailadres |
+| 2 | ✅ In de code: logo, voettekst, tabblad, deelkaart, agenda en zoekmachines via `naam("begin")` ("De StilteSmederij"); lopende tekst via `naam` ("de StilteSmederij"); stichtingsgegevens via `naam("stichting")` ("StilteSmederij"). Na het mergen bekijkt Claude de live site |
+| 3 | ✅ Controle groen; geen `style`-attributen of inline scripts toegevoegd |
