@@ -22,14 +22,14 @@ layout: layouts/base.njk
        schermlezers en zoekmachines staat de gewone tekst ernaast. #}
     <h1 class="hero__titel">
       <span class="sr-only">{{ site | naamHtml("begin") | safe }}</span>
-      <svg class="hero__naam" aria-hidden="true" focusable="false"><text x="50%" y="1em" text-anchor="middle">{{ site.naam }}</text></svg>
+      <svg class="hero__naam" aria-hidden="true" focusable="false"><text x="50%" y="1em" text-anchor="middle">{{ site | naam("begin") }}</text></svg>
     </h1>
     <svg class="hero__streek" viewBox="0 0 300 20" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path pathLength="1" d="M6 13c40-6 80-9 124-8 50 1 96 5 164-3"/></svg>
     <p class="hero__slogan">{{ home.hero.slogan }}</p>
     {#- Proef in Daan opzet 1 en 2 (story 039): een eigen kop en subtekst.
         In de andere opzetten verborgen (style.css, sectie 18). -#}
     {% if home.hero.proef %}
-    <p class="hero__proefkop">{% include "partials/icoon-smederij.njk" %}<span>{{ home.hero.proef.kop }}</span></p>
+    <p class="hero__proefkop">{% include "partials/icoon-smederij.njk" %}<span>{{ site | naam("begin") }}</span></p>
     <p class="hero__proeftekst">{{ home.hero.proef.subtekst }}</p>
     {% endif %}
     <a class="knop" href="/kalender/">{{ home.hero.knop }}</a>

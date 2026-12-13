@@ -1,5 +1,5 @@
 /* ==================================================================
-   Stillness and Strokes: stijlblad
+   Stijlblad van de site
    Opbouw:
    1. Design tokens (kleuren, lettertypes, ruimte), pas hier de huisstijl aan
    2. Basis
@@ -2395,16 +2395,7 @@ div.persoon-kaart__bio p:last-child {
 }
 
 
-/* ------------------------------------------------------------------
-   20. Proefnaam in Daan opzet 2 (story 042). De filter naamHtml zet de
-   echte naam en de proefnaam elk in een <span>; hier staat welke zichtbaar
-   is. display: none verbergt ook voor schermlezers.
-   ------------------------------------------------------------------ */
-[data-thema="zand"] .naam-echt,
-:root:not([data-thema="zand"]) .naam-proef {
-  display: none;
-}
-
+/* 20. (proefnaam) is weggehaald in story 044: de naam is besloten. */
 
 /* ------------------------------------------------------------------
    21. Daan opzet 1 en 2: paginakop in de bandkleur, Home rustiger

@@ -10,17 +10,17 @@ van elke sessie en houd je eraan. Werk de sectie "Voortgang" bij als een stap af
   met hun handen (schilderen, tekenen) en gebruiken dat als ingang om naar
   binnen te kijken en tot rust te komen.
 - Centraal thema: **"reis naar binnen"**.
-- Naam: **Stillness and Strokes**. ("Nest" was een werknaam en wordt niet meer gebruikt.)
-  Let op: dit is de oude naam; er wordt een nieuwe, Nederlandse naam gezocht.
-  Tot die vastligt blijft "Stillness and Strokes" in `site.yaml` staan.
-  In Daan opzet 2 staat als proef "de StilteSmederij" (veld `proefnaam` in
-  `site.yaml`, story 042). Zichtbare naam in templates en teksten daarom via
-  `{{ site | naamHtml | safe }}` (of `naamHtml("begin")` aan het begin van
-  een zin); in `<title>` en metagegevens `{{ site.naam }}`.
-  De naam staat op precies één plek, `src/_data/site.yaml` (veld `naam`), en
-  wordt in templates altijd gebruikt als `{{ site.naam }}`. Zet de naam nooit
-  rechtstreeks in een template, tekstbestand of CSS, zodat hij later met één
-  wijziging aan te passen is.
+- Naam: **de StilteSmederij** (besloten 13 dec 2026, story 044). Voorheen
+  "Stillness and Strokes" (en daarvoor de werknaam "Nest").
+  De naam staat op precies één plek, `src/_data/site.yaml` (veld `naam`),
+  geschreven zoals midden in een zin: "de StilteSmederij". Gebruik in
+  templates en teksten altijd de filter `naam`:
+  `{{ site | naam }}` midden in een zin, `{{ site | naam("begin") }}` aan het
+  begin van een zin, in het logo en in titels ("De StilteSmederij"), en
+  `{{ site | naam("stichting") }}` na "Stichting" ("StilteSmederij"). Zet de
+  naam nooit rechtstreeks in een template, tekstbestand of CSS.
+  Het mailadres blijft stillnessandstrokes@gmail.com tot er hosting en een
+  nieuw adres is (Daan, 13 dec 2026).
 
 ## Bronnen
 
@@ -109,7 +109,7 @@ US-01 t/m US-19). Daarin zijn deze punten besloten:
 Kies hier niet zelf een kant: benoem het in de user story onder "Open vragen"
 en gebruik tot die tijd placeholders.
 
-- **Naam en domein**: zie hierboven.
+- **Domein** (en een nieuw mailadres): later, samen met de hosting.
 - **Rechtsvorm** (stichting ja/nee): bepaalt of er echte KvK-, RSIN- en
   ANBI-gegevens op de site komen.
   Tot die tijd staan er gegenereerde voorbeeldgegevens in `stichting.yaml`
@@ -346,6 +346,7 @@ Extra stories (buiten het stappenplan):
 - [x] Story 041: Home rustiger (geen plakkend scrollen, ademblok en drie stappen weg, minder ruimte), geen bron onder de citaten, tweede versie van Daans bio in Daan opzet 2: ter review
 - [x] Story 042: "Over ons" en "Onze filosofie" samen als "Even kennismaken"; "Over ons" alleen kop van het uitklapmenu; proefnaam "de StilteSmederij" in Daan opzet 2: ter review
 - [x] Story 043: Daan opzet 1 en 2: paginakop in de bandkleur, "Even uit de drukte" links, retraitekaart in het midden, bio met "Lees verder"; prijs voorjaarsretraite € 650: ter review
+- [x] Story 044: de officiële naam "de StilteSmederij" overal op de site (alle opzetten); proefnaam weg; Controle meldt de oude naam: ter review (bevat ook 040 en 043)
 - [ ] Story 021: retraites "in voorbereiding": in de wacht (nog niet tonen; Daan, 3 nov 2026)
 
 ## Menu

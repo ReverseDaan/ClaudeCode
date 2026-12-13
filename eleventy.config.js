@@ -7,6 +7,7 @@ import {
   controleerRetraite, sorteerOpStart, komende, STATUSSEN,
   datumBereik, isoDatum, perMaand, prijsTekst, isVoorbij, personenMetCodes, icsBestand, aanmeldUrl,
   jsonLd, eventGegevens, organisatieGegevens,
+  naamVorm,
 } from "./lib/retraites.js";
 
 export default function (eleventyConfig) {
@@ -111,24 +112,18 @@ export default function (eleventyConfig) {
 
   // Agenda-bestand voor een retraite (zie src/agenda.njk)
   eleventyConfig.addFilter("icsBestand", (retraite, site) =>
-    icsBestand(retraite, { naam: site.naam, email: site.contact.email, adres: site.adres })
+    icsBestand(retraite, { naam: naamVorm(site, "begin"), email: site.contact.email, adres: site.adres })
   );
 
-  // De naam van de organisatie als tekst op de pagina (story 042). Staat er
-  // een proefnaam in site.yaml, dan komen beide namen in een <span>; de CSS
-  // (sectie 20) toont in Daan opzet 2 de proefnaam en elders de echte naam.
-  // {{ site | naamHtml | safe }}               midden in een zin
-  // {{ site | naamHtml("begin") | safe }}      begin van een zin, logo
-  // {{ site | naamHtml("stichting") | safe }}  na "Stichting", zonder "de"
-  // In <title> en metagegevens blijft {{ site.naam }} staan.
-  eleventyConfig.addFilter("naamHtml", (site, vorm) => {
-    const echt = site.naam;
-    let proef = site.proefnaam;
-    if (!proef) return echt;
-    if (vorm === "begin") proef = proef.charAt(0).toUpperCase() + proef.slice(1);
-    if (vorm === "stichting") proef = proef.replace(/^de\s+/i, "");
-    return `<span class="naam-echt">${echt}</span><span class="naam-proef">${proef}</span>`;
-  });
+  // De naam van de organisatie in de juiste vorm (story 044). In site.yaml
+  // staat hij zoals midden in een zin ("de StilteSmederij").
+  // {{ site | naam }}               midden in een zin: de StilteSmederij
+  // {{ site | naam("begin") }}      begin van een zin, logo, titel: De StilteSmederij
+  // {{ site | naam("stichting") }}  na "Stichting": StilteSmederij
+  // naamHtml is dezelfde filter onder de oude naam (story 042), zodat
+  // bestaande teksten met {{ site | naamHtml | safe }} blijven werken.
+  eleventyConfig.addFilter("naam", naamVorm);
+  eleventyConfig.addFilter("naamHtml", naamVorm);
 
   // Een tekst met alinea's (gescheiden door een nieuwe regel) als lijst,
   // zonder lege regels (story 043, bio met "Lees verder")
