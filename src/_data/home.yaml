@@ -6,7 +6,7 @@
 
 hero:
   # Korte zin onder de naam, bovenaan de pagina.
-  slogan: "Vertraag. Maak iets met je handen. Begin de reis naar binnen."
+  slogan: "Waar stilte, natuur en verbinding samenkomen tot een groter geheel"
   knop: "Bekijk de retraites"
   # Foto voor de achtergrond: de bestandsnaam in src/images/.
   # Zolang het bestand er niet is, zie je het getekende landschap.
@@ -18,17 +18,12 @@ hero:
   # Klein bijschrift onderin de foto. Leeg laten voor geen bijschrift.
   bijschrift: "Werk uit de retraite van 2025"
 
-  # Proef in Daan opzet 1 en 2 (story 039): de hero als gekleurde band met
-  # een kop, een subtekst en een fotocollage. Alleen zichtbaar in die twee
-  # opzetten; in Vincent opzet 1 en 2 staan de gewone naam en slogan.
-  # Als kop staat daar de naam uit site.yaml, met het icoon ervoor.
-  proef:
-    subtekst: "Waar stilte, natuur en verbinding samenkomen tot een groter geheel"
-    # De collage: bestandsnaam in src/images/, een kleinere versie (600 px)
-    # voor telefoons, en een korte beschrijving voor wie hem niet kan zien.
-    collage: "collage-editie-1.jpg"
-    collageKlein: "collage-editie-1-klein.jpg"
-    collageAlt: "Vijf foto's uit de retraite van 2025: een maaltijd aan een lange tafel in het bos, een ontbijt met een handgeschreven kaartje, geschilderde portretten op ezels, kaartjes met woorden van deelnemers, en twee mensen die samen een handpan bespelen."
+  # De fotocollage: bestandsnaam in src/images/, een kleinere versie (600 px)
+  # voor telefoons, en een korte beschrijving voor wie hem niet kan zien.
+  # Of je de collage of de grote foto ziet, hangt af van de opzet (stijl).
+  collage: "collage-editie-1.jpg"
+  collageKlein: "collage-editie-1-klein.jpg"
+  collageAlt: "Vijf foto's uit de retraite van 2025: een maaltijd aan een lange tafel in het bos, een ontbijt met een handgeschreven kaartje, geschilderde portretten op ezels, kaartjes met woorden van deelnemers, en twee mensen die samen een handpan bespelen."
 
 ervaringen:
   # Kop boven de ervaringen van deelnemers. De quotes zelf staan in
@@ -50,7 +45,7 @@ eerstvolgende:
   knop: "Vraag een plek aan"
   leeg: "Er staat op dit moment geen nieuwe retraite gepland."
   leegLink: "Laat het ons weten als je bericht wilt"
-  # Link onder de kaart (alleen in Daan opzet 1 en 2, story 043)
+  # Link onder de kaart
   kalenderLink: "Alle retraites in de kalender"
 
 routes:

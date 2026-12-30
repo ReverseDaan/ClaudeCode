@@ -63,12 +63,18 @@ opzet 2** (`zand`) zijn van Daan, **Vincent opzet 1** (`penseel`) en
 - Vraagt **Daan** om een wijziging aan de opmaak, dan komt die alleen in
   Daan opzet 1 en 2; vraagt **Vincent** erom, dan alleen in Vincent opzet 1
   en 2. Tenzij het verzoek expliciet iets anders zegt.
-- In `style.css` staat zo'n wijziging altijd onder het kenmerk van de
-  opzet (`[data-thema="bos"] …`, `[data-thema="zand"] …`, enz.). Regels
-  zonder `data-thema` zijn de gedeelde basis: die alleen wijzigen als het
-  verzoek zegt dat het voor alle stijlen is, of na een vraag.
-- Inhoud (teksten, data, pagina's, menu) en structuur (HTML, wat er op een
-  pagina staat) zijn gedeeld en gelden voor alle vier.
+- Elke opzet heeft een eigen bestand, `src/css/stijlen/<code>.css` (story
+  045). Elke regel daarin begint met `[data-thema="<code>"]`. `style.css` is
+  de gedeelde basis: die alleen wijzigen als het verzoek zegt dat het voor
+  alle stijlen is, of na een vraag.
+- **Een opzet verandert alleen de vormgeving** (Daan, 30 dec 2026). Teksten,
+  foto's, onderdelen, volgorde en menu zijn in alle opzetten gelijk. Maak dus
+  geen proeftekst of extra onderdeel voor één opzet: een voorstel voor andere
+  tekst geldt meteen voor alle vier, of wacht.
+- Uitzondering: onderdelen met `data-vorm` in de HTML (bovenaan Home: collage
+  of grote foto met bijschrift, icoon, penseelstreek). Die mag een opzet aan-
+  of uitzetten. Een nieuw `data-vorm` alleen na akkoord van Daan.
+- `lib/stijlcontrole.js` bewaakt dit en maakt de workflow Controle rood.
 - Is niet duidelijk wie de vraag stelt, of kan een opmaakwijziging niet
   zonder de gedeelde basis of de opzet van de ander te raken: eerst vragen.
 - Zet bij elke story bij "Bron" wie hem vraagt, en in de scope voor welke
@@ -217,7 +223,8 @@ claudecode/
 ├── eleventy.config.js      # Eleventy-configuratie
 ├── lib/
 │   ├── retraites.js        # controle en sortering van retraites (gebruikt in eleventy.config.js)
-│   └── controle.js         # controle van de gebouwde site (workflow Controle)
+│   ├── controle.js         # controle van de gebouwde site (workflow Controle)
+│   └── stijlcontrole.js    # verschillen de opzetten alleen in vormgeving? (workflow Controle)
 ├── .gitignore              # o.a. node_modules/ en _site/
 └── src/
     ├── _data/
@@ -245,7 +252,7 @@ claudecode/
     │       ├── interesselijst.njk  # "Houd me op de hoogte"
     │       ├── aanbod-individueel.njk # los aanbod uit aanbod.yaml (Ons aanbod)
     │       ├── routes.njk          # grote links naar andere pagina's (Over ons)
-    │       ├── icoon-smederij.njk  # icoon naast de proefkop (ook als src/images/icoon-smederij.svg)
+    │       ├── icoon-smederij.njk  # icoon naast de naam op Home (ook als src/images/icoon-smederij.svg)
     │       ├── aanmeldstappen.njk  # de drie stappen van het aanmelden
     │       ├── landschap.njk       # getekend landschap achter de hero (per stijl)
     │       ├── overgang-penseel.njk # het penseel bij een overgang (Penseel & papier)
@@ -256,14 +263,14 @@ claudecode/
     │   └── 2027-04-voorjaar.md     # de voorjaarsretraite 2027
     ├── css/
     │   ├── fonts.css       # lettertypes (eigen site, geen Google)
-    │   ├── fonts-themas.css # extra lettertypes voor de stijlwisselaar
-    │   └── style.css
+    │   ├── style.css       # gedeelde basis voor alle opzetten
+    │   └── stijlen/        # per opzet één bestand: bos, zand, penseel, ochtend
     ├── js/
     │   ├── vooraf.js       # draait in de <head>: js-class en onthouden thema
     │   ├── landschap.js    # Home: naam schrijven en diepte (stijl 3)
     │   ├── menu.js
     │   └── stijlwisselaar.js
-    ├── images/             # eigen foto's: deelkaart.jpg (+ bron .svg), persoon-daan.jpg, hero-retraite-2025.jpg (+ -klein), collage-editie-1.jpg (+ -klein), persoon-daan-2.jpg
+    ├── images/             # eigen foto's: deelkaart.jpg (+ bron .svg), hero-retraite-2025.jpg (+ -klein), collage-editie-1.jpg (+ -klein), persoon-daan-2.jpg
     ├── index.njk           # Home
     ├── over-ons/
     │   ├── kennismaken.md  # Even kennismaken (wie we zijn, waarom, hoe we werken)
@@ -347,6 +354,7 @@ Extra stories (buiten het stappenplan):
 - [x] Story 042: "Over ons" en "Onze filosofie" samen als "Even kennismaken"; "Over ons" alleen kop van het uitklapmenu; proefnaam "de StilteSmederij" in Daan opzet 2: ter review
 - [x] Story 043: Daan opzet 1 en 2: paginakop in de bandkleur, "Even uit de drukte" links, retraitekaart in het midden, bio met "Lees verder"; prijs voorjaarsretraite € 650: ter review
 - [x] Story 044: de officiële naam "de StilteSmederij" overal op de site (alle opzetten); proefnaam weg; Controle meldt de oude naam: ter review (bevat ook 040 en 043)
+- [x] Story 045: alle opzetten dezelfde teksten en onderdelen, per opzet een eigen stijlbestand, en een controle die dat bewaakt: ter review
 - [ ] Story 021: retraites "in voorbereiding": in de wacht (nog niet tonen; Daan, 3 nov 2026)
 
 ## Menu

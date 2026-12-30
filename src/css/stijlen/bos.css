@@ -1,0 +1,270 @@
+/* ==================================================================
+   Daan opzet 1 (Bos): fris, zeegroen met zacht geel
+
+   Alleen vormgeving. Elke regel begint met [data-thema="bos"], zodat
+   hij de andere opzetten niet raakt. Geen teksten, en geen onderdelen
+   verbergen of verplaatsen: dat ziet de controle (lib/stijlcontrole.js).
+   Alleen onderdelen met data-vorm in de HTML mag een opzet aan- of
+   uitzetten. De gedeelde basis staat in ../style.css.
+   ================================================================== */
+
+/* Kleuren, lettertypes en hoeken */
+[data-thema="bos"] {
+  --kleur-mos: #1f6b66;          /* diep zeegroen, de hoofdkleur en de band */
+  --kleur-mos-donker: #154b48;   /* donker zeegroen, voor vlakken (voettekst) */
+  --kleur-zand: #f7faf9;         /* wit met een vleugje groen, de achtergrond */
+  --kleur-zand-donker: #e3eeec;  /* licht zeegroen, voor vlakken */
+  --kleur-aarde: #3e8f86;        /* lichter zeegroen, voor details */
+  --kleur-bruin: #24302f;        /* tekst: bijna zwart met groen */
+  --kleur-bruin-zacht: #4a5a5a;  /* leigrijs, voor bijzaken en het menu */
+  --kleur-oker: #f3d36b;         /* zacht citroengeel, voor knoppen */
+  --kleur-oker-licht: #f7df8f;
+
+  --band: #1f6b66;               /* kleur van de band op Home */
+  --bovenbalk: #ffffff;          /* achtergrond van de bovenbalk */
+
+  --font-kop: "Fraunces", Georgia, serif;
+}
+
+/* De getekende achtergrond van deze opzet (partials/landschap.njk) */
+[data-thema="bos"] .landschap__thema--bos {
+  display: inline;
+}
+
+/* Overgang tussen pagina's: de nieuwe pagina wordt van links naar rechts "overgeschilderd".
+   Het masker is een strook met een gerafelde penseelrand die over het
+   scherm schuift; de oude pagina blijft eronder staan. */
+:root[data-thema="bos"]::view-transition-old(root) {
+  animation: overgang-blijf 0.45s linear both;
+}
+
+:root[data-thema="bos"]::view-transition-new(root) {
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 100' preserveAspectRatio='none'%3E%3Cpath d='M0 0H112c-4 8 6 14 2 22-3 7 8 12 4 20-4 9 7 14 3 23-3 8 8 13 4 21-3 7 5 10 3 14H0z'/%3E%3C/svg%3E") no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 100' preserveAspectRatio='none'%3E%3Cpath d='M0 0H112c-4 8 6 14 2 22-3 7 8 12 4 20-4 9 7 14 3 23-3 8 8 13 4 21-3 7 5 10 3 14H0z'/%3E%3C/svg%3E") no-repeat;
+  -webkit-mask-size: 300% 100%;
+  mask-size: 300% 100%;
+  animation: overgang-penseel 0.45s cubic-bezier(0.65, 0, 0.35, 1) both;
+}
+
+@keyframes overgang-penseel {
+  from { -webkit-mask-position: 100% 0; mask-position: 100% 0; }
+  to { -webkit-mask-position: 0 0; mask-position: 0 0; }
+}
+
+/* Bovenbalk: licht, menu in een rustige kleur */
+[data-thema="bos"] .site-header {
+  background: var(--bovenbalk);
+}
+
+[data-thema="bos"] .hoofdmenu a,
+[data-thema="bos"] .submenu-knop--tekst {
+  color: var(--kleur-bruin-zacht);
+}
+
+[data-thema="bos"] .hoofdmenu a:hover,
+[data-thema="bos"] .hoofdmenu a[aria-current="page"],
+[data-thema="bos"] .hoofdmenu a.is-actief {
+  color: var(--kleur-mos);
+}
+
+/* "Contact" als omlijnde knop, op de laptop */
+@media (min-width: 1200px) {
+  [data-thema="bos"] .hoofdmenu a[href$="/contact/"] {
+    padding: 0.45rem 1.1rem;
+    border: 1.5px solid var(--kleur-mos);
+    border-radius: var(--hoek);
+    color: var(--kleur-mos);
+  }
+
+  [data-thema="bos"] .hoofdmenu a[href$="/contact/"]:hover,
+  [data-thema="bos"] .hoofdmenu a[href$="/contact/"][aria-current="page"] {
+    background: var(--kleur-mos);
+    color: #fff;
+  }
+}
+
+/* De hero als band. Hoeveel de collage onder de band uitsteekt, staat in
+   --uitsteek; het blok eronder krijgt zoveel extra ruimte bovenin. */
+[data-thema="bos"] {
+  --uitsteek: 16vw;
+}
+
+@media (min-width: 900px) {
+  [data-thema="bos"] {
+    --uitsteek: 5rem;
+  }
+}
+
+[data-thema="bos"] .hero {
+  --hero-tekst: #fff;
+  --hero-schaduw: none;
+  z-index: 1;                    /* de collage valt over het blok eronder */
+  overflow: visible;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: var(--ruimte-l);
+  min-height: 0;
+  padding: clamp(3rem, 8vw, 5.5rem) var(--ruimte-m) 0;
+  background-color: var(--band);
+  text-align: left;
+}
+
+/* De foto van 2025: vervaagd en ingekleurd, als textuur in de band */
+[data-thema="bos"] .hero .hero__foto {
+  inset: 0;
+  top: 0;
+  height: 100%;
+  object-position: 30% 50%;
+  filter: blur(6px) grayscale(0.3);
+  clip-path: inset(0);           /* de vervaging niet buiten de band */
+}
+
+[data-thema="bos"] .hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--band);
+  opacity: 0.86;
+}
+
+/* Wat in deze opzetten niet in de band hoort */
+[data-thema="bos"] .hero .landschap,
+[data-thema="bos"] .hero__bijschrift,
+[data-thema="bos"] .hero__naam,
+[data-thema="bos"] .hero__streek {
+  display: none;
+}
+
+/* De h1 blijft (voor schermlezers en zoekmachines de echte naam), maar
+   neemt geen ruimte in */
+[data-thema="bos"] .hero__titel {
+  margin: 0;
+}
+
+/* ".hero .hero__inhoud": sterker dan de regel voor de hero met foto */
+[data-thema="bos"] .hero .hero__inhoud {
+  max-width: none;
+  margin: 0;
+  padding: 0;
+  transform: none;
+}
+
+[data-thema="bos"] .hero__naamkop {
+  display: block;
+  margin: 0 0 var(--ruimte-s);
+  font-family: var(--font-kop);
+  font-size: var(--kop-1);
+  font-weight: 500;
+  line-height: 1.05;
+  overflow-wrap: anywhere;       /* een lang woord past ook op de telefoon */
+}
+
+/* Het icoon links naast de naamkop (story 040). Het kleurt mee met de
+   tekst; de tekening staat in partials/icoon-smederij.njk. */
+[data-thema="bos"] .hero__naamkop {
+  display: flex;
+  align-items: center;
+  gap: 0.25em;
+}
+
+[data-thema="bos"] .hero__naamkop > span {
+  min-width: 0;
+}
+
+[data-thema="bos"] .icoon-smederij {
+  flex: none;
+  width: 1em;
+  height: 1em;
+}
+
+[data-thema="bos"] .hero__slogan {
+  max-width: 34rem;
+  margin: 0 0 var(--ruimte-l);
+  font-family: var(--font-kop);
+  font-size: clamp(1.35rem, 1.1rem + 1.2vw, 2rem);
+  line-height: 1.3;
+  text-wrap: balance;
+}
+
+/* De collage in een wit kader, half over de onderrand van de band */
+[data-thema="bos"] .hero__collage {
+  display: block;
+  position: relative;
+  margin-bottom: calc(-1 * var(--uitsteek));
+  padding: 10px;
+  background: #fff;
+  box-shadow: 0 0.75rem 2rem rgb(0 0 0 / 0.12);
+}
+
+[data-thema="bos"] .hero__collage img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+[data-thema="bos"] .hero + .sectie {
+  padding-top: calc(var(--ruimte-xl) + var(--uitsteek));
+}
+
+/* Laptop: tekst links, collage rechts */
+@media (min-width: 900px) {
+  [data-thema="bos"] .hero {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(16rem, 28rem);
+    align-items: center;
+    column-gap: var(--ruimte-xl);
+    padding-inline: max(var(--ruimte-m), (100% - var(--breedte-max)) / 2 + var(--ruimte-m));
+  }
+
+  [data-thema="bos"] .hero .hero__inhoud {
+    padding-bottom: calc(var(--ruimte-xl) + var(--uitsteek));
+  }
+
+  [data-thema="bos"] .hero__collage {
+    align-self: end;
+  }
+}
+
+/* Kop van elke pagina (behalve Home) in de bandkleur, met witte tekst */
+[data-thema="bos"] .pagina__kop {
+  background: var(--band);
+  color: #fff;
+  padding-block: clamp(2.5rem, 2rem + 3vw, 4rem) clamp(2rem, 1.5rem + 2vw, 3rem);
+}
+
+[data-thema="bos"] .pagina__kop h1,
+[data-thema="bos"] .pagina__intro,
+[data-thema="bos"] .pagina__kop a {
+  color: #fff;
+}
+
+[data-thema="bos"] .pagina__kop h1 {
+  font-size: min(var(--kop-1), 10.2vw); /* zo past "Voorjaarsretraite" op een telefoon */
+}
+
+[data-thema="bos"] .pagina__intro {
+  font-family: var(--font-kop);
+  font-size: clamp(1.15rem, 1rem + 0.6vw, 1.4rem);
+  line-height: 1.45;
+}
+
+/* Home: "Even uit de drukte" links, gelijk met de andere delen */
+[data-thema="bos"] .home-intro {
+  max-width: var(--breedte-max);
+}
+
+[data-thema="bos"] .home-intro > * {
+  max-width: var(--breedte-tekst);
+}
+
+/* Home: eerstvolgende retraite in het midden (voorstel B) */
+[data-thema="bos"] .home-eerstvolgende-sectie .sectie__kop,
+[data-thema="bos"] .home-eerstvolgende__meer {
+  text-align: center;
+}
+
+[data-thema="bos"] .home-eerstvolgende {
+  margin-inline: auto;
+}

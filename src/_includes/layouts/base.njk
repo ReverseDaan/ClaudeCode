@@ -49,12 +49,12 @@
   <link rel="preload" href="/fonts/source-sans-3-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/fonts/cormorant-garamond-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/css/fonts.css">
-  {% if site.stijlwisselaar.aan %}
-    {# Extra koplettertypes voor de thema's Penseel & papier en Ochtend #}
-    <link rel="stylesheet" href="/css/fonts-themas.css">
-  {% endif %}
-
+  {# Eerst de gedeelde basis, dan de opzetten (story 045). Staat de
+     stijlwisselaar uit, dan alleen de eerste opzet uit site.yaml. #}
   <link rel="stylesheet" href="/css/style.css">
+  {% for thema in site.stijlwisselaar.themas %}{% if site.stijlwisselaar.aan or loop.first %}
+  <link rel="stylesheet" href="/css/stijlen/{{ thema.code }}.css">
+  {% endif %}{% endfor %}
 
   {# Klein script dat vóór het tekenen van de pagina draait: laat de CSS
      weten dat JavaScript werkt (voor het mobiele menu) en zet het onthouden
@@ -85,6 +85,8 @@
 
   {% if site.stijlwisselaar.aan %}
     {% include "partials/stijlwisselaar.njk" %}
+  {% endif %}
+  {% if site.stijlwisselaar.aan or site.stijlwisselaar.themas[0].code == "penseel" %}
     {% include "partials/overgang-penseel.njk" %}
   {% endif %}
 </body>

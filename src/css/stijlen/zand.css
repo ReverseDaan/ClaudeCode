@@ -1,0 +1,278 @@
+/* ==================================================================
+   Daan opzet 2 (Zand): warm, roestbruin met goud
+
+   Alleen vormgeving. Elke regel begint met [data-thema="zand"], zodat
+   hij de andere opzetten niet raakt. Geen teksten, en geen onderdelen
+   verbergen of verplaatsen: dat ziet de controle (lib/stijlcontrole.js).
+   Alleen onderdelen met data-vorm in de HTML mag een opzet aan- of
+   uitzetten. De gedeelde basis staat in ../style.css.
+   ================================================================== */
+
+/* Kleuren, lettertypes en hoeken */
+[data-thema="zand"] {
+  --kleur-mos: #7a3b2a;          /* diep roestbruin, de hoofdkleur en de band */
+  --kleur-mos-donker: #55281c;   /* donker roestbruin, voor vlakken (voettekst) */
+  --kleur-zand: #f6efe6;         /* warm zand, de achtergrond */
+  --kleur-zand-donker: #eadccb;  /* iets donkerder zand, voor vlakken */
+  --kleur-aarde: #a8664a;        /* terracotta, voor details */
+  --kleur-bruin: #4a3a30;        /* tekst: donkerbruin */
+  --kleur-bruin-zacht: #6e5a4d;  /* zachter bruin, voor bijzaken en het menu */
+  --kleur-oker: #e8c07a;         /* warm goud, voor knoppen */
+  --kleur-oker-licht: #efcf96;
+
+  --band: #7a3b2a;               /* kleur van de band op Home */
+  --bovenbalk: #fbf7f1;          /* warm gebroken wit, de bovenbalk */
+
+  --hero-gloed-1: #b08766;
+  --hero-gloed-2: #7a523b;
+  --hero-verloop-van: #8c6248;
+  --hero-verloop-naar: #4a3122;
+
+  --hoek: 10px;
+}
+
+/* De getekende achtergrond van deze opzet (partials/landschap.njk) */
+[data-thema="zand"] .landschap__thema--zand {
+  display: inline;
+}
+
+/* Overgang tussen pagina's: een bladzijde omslaan. Vooruit schuift de pagina naar links,
+   terug (type "terug", zie vooraf.js) naar rechts. */
+:root[data-thema="zand"]::view-transition-old(root) {
+  animation: overgang-naar-links 0.45s cubic-bezier(0.4, 0, 0.2, 1) both;
+}
+
+:root[data-thema="zand"]::view-transition-new(root) {
+  animation: overgang-van-rechts 0.45s cubic-bezier(0.4, 0, 0.2, 1) both;
+}
+
+:root[data-thema="zand"]:active-view-transition-type(terug)::view-transition-old(root) {
+  animation-name: overgang-naar-rechts;
+}
+
+:root[data-thema="zand"]:active-view-transition-type(terug)::view-transition-new(root) {
+  animation-name: overgang-van-links;
+}
+
+@keyframes overgang-naar-links { to { transform: translateX(-28%); opacity: 0; } }
+@keyframes overgang-van-rechts { from { transform: translateX(28%); opacity: 0; } }
+@keyframes overgang-naar-rechts { to { transform: translateX(28%); opacity: 0; } }
+@keyframes overgang-van-links { from { transform: translateX(-28%); opacity: 0; } }
+
+/* Bovenbalk: licht, menu in een rustige kleur */
+[data-thema="zand"] .site-header {
+  background: var(--bovenbalk);
+}
+
+[data-thema="zand"] .hoofdmenu a,
+[data-thema="zand"] .submenu-knop--tekst {
+  color: var(--kleur-bruin-zacht);
+}
+
+[data-thema="zand"] .hoofdmenu a:hover,
+[data-thema="zand"] .hoofdmenu a[aria-current="page"],
+[data-thema="zand"] .hoofdmenu a.is-actief {
+  color: var(--kleur-mos);
+}
+
+/* "Contact" als omlijnde knop, op de laptop */
+@media (min-width: 1200px) {
+  [data-thema="zand"] .hoofdmenu a[href$="/contact/"] {
+    padding: 0.45rem 1.1rem;
+    border: 1.5px solid var(--kleur-mos);
+    border-radius: var(--hoek);
+    color: var(--kleur-mos);
+  }
+
+  [data-thema="zand"] .hoofdmenu a[href$="/contact/"]:hover,
+  [data-thema="zand"] .hoofdmenu a[href$="/contact/"][aria-current="page"] {
+    background: var(--kleur-mos);
+    color: #fff;
+  }
+}
+
+/* De hero als band. Hoeveel de collage onder de band uitsteekt, staat in
+   --uitsteek; het blok eronder krijgt zoveel extra ruimte bovenin. */
+[data-thema="zand"] {
+  --uitsteek: 16vw;
+}
+
+@media (min-width: 900px) {
+  [data-thema="zand"] {
+    --uitsteek: 5rem;
+  }
+}
+
+[data-thema="zand"] .hero {
+  --hero-tekst: #fff;
+  --hero-schaduw: none;
+  z-index: 1;                    /* de collage valt over het blok eronder */
+  overflow: visible;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: var(--ruimte-l);
+  min-height: 0;
+  padding: clamp(3rem, 8vw, 5.5rem) var(--ruimte-m) 0;
+  background-color: var(--band);
+  text-align: left;
+}
+
+/* De foto van 2025: vervaagd en ingekleurd, als textuur in de band */
+[data-thema="zand"] .hero .hero__foto {
+  inset: 0;
+  top: 0;
+  height: 100%;
+  object-position: 30% 50%;
+  filter: blur(6px) grayscale(0.3);
+  clip-path: inset(0);           /* de vervaging niet buiten de band */
+}
+
+[data-thema="zand"] .hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--band);
+  opacity: 0.86;
+}
+
+/* Wat in deze opzetten niet in de band hoort */
+[data-thema="zand"] .hero .landschap,
+[data-thema="zand"] .hero__bijschrift,
+[data-thema="zand"] .hero__naam,
+[data-thema="zand"] .hero__streek {
+  display: none;
+}
+
+/* De h1 blijft (voor schermlezers en zoekmachines de echte naam), maar
+   neemt geen ruimte in */
+[data-thema="zand"] .hero__titel {
+  margin: 0;
+}
+
+/* ".hero .hero__inhoud": sterker dan de regel voor de hero met foto */
+[data-thema="zand"] .hero .hero__inhoud {
+  max-width: none;
+  margin: 0;
+  padding: 0;
+  transform: none;
+}
+
+[data-thema="zand"] .hero__naamkop {
+  display: block;
+  margin: 0 0 var(--ruimte-s);
+  font-family: var(--font-kop);
+  font-size: var(--kop-1);
+  font-weight: 500;
+  line-height: 1.05;
+  overflow-wrap: anywhere;       /* een lang woord past ook op de telefoon */
+}
+
+/* Het icoon links naast de naamkop (story 040). Het kleurt mee met de
+   tekst; de tekening staat in partials/icoon-smederij.njk. */
+[data-thema="zand"] .hero__naamkop {
+  display: flex;
+  align-items: center;
+  gap: 0.25em;
+}
+
+[data-thema="zand"] .hero__naamkop > span {
+  min-width: 0;
+}
+
+[data-thema="zand"] .icoon-smederij {
+  flex: none;
+  width: 1em;
+  height: 1em;
+}
+
+[data-thema="zand"] .hero__slogan {
+  max-width: 34rem;
+  margin: 0 0 var(--ruimte-l);
+  font-family: var(--font-kop);
+  font-size: clamp(1.35rem, 1.1rem + 1.2vw, 2rem);
+  line-height: 1.3;
+  text-wrap: balance;
+}
+
+/* De collage in een wit kader, half over de onderrand van de band */
+[data-thema="zand"] .hero__collage {
+  display: block;
+  position: relative;
+  margin-bottom: calc(-1 * var(--uitsteek));
+  padding: 10px;
+  background: #fff;
+  box-shadow: 0 0.75rem 2rem rgb(0 0 0 / 0.12);
+}
+
+[data-thema="zand"] .hero__collage img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+[data-thema="zand"] .hero + .sectie {
+  padding-top: calc(var(--ruimte-xl) + var(--uitsteek));
+}
+
+/* Laptop: tekst links, collage rechts */
+@media (min-width: 900px) {
+  [data-thema="zand"] .hero {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(16rem, 28rem);
+    align-items: center;
+    column-gap: var(--ruimte-xl);
+    padding-inline: max(var(--ruimte-m), (100% - var(--breedte-max)) / 2 + var(--ruimte-m));
+  }
+
+  [data-thema="zand"] .hero .hero__inhoud {
+    padding-bottom: calc(var(--ruimte-xl) + var(--uitsteek));
+  }
+
+  [data-thema="zand"] .hero__collage {
+    align-self: end;
+  }
+}
+
+/* Kop van elke pagina (behalve Home) in de bandkleur, met witte tekst */
+[data-thema="zand"] .pagina__kop {
+  background: var(--band);
+  color: #fff;
+  padding-block: clamp(2.5rem, 2rem + 3vw, 4rem) clamp(2rem, 1.5rem + 2vw, 3rem);
+}
+
+[data-thema="zand"] .pagina__kop h1,
+[data-thema="zand"] .pagina__intro,
+[data-thema="zand"] .pagina__kop a {
+  color: #fff;
+}
+
+[data-thema="zand"] .pagina__kop h1 {
+  font-size: var(--kop-1);
+}
+
+[data-thema="zand"] .pagina__intro {
+  font-family: var(--font-kop);
+  font-size: clamp(1.15rem, 1rem + 0.6vw, 1.4rem);
+  line-height: 1.45;
+}
+
+/* Home: "Even uit de drukte" links, gelijk met de andere delen */
+[data-thema="zand"] .home-intro {
+  max-width: var(--breedte-max);
+}
+
+[data-thema="zand"] .home-intro > * {
+  max-width: var(--breedte-tekst);
+}
+
+/* Home: eerstvolgende retraite in het midden (voorstel B) */
+[data-thema="zand"] .home-eerstvolgende-sectie .sectie__kop,
+[data-thema="zand"] .home-eerstvolgende__meer {
+  text-align: center;
+}
+
+[data-thema="zand"] .home-eerstvolgende {
+  margin-inline: auto;
+}

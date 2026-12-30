@@ -1,0 +1,294 @@
+/* ==================================================================
+   Vincent opzet 1 (Penseel & papier): een schetsboek met verfstreken
+
+   Alleen vormgeving. Elke regel begint met [data-thema="penseel"], zodat
+   hij de andere opzetten niet raakt. Geen teksten, en geen onderdelen
+   verbergen of verplaatsen: dat ziet de controle (lib/stijlcontrole.js).
+   Alleen onderdelen met data-vorm in de HTML mag een opzet aan- of
+   uitzetten. De gedeelde basis staat in ../style.css.
+   ================================================================== */
+
+/* Kleuren, lettertypes en hoeken */
+[data-thema="penseel"] {
+  --kleur-mos: #2d3fa8;          /* ultramarijn, voor links en koppen */
+  --kleur-mos-donker: #1f2340;   /* diep indigo, voor vlakken (voettekst) */
+  --kleur-zand: #f6f0e4;         /* papier */
+  --kleur-zand-donker: #ebe0cc;  /* iets donkerder papier, voor vlakken */
+  --kleur-aarde: #d9482b;        /* vermiljoen, voor accenten en streken */
+  --kleur-bruin: #1f2340;        /* tekst: indigo inkt in plaats van zwart */
+  --kleur-bruin-zacht: #4a4f6e;
+  --kleur-oker: #f2b33d;         /* saffraangeel, voor knoppen */
+  --kleur-oker-licht: #f5c45f;
+  --kleur-groen: #3e8a5c;        /* een vleugje groen, voor details */
+
+  --hero-gloed-1: #f2b33d;
+  --hero-gloed-2: #2d3fa8;
+  --hero-verloop-van: #f6f0e4;
+  --hero-verloop-naar: #ebe0cc;
+
+  --font-kop: "Fraunces", Georgia, serif;
+  --hoek: 4px;
+}
+
+/* Hero: kleur van de lucht, voor als de tekening niet laadt */
+[data-thema="penseel"] .hero {
+  background-color: #f6f0e4;
+}
+
+/* Kleur van de tekst als er geen foto is, maar het getekende landschap */
+[data-thema="penseel"] .hero:not(:has(.hero__foto)) {
+  --hero-tekst: #1f2340;
+  --hero-schaduw: none;
+}
+
+[data-thema="penseel"] .hero__streek path {
+  stroke: #d9482b;
+}
+
+/* De getekende achtergrond van deze opzet (partials/landschap.njk) */
+[data-thema="penseel"] .landschap__thema--penseel {
+  display: inline;
+}
+
+/* Papier en penseelstreken: kleine SVG-tekeningen in de CSS zelf
+   (data-URL's), dus geen extra bestanden en binnen de
+   Content-Security-Policy. */
+[data-thema="penseel"] {
+  /* korrel van papier */
+  --papier: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='k'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.42 0 0 0 0 0.35 0 0 0 0 0.22 0 0 0 0.5 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23k)'/%3E%3C/svg%3E");
+  /* vlekkerigheid van papier (grotere, zachte vlekken) */
+  --papier-vlek: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='600'%3E%3Cfilter id='v'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.012' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.55 0 0 0 0 0.45 0 0 0 0 0.3 0 0 0 0.35 -0.05'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23v)'/%3E%3C/svg%3E");
+  /* vorm van een penseelstreek, gebruikt als masker */
+  --streek: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 20' preserveAspectRatio='none'%3E%3Cpath d='M3 13c28-7 66-10 108-9 40 1 62 4 86-1 3 0 4 3 1 4-24 6-52 8-88 8-38 0-72 2-104 4-4 0-6-4-3-6z'/%3E%3C/svg%3E");
+}
+
+/* Papier over de hele pagina: een vaste laag die niet meescrolt en
+   niet klikbaar is, zodat alles (ook vlakken en kaarten) op papier staat. */
+[data-thema="penseel"] body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  pointer-events: none;
+  background-image: var(--papier), var(--papier-vlek);
+  mix-blend-mode: multiply;
+  opacity: 0.45;
+}
+
+/* Grote koppen in Fraunces cursief */
+[data-thema="penseel"] h1,
+[data-thema="penseel"] .pagina__tekst h2,
+[data-thema="penseel"] .sectie__kop,
+[data-thema="penseel"] .hero__naam text {
+  font-style: italic;
+}
+
+[data-thema="penseel"] h1,
+[data-thema="penseel"] h2 {
+  color: var(--kleur-mos);
+}
+
+/* Een vermiljoen penseelstreek onder de grote koppen */
+[data-thema="penseel"] .pagina__tekst h2::after,
+[data-thema="penseel"] .sectie__kop::after,
+[data-thema="penseel"] .pagina__kop h1::after {
+  content: "";
+  display: block;
+  width: 4.5rem;
+  height: 0.6rem;
+  margin-top: 0.4rem;
+  background: var(--kleur-aarde);
+  -webkit-mask: var(--streek) no-repeat center / 100% 100%;
+  mask: var(--streek) no-repeat center / 100% 100%;
+}
+
+/* Knoppen blijven strak; bij hover en focus verschijnt er een
+   penseelstreek onder */
+[data-thema="penseel"] .knop {
+  position: relative;
+  border-radius: var(--hoek);
+}
+
+[data-thema="penseel"] .knop::after {
+  content: "";
+  position: absolute;
+  left: 8%;
+  right: 8%;
+  bottom: -0.65rem;
+  height: 0.55rem;
+  background: var(--kleur-aarde);
+  -webkit-mask: var(--streek) no-repeat center / 100% 100%;
+  mask: var(--streek) no-repeat center / 100% 100%;
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 0.35s ease;
+}
+
+[data-thema="penseel"] .knop:hover::after,
+[data-thema="penseel"] .knop:focus-visible::after {
+  transform: scaleX(1);
+}
+
+/* Huidige pagina in het menu: een penseelstreek in plaats van een lijn */
+@media (min-width: 1200px) {
+  [data-thema="penseel"] .hoofdmenu a {
+    position: relative;
+  }
+
+  [data-thema="penseel"] .hoofdmenu a[aria-current="page"],
+  [data-thema="penseel"] .hoofdmenu a.is-actief {
+    border-bottom-color: transparent;
+  }
+
+  [data-thema="penseel"] .hoofdmenu a[aria-current="page"]::after,
+  [data-thema="penseel"] .hoofdmenu a.is-actief::after {
+    content: "";
+    position: absolute;
+    left: -6%;
+    right: -6%;
+    bottom: -0.45rem;
+    height: 0.5rem;
+    background: var(--kleur-aarde);
+    -webkit-mask: var(--streek) no-repeat center / 100% 100%;
+    mask: var(--streek) no-repeat center / 100% 100%;
+  }
+
+  /* In het uitklaplijstje geen penseelstreek, alleen de achtergrond */
+  [data-thema="penseel"] .hoofdmenu .submenu a[aria-current="page"]::after {
+    content: none;
+  }
+}
+
+/* De scheidingslijnen worden brede, zichtbare verfstreken */
+[data-thema="penseel"] .penseelstreek {
+  width: min(26rem, 80%);
+}
+
+[data-thema="penseel"] .penseelstreek svg {
+  height: 2rem;
+  fill: var(--kleur-aarde);
+  opacity: 0.85;
+}
+
+/* Iets onregelmatige randen aan vlakken en kaarten, als gescheurd papier */
+[data-thema="penseel"] .retraite-kaart,
+[data-thema="penseel"] .ervaring,
+[data-thema="penseel"] .home-route,
+[data-thema="penseel"] .persoon-kaart,
+[data-thema="penseel"] .melding,
+[data-thema="penseel"] .interesselijst {
+  border-radius: 6px 3px 7px 2px / 3px 7px 2px 6px;
+}
+
+[data-thema="penseel"] .home-route {
+  border-left-color: var(--kleur-aarde);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-thema="penseel"] .knop::after {
+    transition: none;
+  }
+}
+
+/* Het papier blijft staan bij een overgang tussen pagina's */
+[data-thema="penseel"] body::after { view-transition-name: papier; }
+
+/* Overgang tussen pagina's: een echt penseel trekt van links naar rechts over
+   het scherm en laat een vermiljoen verfstreek achter; achter de streek
+   verschijnt de nieuwe pagina (story 030). Het penseel staat in
+   partials/overgang-penseel.njk en is alleen tijdens de overgang zichtbaar
+   (klasse "overgang-penseel-bezig", gezet door vooraf.js). */
+[data-thema="penseel"] .overgang-penseel {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 300;
+  width: 250px;
+  height: 100vh;
+  pointer-events: none;
+  view-transition-name: penseel;
+}
+
+[data-thema="penseel"].overgang-penseel-bezig .overgang-penseel {
+  display: block;
+}
+
+[data-thema="penseel"] .overgang-penseel__verf {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 46px;
+  height: 100%;
+  fill: #d9482b;
+  opacity: 0.95;
+}
+
+[data-thema="penseel"] .overgang-penseel__kwast {
+  position: absolute;
+  top: calc(50% - 70px);
+  left: 6px;
+  width: 240px;
+  height: 140px;
+  transform: rotate(-8deg);
+  filter: drop-shadow(0 6px 10px rgb(31 35 64 / 0.25));
+}
+
+[data-thema="penseel"] .overgang-penseel__haar { fill: #d9482b; }
+[data-thema="penseel"] .overgang-penseel__haar-licht { fill: none; stroke: #f2b33d; stroke-width: 3; stroke-linecap: round; opacity: 0.7; }
+[data-thema="penseel"] .overgang-penseel__ring { fill: #c9c3b4; }
+[data-thema="penseel"] .overgang-penseel__ring-lijn { fill: none; stroke: #8f897c; stroke-width: 2; }
+[data-thema="penseel"] .overgang-penseel__steel { fill: #1f2340; }
+
+@media (max-width: 600px) {
+  [data-thema="penseel"] .overgang-penseel { width: 170px; }
+  [data-thema="penseel"] .overgang-penseel__verf { width: 30px; }
+  [data-thema="penseel"] .overgang-penseel__kwast { width: 160px; height: 94px; top: calc(50% - 47px); left: 2px; }
+}
+
+:root[data-thema="penseel"]::view-transition-old(root) {
+  animation: overgang-blijf 0.65s linear both;
+}
+
+/* De nieuwe pagina verschijnt links van de verfstreek: een masker met een
+   harde rand die precies gelijk met het penseel over het scherm schuift. */
+:root[data-thema="penseel"]::view-transition-new(root) {
+  -webkit-mask: linear-gradient(to right, #000 50%, transparent 50%) no-repeat;
+  mask: linear-gradient(to right, #000 50%, transparent 50%) no-repeat;
+  -webkit-mask-size: 200% 100%;
+  mask-size: 200% 100%;
+  animation: overgang-geschilderd 0.65s cubic-bezier(0.45, 0, 0.25, 1) both;
+}
+
+@keyframes overgang-geschilderd {
+  from { -webkit-mask-position: 100% 0; mask-position: 100% 0; }
+  to { -webkit-mask-position: 0 0; mask-position: 0 0; }
+}
+
+/* Het penseel zelf: de verfstreek (midden op 23px van de linkerkant van
+   het penseel) loopt gelijk op met de rand van het masker. */
+:root[data-thema="penseel"]::view-transition-group(penseel) {
+  animation: penseel-trekken 0.65s cubic-bezier(0.45, 0, 0.25, 1) both;
+}
+
+:root[data-thema="penseel"]::view-transition-old(penseel),
+:root[data-thema="penseel"]::view-transition-new(penseel) {
+  animation: none;
+}
+
+@keyframes penseel-trekken {
+  from { transform: translateX(-23px); }
+  85% { opacity: 1; }
+  to { transform: translateX(calc(100vw - 23px)); opacity: 0; }
+}
+
+@media (max-width: 600px) {
+  @keyframes penseel-trekken {
+    from { transform: translateX(-15px); }
+    85% { opacity: 1; }
+    to { transform: translateX(calc(100vw - 15px)); opacity: 0; }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-thema="penseel"] .overgang-penseel { display: none !important; }
+}
