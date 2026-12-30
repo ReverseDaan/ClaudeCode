@@ -116,10 +116,10 @@ export default function (eleventyConfig) {
   );
 
   // De naam van de organisatie in de juiste vorm (story 044). In site.yaml
-  // staat hij zoals midden in een zin ("de StilteSmederij").
-  // {{ site | naam }}               midden in een zin: de StilteSmederij
-  // {{ site | naam("begin") }}      begin van een zin, logo, titel: De StilteSmederij
-  // {{ site | naam("stichting") }}  na "Stichting": StilteSmederij
+  // staat hij zoals midden in een zin ("de Stilte-smederij").
+  // {{ site | naam }}               midden in een zin: de Stilte-smederij
+  // {{ site | naam("begin") }}      begin van een zin, logo, titel: De Stilte-smederij
+  // {{ site | naam("stichting") }}  na "Stichting": Stilte-smederij
   // naamHtml is dezelfde filter onder de oude naam (story 042), zodat
   // bestaande teksten met {{ site | naamHtml | safe }} blijven werken.
   eleventyConfig.addFilter("naam", naamVorm);

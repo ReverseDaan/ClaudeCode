@@ -14,7 +14,7 @@ intro: "In een wereld waarin alles om jouw aandacht vraagt, groeit de noodzaak o
 
 # De blokken onderaan de pagina ("Verder lezen")
 routes:
-  - kop: "Ons aanbod"
+  - kop: "Wat kun je verwachten"
     tekst: "Onze retraites, en wat we ieder los aanbieden."
     url: "/over-ons/aanbod/"
   - kop: "Over de stichting"

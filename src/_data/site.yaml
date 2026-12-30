@@ -7,12 +7,13 @@
 #  - Zet tekst met een dubbele punt (:) erin tussen "aanhalingstekens".
 # ------------------------------------------------------------------
 
-# De naam van de organisatie (besloten 13 dec 2026, story 044). Deze staat
+# De naam van de organisatie (besloten 13 dec 2026, schrijfwijze met streepje
+# sinds 30 dec 2026, story 046). Deze staat
 # ALLEEN hier en wordt overal op de site automatisch ingevuld (logo,
 # paginatitels, voettekst, teksten). Schrijf hem zoals hij midden in een zin
 # staat ("de ..."): aan het begin van een zin en in het logo krijgt hij
 # vanzelf een hoofdletter, en na "Stichting" valt "de" weg.
-naam: "de StilteSmederij"
+naam: "de Stilte-smederij"
 
 # Het webadres van de site, zonder / aan het eind. Wordt gebruikt in de
 # agenda-bestanden (links terug naar de site). Pas aan bij een eigen domein.
@@ -66,7 +67,7 @@ menu:
     sub:
       - tekst: "Even kennismaken"
         url: "/over-ons/kennismaken/"
-      - tekst: "Ons aanbod"
+      - tekst: "Wat kun je verwachten"
         url: "/over-ons/aanbod/"
       - tekst: "Over de stichting"
         url: "/over-ons/stichting/"

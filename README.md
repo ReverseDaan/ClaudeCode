@@ -1,4 +1,4 @@
-# De StilteSmederij: website
+# De Stilte-smederij: website
 
 De website is gebouwd met [Eleventy](https://www.11ty.dev/). Eleventy maakt van
 templates en tekstbestanden een gewone website (HTML en CSS) die je overal
@@ -30,7 +30,7 @@ ververst de pagina vanzelf.
 | KvK, RSIN, statutaire zetel, ANBI      | `src/_data/stichting.yaml` |
 | Tekst van een gewone pagina            | `src/<pagina>.md` (bijv. `src/kalender.md`) |
 | Teksten op de homepagina               | `src/_data/home.yaml`      |
-| Even kennismaken, Ons aanbod           | `src/over-ons/kennismaken.md`, `src/over-ons/aanbod.md` |
+| Even kennismaken, Wat kun je verwachten| `src/over-ons/kennismaken.md`, `src/over-ons/aanbod.md` |
 | Los aanbod van Daan en Vincent         | `src/_data/aanbod.yaml`    |
 | "Is dit iets voor mij?"                | `src/_data/pastbijmij.yaml` |
 | Veelgestelde vragen                    | `src/_data/vragen.yaml`    |
@@ -132,7 +132,7 @@ De afspraak:
   zijn gedeeld: een wijziging daarin geldt voor alle vier. De controle op
   GitHub wordt rood als een opzet andere tekst, onderdelen of een andere
   volgorde heeft (story 045). Alleen de vormgeving bovenaan Home (collage of
-  grote foto, icoon) mag per opzet verschillen.
+  grote foto) mag per opzet verschillen.
 - Iets aan de gedeelde basis voor alle stijlen veranderen kan, maar alleen
   als je dat er expliciet bij zegt ("voor alle stijlen").
 - Dit is een afspraak, geen slot: GitHub kan niet per stuk bestand regelen

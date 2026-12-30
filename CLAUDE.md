@@ -10,14 +10,15 @@ van elke sessie en houd je eraan. Werk de sectie "Voortgang" bij als een stap af
   met hun handen (schilderen, tekenen) en gebruiken dat als ingang om naar
   binnen te kijken en tot rust te komen.
 - Centraal thema: **"reis naar binnen"**.
-- Naam: **de StilteSmederij** (besloten 13 dec 2026, story 044). Voorheen
+- Naam: **de Stilte-smederij** (besloten 13 dec 2026; met streepje
+  sinds 30 dec 2026, story 046, samen met Vincent). Voorheen
   "Stillness and Strokes" (en daarvoor de werknaam "Nest").
   De naam staat op precies één plek, `src/_data/site.yaml` (veld `naam`),
-  geschreven zoals midden in een zin: "de StilteSmederij". Gebruik in
+  geschreven zoals midden in een zin: "de Stilte-smederij". Gebruik in
   templates en teksten altijd de filter `naam`:
   `{{ site | naam }}` midden in een zin, `{{ site | naam("begin") }}` aan het
-  begin van een zin, in het logo en in titels ("De StilteSmederij"), en
-  `{{ site | naam("stichting") }}` na "Stichting" ("StilteSmederij"). Zet de
+  begin van een zin, in het logo en in titels ("De Stilte-smederij"), en
+  `{{ site | naam("stichting") }}` na "Stichting" ("Stilte-smederij"). Zet de
   naam nooit rechtstreeks in een template, tekstbestand of CSS.
   Het mailadres blijft stillnessandstrokes@gmail.com tot er hosting en een
   nieuw adres is (Daan, 13 dec 2026).
@@ -72,7 +73,7 @@ opzet 2** (`zand`) zijn van Daan, **Vincent opzet 1** (`penseel`) en
   geen proeftekst of extra onderdeel voor één opzet: een voorstel voor andere
   tekst geldt meteen voor alle vier, of wacht.
 - Uitzondering: onderdelen met `data-vorm` in de HTML (bovenaan Home: collage
-  of grote foto met bijschrift, icoon, penseelstreek). Die mag een opzet aan-
+  of grote foto met bijschrift, penseelstreek). Die mag een opzet aan-
   of uitzetten. Een nieuw `data-vorm` alleen na akkoord van Daan.
 - `lib/stijlcontrole.js` bewaakt dit en maakt de workflow Controle rood.
 - Is niet duidelijk wie de vraag stelt, of kan een opmaakwijziging niet
@@ -88,7 +89,7 @@ US-01 t/m US-19). Daarin zijn deze punten besloten:
 - **Menu en pagina's: volg het siteplan**, plus "Veelgestelde vragen" (Daan,
   3 nov 2026, story 022) en zonder "Retraites en events", omdat de Kalender
   hetzelfde overzicht is (Daan, 4 nov 2026, story 030). Home · Over ons
-  (Even kennismaken · Ons aanbod · Over de stichting) · Kalender · Aanmelden ·
+  (Even kennismaken · Wat kun je verwachten · Over de stichting) · Kalender · Aanmelden ·
   Veelgestelde vragen · Contact. "Over ons" is zelf geen pagina, alleen de
   kop van het uitklapmenu (Daan, 24 nov 2026, story 042).
   Pagina's van losse retraites staan op `/kalender/<naam>/`.
@@ -233,7 +234,7 @@ claudecode/
     │   ├── ervaringen.yaml # deelnemersquotes
     │   ├── personen.yaml   # begeleiders en bestuursleden
     │   ├── stichting.yaml  # KvK, RSIN, zetel, ANBI aan/uit
-    │   ├── aanbod.yaml     # los aanbod van Daan en Vincent (Ons aanbod)
+    │   ├── aanbod.yaml     # los aanbod van Daan en Vincent (Wat kun je verwachten)
     │   ├── praktisch.yaml  # paklijst, voorbereiding, standaardtekst bereikbaarheid
     │   ├── vragen.yaml     # veelgestelde vragen
     │   └── pastbijmij.yaml # "Is dit iets voor mij?"
@@ -250,9 +251,8 @@ claudecode/
     │       ├── ervaringen.njk      # quotes uit ervaringen.yaml
     │       ├── past-bij-mij.njk    # "Is dit iets voor mij?"
     │       ├── interesselijst.njk  # "Houd me op de hoogte"
-    │       ├── aanbod-individueel.njk # los aanbod uit aanbod.yaml (Ons aanbod)
+    │       ├── aanbod-individueel.njk # los aanbod uit aanbod.yaml (Wat kun je verwachten)
     │       ├── routes.njk          # grote links naar andere pagina's (Over ons)
-    │       ├── icoon-smederij.njk  # icoon naast de naam op Home (ook als src/images/icoon-smederij.svg)
     │       ├── aanmeldstappen.njk  # de drie stappen van het aanmelden
     │       ├── landschap.njk       # getekend landschap achter de hero (per stijl)
     │       ├── overgang-penseel.njk # het penseel bij een overgang (Penseel & papier)
@@ -274,7 +274,7 @@ claudecode/
     ├── index.njk           # Home
     ├── over-ons/
     │   ├── kennismaken.md  # Even kennismaken (wie we zijn, waarom, hoe we werken)
-    │   └── aanbod.md       # Ons aanbod (retraites en los aanbod)
+    │   └── aanbod.md       # Wat kun je verwachten (retraites en los aanbod)
     ├── kalender.njk        # overzicht van alle komende retraites, per maand
     ├── aanmelden.njk
     ├── stichting.md        # Over de stichting (/over-ons/stichting/)
@@ -355,8 +355,9 @@ Extra stories (buiten het stappenplan):
 - [x] Story 043: Daan opzet 1 en 2: paginakop in de bandkleur, "Even uit de drukte" links, retraitekaart in het midden, bio met "Lees verder"; prijs voorjaarsretraite € 650: ter review
 - [x] Story 044: de officiële naam "de StilteSmederij" overal op de site (alle opzetten); proefnaam weg; Controle meldt de oude naam: ter review (bevat ook 040 en 043)
 - [x] Story 045: alle opzetten dezelfde teksten en onderdelen, per opzet een eigen stijlbestand, en een controle die dat bewaakt: ter review
+- [x] Story 046: naam wordt "de Stilte-smederij", aambeeld-icoon weg, "Ons aanbod" heet "Wat kun je verwachten" (adres blijft `/over-ons/aanbod/`): ter review
 - [ ] Story 021: retraites "in voorbereiding": in de wacht (nog niet tonen; Daan, 3 nov 2026)
 
 ## Menu
 
-Home · Over ons (Even kennismaken · Ons aanbod · Over de stichting) · Kalender · Aanmelden · Veelgestelde vragen · Contact
+Home · Over ons (Even kennismaken · Wat kun je verwachten · Over de stichting) · Kalender · Aanmelden · Veelgestelde vragen · Contact
