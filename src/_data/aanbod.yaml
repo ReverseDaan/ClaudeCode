@@ -25,8 +25,8 @@ lijst:
     titel: "Persoonlijk begeleide meditatie"
     voorbeeld: true
     tekst:
-      - "Voorbeeldtekst. In een persoonlijke sessie begeleidt Daan je in meditatie, afgestemd op wat jij nodig hebt. Je leert een paar eenvoudige oefeningen die je daarna zelf kunt doen."
-      - "Voorbeeldtekst. Hier komt hoe lang een sessie duurt, waar die plaatsvindt (online of op locatie) en voor wie het geschikt is."
+      - "Ik geef live medititaties via de LIVE serie van het Nederlands Meditatie Instituut. "
+      - "Je kunt mijn pagina bekijken op de website van het Nederlands meditatie instituut: https://meditatieinstituut.nl/LIVE/."
 
   # Vincent: nog af te stemmen. Zolang "tekst" leeg is, staat dit blok niet op de site.
   - persoon: "vincent"
