@@ -152,6 +152,19 @@ export default function (eleventyConfig) {
       .replace(/\[([^\]]+)\]\((https:\/\/[^\s)]+|mailto:[^\s)]+|\/(?!\/)[^\s)]*)\)/g, '<a href="$2">$1</a>')
   );
 
+  // Vorige edities (story 050). Een webadres kort opgeschreven:
+  // "https://www.instagram.com/naam/" wordt "instagram.com/naam"
+  eleventyConfig.addFilter("kortAdres", (adres) =>
+    String(adres || "").replace(/^https?:\/\/(www\.)?/, "").replace(/\/$/, "")
+  );
+  // De foto's met een quote, verdeeld over twee kolommen: om en om links en rechts
+  eleventyConfig.addFilter("quoteKolommen", (fotos) => {
+    const metQuote = (fotos || []).filter((foto) => foto.quote);
+    const links = metQuote.filter((_, i) => i % 2 === 0);
+    const rechts = metQuote.filter((_, i) => i % 2 === 1);
+    return [links, rechts].filter((kolom) => kolom.length > 0);
+  });
+
   // Menu: staat de huidige pagina in deze lijst met subitems? (story 035)
   // {% if item.sub | bevatUrl(page.url) %} ... {% endif %}
   eleventyConfig.addFilter("bevatUrl", (lijst, url) =>

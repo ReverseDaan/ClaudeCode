@@ -2,27 +2,50 @@
 # Vorige edities (pagina Kalender, onder de komende retraites)
 # ------------------------------------------------------------------
 # Eén blok per editie, de nieuwste bovenaan. Per editie:
-#  - titel, periode, plaats:  de regel die je ziet als het blok dicht is
+#  - titel, periode:  de regel die je ziet als het blok dicht is
 #  - tekst:      een korte beschrijving; een link typ je zo: [tekst](https://adres)
 #  - map:        de map met de foto's, in src/images/edities/
 #  - fotos:      per foto de bestandsnaam ("bestand"), een beschrijving voor
 #                wie hem niet kan zien ("alt") en breedte en hoogte in
 #                pixels. Van elke foto staat er ook een kleine versie voor
 #                de telefoon in de map: naam-klein.jpg.
-#                Een staande foto krijgt vanzelf twee rijen.
-#  - samenwerking: met wie jullie werkten: "rol", "naam" en, als die er
-#                is, "url" (een link naar de site van die persoon).
+#                Met "quote" erbij staan de quote en de foto samen in een
+#                kader. Die kaders staan op de laptop om en om links en
+#                rechts. Foto's zonder quote staan er klein onder.
+#                Gebruik in een quote ‘enkele’ aanhalingstekens; de
+#                dubbele eromheen zet de site er zelf bij.
+#  - samenwerking: met wie jullie werkten ("Mede mogelijk gemaakt door"): "rol", "naam" en, als die er
+#                is, "url" (de link staat dan onder de naam).
 #
 # Gebruik alleen foto's waar iedereen die herkenbaar is toestemming voor
 # gaf, en geen namen van deelnemers.
 # ------------------------------------------------------------------
 
-- titel: "Eerste editie: zomer 2025"
+- titel: "Schilderen op de Veluwe"
   periode: "juli 2025"
-  plaats: "de Veluwe"
   tekst: "Vijf dagen op de Veluwe, met meditatie, yoga, schilderen en veel tijd in de natuur."
   map: "2025-zomer"
   fotos:
+    - bestand: "schilderen-bos.jpg"
+      quote: "Schilderen is iets waarvan ik dacht: ‘dat kan ik echt niet, nooit gedaan’ en door het te doen (…) stond ik versteld van het resultaat."
+      alt: "Een man in een wit T-shirt mengt verf bij een ezel, buiten tussen de bomen."
+      breedte: 1000
+      hoogte: 765
+    - bestand: "lachend-met-koffie.jpg"
+      quote: "Het gevoel dat boven komt als ik aan de retraite terugdenk is vooral liefde en dankbaarheid. Ik voel me echt gezegend dat ik dit heb mogen meemaken."
+      alt: "Een lachende vrouw met een dikke sjaal, een mok in de ene hand en een glas water in de andere."
+      breedte: 1000
+      hoogte: 1250
+    - bestand: "aan-de-ezel.jpg"
+      quote: "De schildersessies vond ik uitdagend en inspirerend."
+      alt: "Een vrouw met krullen staat glimlachend te schilderen aan een ezel in het bos."
+      breedte: 1300
+      hoogte: 866
+    - bestand: "samen-op-de-bank.jpg"
+      quote: "Nieuwe vorm van aandacht of verdieping van aandacht, doorbraak in hoe mijn gedachten werken (…)"
+      alt: "Twee mannen zitten naast elkaar op een houten bank in het gras en kijken glimlachend naar beneden."
+      breedte: 1300
+      hoogte: 867
     - bestand: "lunch.jpg"
       alt: "Deelnemers aan een lange tafel in het bos, met borden vol salade en brood met tomaat."
       breedte: 1400
@@ -44,11 +67,12 @@
       breedte: 1400
       hoogte: 934
   samenwerking:
-    # De links volgen later (Daan, 30 dec 2026). Voeg dan een regel toe:
-    #   url: "https://..."
     - rol: "Kunstenaar"
       naam: "Jurriaan Wesselink"
+      url: "https://www.instagram.com/jurriaan.wesselink/"
     - rol: "Foto's"
       naam: "Govert van Loon"
+      url: "https://www.govertvanloon.com/"
     - rol: "Klankenbad"
       naam: "Lotte Bulters"
+      url: "https://www.instagram.com/zensations.lot"

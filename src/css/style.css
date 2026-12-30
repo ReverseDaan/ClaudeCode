@@ -1886,59 +1886,121 @@ html[data-home] main > .sectie--compact {
   font-weight: 400;
 }
 
-/* Foto's: op de telefoon onder elkaar, daarboven in twee kolommen */
-.editie__fotos {
+/* Een quote en zijn foto samen in een subtiel kader (story 050).
+   Telefoon: onder elkaar. Laptop: twee kolommen, de linker iets lager. */
+.editie__quotes,
+.editie__kolom {
   display: grid;
-  gap: var(--ruimte-s);
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--ruimte-m);
+  align-content: start;
+}
+
+.editie__quotes {
   margin: var(--ruimte-m) 0;
+}
+
+.editie__kaart {
+  margin: 0;
+  padding: var(--ruimte-s);
+  background: color-mix(in srgb, var(--kleur-zand-donker) 30%, var(--kleur-zand));
+  border: 1px solid var(--kleur-zand-donker);
+  border-radius: var(--hoek);
+}
+
+.editie__kaart .editie__quote {
+  margin: 0 0 var(--ruimte-s);
+  padding: 0;
+  border: 0;
+  font-family: var(--font-kop);
+  font-size: 1.15rem;
+  font-style: italic;
+  line-height: 1.45;
+}
+
+.editie__quote p {
+  margin: 0;
+}
+
+.editie__kaart img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: calc(var(--hoek) / 2);
+}
+
+@media (min-width: 48em) {
+  .editie__quotes {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .editie__kolom:first-child:not(:last-child) {
+    padding-top: 3.5rem;
+  }
+}
+
+/* Foto's zonder quote: klein, en samen altijd de volle breedte */
+.editie__fotos {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--ruimte-xs);
+  margin: var(--ruimte-m) 0 0;
+}
+
+.editie__fotos li {
+  flex: 1 1 28%;
 }
 
 .editie__fotos img {
   display: block;
   width: 100%;
-  height: auto;
+  height: 6.5rem;
+  object-fit: cover;
   border-radius: var(--hoek);
 }
 
 @media (min-width: 48em) {
-  .editie__fotos {
-    grid-template-columns: repeat(2, 1fr);
+  .editie__fotos li {
+    flex-basis: 15%;
   }
 
   .editie__fotos img {
-    height: 100%;
-    aspect-ratio: 3 / 2;
-    object-fit: cover;
-  }
-
-  /* Een staande foto is zo hoog als twee liggende */
-  .editie__foto--staand {
-    grid-row: span 2;
-    position: relative;
-  }
-
-  .editie__foto--staand img {
-    position: absolute;
-    inset: 0;
-    aspect-ratio: auto;
+    height: 8.5rem;
   }
 }
 
 .editie__namen {
-  margin: 0;
+  margin: 0 0 var(--ruimte-m);
 }
 
+/* Telefoon: de rol boven de naam. Laptop: naast elkaar. */
 .editie__namen div {
-  display: flex;
-  gap: var(--ruimte-s);
   padding: var(--ruimte-xs) 0;
 }
 
+@media (min-width: 48em) {
+  .editie__namen div {
+    display: flex;
+    gap: var(--ruimte-s);
+  }
+
+  .editie__namen dt {
+    flex: 0 0 6rem;
+  }
+}
+
 .editie__namen dt {
-  flex: 0 0 7rem;
   color: var(--kleur-bruin-zacht);
 }
 
 .editie__namen dd {
+  min-width: 0;
   margin: 0;
+}
+
+/* De link staat los onder de naam */
+.editie__link {
+  display: block;
+  font-size: var(--tekst-klein);
+  overflow-wrap: anywhere;
 }
