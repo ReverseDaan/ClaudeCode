@@ -9,6 +9,7 @@
 #  - rol:   bijv. "Begeleider" of "Bestuurslid"
 #  - bio:   een paar zinnen, of meer alinea's met een lege regel ertussen.
 #           Bij meer alinea's staat de rest achter "Lees verder".
+#           Een link typ je zo: [tekst](https://adres)
 #  - foto:  bestandsnaam in src/images/. Staat het bestand er (nog) niet,
 #           dan toont de site een cirkel met de voorletter.
 #

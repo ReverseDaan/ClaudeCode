@@ -19,7 +19,7 @@
 <p class="melding" role="note"><strong>Let op: voorbeeldtekst.</strong> Dit aanbod is er nog niet; de tekst laat alleen zien hoe het eruit komt te zien.</p>
 {%- endif %}
 {%- for alinea in blok.tekst %}
-<p>{{ alinea }}</p>
+<p>{{ alinea | metLinks | safe }}</p>
 {%- endfor %}
 <p>Interesse of een vraag? Mail naar <a href="mailto:{{ site.contact.email }}">{{ site.contact.email }}</a>.</p>
 </article>

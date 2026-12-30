@@ -42,6 +42,13 @@ ververst de pagina vanzelf.
 De naam van de organisatie staat **alleen** in `src/_data/site.yaml`. Pas je
 hem daar aan, dan verandert hij overal op de site.
 
+## Een link in een tekst zetten
+
+Typ `[tekst](https://adres)`. Voor een pagina van de site zelf laat je het
+begin weg, bijvoorbeeld `[onze kalender](/kalender/)`. Dit werkt in de bio's,
+het losse aanbod, de antwoorden bij de vragen, de tekst van een vorige editie
+en in alle `.md`-bestanden (onder de tweede `---`).
+
 ## Een retraite toevoegen
 
 Elke retraite is één bestand in `src/retraites/`. Bovenin staan de gegevens

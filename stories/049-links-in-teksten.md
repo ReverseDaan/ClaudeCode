@@ -1,6 +1,6 @@
 # 049 — Links in gewone teksten, en Daans aanbod afmaken
 
-**Status:** Concept
+**Status:** Gebouwd — ter review (goedgekeurd door Daan, 30 dec 2026)
 **Bron:** Daan, 30 dec 2026: een klikbare link naar https://meditatieinstituut.nl/LIVE/ in zijn persoonlijke aanbod
 **Geldt voor:** alle vier de opzetten (inhoud)
 **Afhankelijk van:** 047
@@ -24,7 +24,7 @@ zodat **bezoekers kunnen doorklikken, zonder dat ik code hoef aan te passen**.
 ## Inhoud
 | Onderdeel | Tekst | Status |
 |---|---|---|
-| Titel | "Live meditaties" (nu: "Persoonlijk begeleide meditatie") | Voorstel, zie vraag 1 |
+| Titel | "Live meditaties" (nu: "Persoonlijk begeleide meditatie") | Akkoord Daan, 30 dec 2026 |
 | Alinea 1 | "Ik geef live meditaties in de LIVE-serie van het Nederlands Meditatie Instituut." | Tekst van Daan, typfout hersteld |
 | Alinea 2 | "Bekijk mijn pagina op de [website van het Nederlands Meditatie Instituut](https://meditatieinstituut.nl/LIVE/)." | Tekst van Daan, met link |
 
@@ -37,12 +37,20 @@ zodat **bezoekers kunnen doorklikken, zonder dat ik code hoef aan te passen**.
 ## Technische aanpak (kort)
 - Eén filter `metLinks` in `eleventy.config.js`, gebruikt in de vier templates
 
-## Open vragen voor Daan
-1. De titel is nu nog "Persoonlijk begeleide meditatie", maar de tekst gaat over live meditaties. Is "Live meditaties" goed?
-
 ## Definition of Done
-- [ ] Alle acceptatiecriteria gehaald en per criterium gerapporteerd
-- [ ] Alleen bestanden binnen de scope gewijzigd
-- [ ] Geen echte persoonsgegevens, prijzen of data die niet bevestigd zijn
-- [ ] Op mobiel en desktop gecontroleerd
-- [ ] Status bijgewerkt naar `Gebouwd — ter review`
+- [x] Alle acceptatiecriteria gehaald en per criterium gerapporteerd
+- [x] Alleen bestanden binnen de scope gewijzigd
+- [x] Geen echte persoonsgegevens, prijzen of data die niet bevestigd zijn
+- [x] Op mobiel en desktop gecontroleerd
+- [x] Status bijgewerkt naar `Gebouwd — ter review`
+
+## Testresultaat (30 dec 2026)
+| # | Resultaat |
+|---|---|
+| 1 | ✅ De link staat in Daans aanbod en gaat naar https://meditatieinstituut.nl/LIVE/ |
+| 2 | ✅ De voorbeeldmelding is weg |
+| 3 | ✅ Met proefteksten getest in een bio, een antwoord en een editie: links werken, HTML en `javascript:` blijven gewone tekst |
+| 4 | ✅ Beide controles groen |
+
+## Gezien, niet gewijzigd
+- Op de site van het instituut staat de naam "Meditatie Instituut Nederland", en Daan heeft er een eigen pagina: https://meditatieinstituut.nl/daan/.
