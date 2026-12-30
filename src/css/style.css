@@ -1872,3 +1872,73 @@ html[data-home] main > .sectie--compact {
 .lees-verder__rest p {
   margin: 0 0 var(--ruimte-s);
 }
+
+
+/* ------------------------------------------------------------------
+   20. Vorige edities op de Kalender (story 048)
+   ------------------------------------------------------------------ */
+.vorige-edities {
+  margin-top: var(--ruimte-xl);
+}
+
+.editie__waar {
+  color: var(--kleur-bruin-zacht);
+  font-weight: 400;
+}
+
+/* Foto's: op de telefoon onder elkaar, daarboven in twee kolommen */
+.editie__fotos {
+  display: grid;
+  gap: var(--ruimte-s);
+  margin: var(--ruimte-m) 0;
+}
+
+.editie__fotos img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: var(--hoek);
+}
+
+@media (min-width: 48em) {
+  .editie__fotos {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .editie__fotos img {
+    height: 100%;
+    aspect-ratio: 3 / 2;
+    object-fit: cover;
+  }
+
+  /* Een staande foto is zo hoog als twee liggende */
+  .editie__foto--staand {
+    grid-row: span 2;
+    position: relative;
+  }
+
+  .editie__foto--staand img {
+    position: absolute;
+    inset: 0;
+    aspect-ratio: auto;
+  }
+}
+
+.editie__namen {
+  margin: 0;
+}
+
+.editie__namen div {
+  display: flex;
+  gap: var(--ruimte-s);
+  padding: var(--ruimte-xs) 0;
+}
+
+.editie__namen dt {
+  flex: 0 0 7rem;
+  color: var(--kleur-bruin-zacht);
+}
+
+.editie__namen dd {
+  margin: 0;
+}

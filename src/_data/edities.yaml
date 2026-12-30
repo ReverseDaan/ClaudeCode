@@ -1,0 +1,54 @@
+# ------------------------------------------------------------------
+# Vorige edities (pagina Kalender, onder de komende retraites)
+# ------------------------------------------------------------------
+# Eén blok per editie, de nieuwste bovenaan. Per editie:
+#  - titel, periode, plaats:  de regel die je ziet als het blok dicht is
+#  - tekst:      een korte beschrijving
+#  - map:        de map met de foto's, in src/images/edities/
+#  - fotos:      per foto de bestandsnaam ("bestand"), een beschrijving voor
+#                wie hem niet kan zien ("alt") en breedte en hoogte in
+#                pixels. Van elke foto staat er ook een kleine versie voor
+#                de telefoon in de map: naam-klein.jpg.
+#                Een staande foto krijgt vanzelf twee rijen.
+#  - samenwerking: met wie jullie werkten: "rol", "naam" en, als die er
+#                is, "url" (een link naar de site van die persoon).
+#
+# Gebruik alleen foto's waar iedereen die herkenbaar is toestemming voor
+# gaf, en geen namen van deelnemers.
+# ------------------------------------------------------------------
+
+- titel: "Eerste editie: zomer 2025"
+  periode: "juli 2025"
+  plaats: "de Veluwe"
+  tekst: "Vijf dagen op de Veluwe, met meditatie, yoga, schilderen en veel tijd in de natuur."
+  map: "2025-zomer"
+  fotos:
+    - bestand: "lunch.jpg"
+      alt: "Deelnemers aan een lange tafel in het bos, met borden vol salade en brood met tomaat."
+      breedte: 1400
+      hoogte: 933
+    - bestand: "schilderen-buiten.jpg"
+      alt: "Twee mensen schilderen samen aan een ezel, buiten tussen het groen bij een vijver."
+      breedte: 1100
+      hoogte: 733
+    - bestand: "handpan.jpg"
+      alt: "Twee mensen buigen zich in het gras over een handpan; op de bank ernaast ligt een gitaar."
+      breedte: 1008
+      hoogte: 1511
+    - bestand: "portretten.jpg"
+      alt: "Geschilderde portretten op houten ezels in een schuur met grote ramen."
+      breedte: 1400
+      hoogte: 934
+    - bestand: "ontbijt.jpg"
+      alt: "Kommen met yoghurt, rabarbercompote en noten, met een handgeschreven kaartje erbij."
+      breedte: 1400
+      hoogte: 934
+  samenwerking:
+    # De links volgen later (Daan, 30 dec 2026). Voeg dan een regel toe:
+    #   url: "https://..."
+    - rol: "Kunstenaar"
+      naam: "Jurriaan Wesselink"
+    - rol: "Foto's"
+      naam: "Govert van Loon"
+    - rol: "Klankenbad"
+      naam: "Lotte Bulters"

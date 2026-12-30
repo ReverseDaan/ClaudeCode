@@ -1,6 +1,6 @@
 # 011 — Galerij "Uit onze eerste retraite"
 
-**Status:** In de wacht (foto's volgen later; Daan, 3 nov 2026)
+**Status:** Vervallen: opgegaan in story 048 (vorige edities)
 **Bron:** Drive, map "Stillness & Strokes 2025" (4 foto's: DSCF7179, DSCF7184, DSCF7202, 0N4A0350)
 **Afhankelijk van:** geen
 

@@ -34,6 +34,8 @@ ververst de pagina vanzelf.
 | Los aanbod van Daan en Vincent         | `src/_data/aanbod.yaml`    |
 | "Is dit iets voor mij?"                | `src/_data/pastbijmij.yaml` |
 | Veelgestelde vragen                    | `src/_data/vragen.yaml`    |
+| Vorige edities (Kalender)              | `src/_data/edities.yaml`, foto's in `src/images/edities/` |
+| Stichting tonen of verbergen           | `src/_data/stichting.yaml` (`tonen`) |
 | Kleuren, lettertypes, witruimte        | `src/css/style.css` (bovenaan, onder "Design tokens") |
 | Foto's                                 | `src/images/`              |
 

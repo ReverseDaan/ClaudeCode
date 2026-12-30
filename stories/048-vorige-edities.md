@@ -1,6 +1,6 @@
 # 048 — Vorige edities in de kalender
 
-**Status:** Concept (wacht op de foto's)
+**Status:** Gebouwd — ter review (goedgekeurd door Daan, 30 dec 2026)
 **Bron:** Daan, 30 dec 2026; Miro, frame "De Stiltesmederij.nl", "Eerdere retraites" (namen met links)
 **Geldt voor:** alle vier de opzetten
 **Afhankelijk van:** 047. Vervangt 011 (galerij).
@@ -23,13 +23,13 @@ zodat **ik een echt beeld krijg en vertrouwen heb om me aan te melden**.
 ## Inhoud
 | Onderdeel | Waarde | Status |
 |---|---|---|
-| Titel | Eerste editie: zomer 2025 | Voorstel |
-| Periode en plaats | juli 2025, de Veluwe | Exacte data en plek: zie vraag 3 |
+| Titel | Eerste editie: zomer 2025 | Akkoord |
+| Periode en plaats | juli 2025, de Veluwe | Akkoord; exacte data kunnen later |
 | Tekst | "Vijf dagen op de Veluwe, met meditatie, yoga, schilderen en veel tijd in de natuur." | Bestaande tekst |
-| Kunstenaar | Jurriaan Wesselink, https://www.jurriaanwesselink.com/ | Daan; link uit Miro |
+| Kunstenaar | Jurriaan Wesselink | Daan; link volgt |
 | Foto's | Govert van Loon | Daan |
 | Klankenbad | Lotte Bulters | Daan |
-| Foto's (bestanden) | — | Nog niet ontvangen |
+| Foto's (bestanden) | Lunch in het bos, schilderen bij de vijver, handpan, portretten, ontbijt | Daan; een dubbele foto van de portretten is weggelaten |
 
 ## Acceptatiecriteria
 1. De editie staat onder de komende retraites, begint dicht en opent met muis, toetsenbord en zonder JavaScript.
@@ -41,15 +41,25 @@ zodat **ik een echt beeld krijg en vertrouwen heb om me aan te melden**.
 ## Technische aanpak (kort)
 - `edities.yaml`, een partial `vorige-edities.njk` met `<details>` (zoals bij de veelgestelde vragen), `kalender.njk`, foto's in `src/images/edities/2025-zomer/`
 
-## Open vragen voor Daan
-1. **Foto's:** ze zijn niet meegekomen met je bericht. Wil je ze opnieuw bijvoegen?
-2. **Toestemming per foto:** op het aanmeldformulier van 2025 kon je kiezen tussen "ja", "alleen groepsfoto's op afstand" en "nee". Klopt dat bij iedereen die herkenbaar in beeld is? En zijn Jurriaan, Govert en Lotte akkoord met hun naam op de site, en Govert met het gebruik van zijn foto's?
-3. Exacte data en naam van de locatie erbij, of alleen "juli 2025, de Veluwe"?
-4. Willen Govert en Lotte ook een link?
+## Antwoorden van Daan (30 dec 2026)
+1. Foto's aangeleverd. Eén was dubbel (0N4A0268 en een uitsnede daarvan); het volledige origineel staat op de site.
+2. Iedereen heeft toestemming gegeven.
+3. De links van de kunstenaars volgen later.
 
 ## Definition of Done
-- [ ] Alle acceptatiecriteria gehaald en per criterium gerapporteerd
-- [ ] Alleen bestanden binnen de scope gewijzigd
-- [ ] Geen echte persoonsgegevens, prijzen of data die niet bevestigd zijn
-- [ ] Op mobiel en desktop gecontroleerd
-- [ ] Status bijgewerkt naar `Gebouwd — ter review`
+- [x] Alle acceptatiecriteria gehaald en per criterium gerapporteerd
+- [x] Alleen bestanden binnen de scope gewijzigd
+- [x] Geen echte persoonsgegevens, prijzen of data die niet bevestigd zijn
+- [x] Op mobiel en desktop gecontroleerd
+- [x] Status bijgewerkt naar `Gebouwd — ter review`
+
+## Testresultaat (30 dec 2026)
+| # | Resultaat |
+|---|---|
+| 1 | ✅ Onder de komende retraites, begint dicht, opent met muis en toetsenbord en zonder JavaScript |
+| 2 | ✅ Vijf foto's, elk onder 200 kB, zonder extra gegevens in het bestand, met beschrijving; pas geladen als je de editie opent |
+| 3 | ✅ Drie namen met rol. Links: één regel per persoon toevoegen in `edities.yaml` |
+| 4 | ✅ Geen horizontaal scrollen; tekst en volgorde gelijk in alle opzetten. De stijlcontrole klapt nu ook uitklapblokken open, zodat die tekst wordt meegenomen |
+| 5 | ✅ Beide controles groen |
+
+Op de lunchfoto stond de naam van een deelnemer op een glas; dat plekje is vervaagd.

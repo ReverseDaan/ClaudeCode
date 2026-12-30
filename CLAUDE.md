@@ -239,6 +239,7 @@ claudecode/
     │   ├── stichting.yaml  # KvK, RSIN, zetel, ANBI aan/uit; "tonen" zet de stichting op de site
     │   ├── aanbod.yaml     # los aanbod van Daan en Vincent (Even kennismaken)
     │   ├── praktisch.yaml  # paklijst, voorbereiding, standaardtekst bereikbaarheid
+    │   ├── edities.yaml    # vorige edities: foto's en met wie jullie samenwerkten (Kalender)
     │   ├── vragen.yaml     # veelgestelde vragen
     │   └── pastbijmij.yaml # "Is dit iets voor mij?"
     ├── _includes/
@@ -255,6 +256,7 @@ claudecode/
     │       ├── past-bij-mij.njk    # "Is dit iets voor mij?"
     │       ├── interesselijst.njk  # "Houd me op de hoogte"
     │       ├── aanbod-individueel.njk # los aanbod uit aanbod.yaml (Even kennismaken)
+    │       ├── vorige-edities.njk  # vorige edities uit edities.yaml (Kalender)
     │       ├── aanmeldstappen.njk  # de drie stappen van het aanmelden
     │       ├── landschap.njk       # getekend landschap achter de hero (per stijl)
     │       ├── overgang-penseel.njk # het penseel bij een overgang (Penseel & papier)
@@ -272,7 +274,7 @@ claudecode/
     │   ├── landschap.js    # Home: naam schrijven en diepte (stijl 3)
     │   ├── menu.js
     │   └── stijlwisselaar.js
-    ├── images/             # eigen foto's: deelkaart.jpg (+ bron .svg), hero-retraite-2025.jpg (+ -klein), collage-editie-1.jpg (+ -klein), persoon-daan-2.jpg
+    ├── images/             # eigen foto's: deelkaart.jpg (+ bron .svg), hero-retraite-2025.jpg (+ -klein), collage-editie-1.jpg (+ -klein), persoon-daan-2.jpg; edities/ voor de foto's per vorige editie
     ├── index.njk           # Home
     ├── over-ons/
     │   ├── kennismaken.md  # Even kennismaken (wie we zijn, waarom, hoe we werken)
@@ -330,7 +332,7 @@ Extra stories (buiten het stappenplan):
 - [x] Story 002: stijlwisselaar met vier thema's (sinds story 037: Daan opzet 1 en 2, Vincent opzet 1 en 2): ter review. Zet hem uit vóór de lancering (`site.yaml`).
 - [x] Story 009: "Zet in je agenda" (.ics per retraite): ter review
 - [x] Story 010: ervaringen van deelnemers op Home en Wat en waarom (US-03): ter review
-- [ ] Story 011: galerij: in de wacht tot er foto's zijn
+- [x] Story 011: galerij: vervallen, opgegaan in story 048
 - [x] Story 012: "Is dit iets voor mij?" op Wat en waarom: ter review
 - [x] Story 013: veelgestelde vragen op /vragen/: ter review
 - [x] Story 022: vragen opgeschoond, maaltijden plantaardig, rol Begeleider, menu-item Veelgestelde vragen: ter review
@@ -359,6 +361,7 @@ Extra stories (buiten het stappenplan):
 - [x] Story 045: alle opzetten dezelfde teksten en onderdelen, per opzet een eigen stijlbestand, en een controle die dat bewaakt: ter review
 - [x] Story 046: naam wordt "de Stilte-smederij", aambeeld-icoon weg, "Ons aanbod" heet "Wat kun je verwachten" (adres blijft `/over-ons/aanbod/`): ter review
 - [x] Story 047: volgorde Wat kun je verwachten, los aanbod en "Hoe het begon" naar Even kennismaken, vast menu, stichting verborgen: ter review
+- [x] Story 048: vorige edities op de Kalender, met foto's en met wie we samenwerkten (`edities.yaml`): ter review. De links van de kunstenaars volgen
 - [ ] Story 021: retraites "in voorbereiding": in de wacht (nog niet tonen; Daan, 3 nov 2026)
 
 ## Menu
