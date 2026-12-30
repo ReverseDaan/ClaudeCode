@@ -1,6 +1,7 @@
 ---
 # Pagina "Kalender": het overzicht van alle komende retraites, per maand.
 # De teksten staan hier bovenin; de retraites zelf komen uit src/retraites/.
+# Onderaan staan de vorige edities, uit src/_data/edities.yaml.
 layout: layouts/pagina.njk
 title: "Kalender"
 description: "Alle komende retraites per maand, met datum, locatie en prijs. Geen ervaring nodig."
@@ -27,3 +28,5 @@ leegLink: "Laat het ons weten"
 <p class="retraite-leeg">{{ leeg }} <a href="/contact/">{{ leegLink }}</a>.</p>
 {% endif %}
 {% endif %}
+
+{% include "partials/vorige-edities.njk" %}

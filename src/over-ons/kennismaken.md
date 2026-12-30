@@ -11,15 +11,6 @@ boven: "Over ons"
 title: "Even kennismaken"
 description: "Wie we zijn, waarom we dit doen en hoe we werken: retraites met stilte, meditatie, yoga en creatief werken in de natuur."
 intro: "In een wereld waarin alles om jouw aandacht vraagt, groeit de noodzaak om te kunnen verbinden met jezelf en je omgeving."
-
-# De blokken onderaan de pagina ("Verder lezen")
-routes:
-  - kop: "Wat kun je verwachten"
-    tekst: "Onze retraites, en wat we ieder los aanbieden."
-    url: "/over-ons/aanbod/"
-  - kop: "Over de stichting"
-    tekst: "Hoe het begon en de gegevens van de stichting."
-    url: "/over-ons/stichting/"
 ---
 
 ## Wat we doen
@@ -44,10 +35,14 @@ Creëren is niet alleen een speelse vorm van expressie. Het is ook een krachtig 
 
 De creatieve sessies vormen de rode draad. Daaromheen begeleiden we activiteiten die ze ondersteunen: dagelijkse meditaties, toegankelijke yoga en momenten van verbinding. Zo creëer je ruimte in je hoofd, kom je thuis in je lichaam, en ben je volledig aanwezig in het moment.
 
+## Hoe het begon
+
+Het idee ontstond toen Daan tijdens een reis door India een houtskoolcursus volgde, en ervoer hoe tekenen en stilte elkaar versterken. Samen met Vincent groeide dat uit tot een eigen retraite.
+
+In de zomer van 2025 vond de eerste editie plaats: vijf dagen op de Veluwe, met meditatie, yoga, schilderen en veel tijd in de natuur. Wat we daar leerden, nemen we mee in elke volgende retraite.
+
 ## Wie wij zijn
 
 {% include "partials/personen-lijst.njk" %}
 
-## Verder lezen
-
-{% include "partials/routes.njk" %}
+{% include "partials/aanbod-individueel.njk" %}

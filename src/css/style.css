@@ -209,6 +209,18 @@ a:hover {
   border-bottom: 1px solid var(--kleur-zand-donker);
 }
 
+/* De bovenbalk blijft in beeld bij het scrollen (story 047). Zonder
+   JavaScript is het menu op de telefoon altijd open; dan scrolt hij mee. */
+.js .site-header {
+  position: sticky;
+  top: 0;
+}
+
+/* Spring je naar een plek op de pagina, dan valt die niet achter de balk */
+html {
+  scroll-padding-top: 5.5rem;
+}
+
 .site-header__inner {
   display: flex;
   flex-wrap: wrap;
@@ -296,6 +308,16 @@ a:hover {
 
 .js .hoofdmenu.is-open {
   display: block;
+}
+
+/* Past het open menu niet op het scherm van de telefoon, dan scrolt het */
+@media (max-width: 1199px) {
+  .js .hoofdmenu.is-open {
+    max-height: calc(100vh - 8rem);
+    max-height: calc(100dvh - 8rem);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
 }
 
 .hoofdmenu ul {
@@ -1578,7 +1600,7 @@ html[data-home] main > .sectie--compact {
 
 @media (min-width: 48em) {
   .home-routes {
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
   }
 }
 
@@ -1849,4 +1871,74 @@ html[data-home] main > .sectie--compact {
 
 .lees-verder__rest p {
   margin: 0 0 var(--ruimte-s);
+}
+
+
+/* ------------------------------------------------------------------
+   20. Vorige edities op de Kalender (story 048)
+   ------------------------------------------------------------------ */
+.vorige-edities {
+  margin-top: var(--ruimte-xl);
+}
+
+.editie__waar {
+  color: var(--kleur-bruin-zacht);
+  font-weight: 400;
+}
+
+/* Foto's: op de telefoon onder elkaar, daarboven in twee kolommen */
+.editie__fotos {
+  display: grid;
+  gap: var(--ruimte-s);
+  margin: var(--ruimte-m) 0;
+}
+
+.editie__fotos img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: var(--hoek);
+}
+
+@media (min-width: 48em) {
+  .editie__fotos {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .editie__fotos img {
+    height: 100%;
+    aspect-ratio: 3 / 2;
+    object-fit: cover;
+  }
+
+  /* Een staande foto is zo hoog als twee liggende */
+  .editie__foto--staand {
+    grid-row: span 2;
+    position: relative;
+  }
+
+  .editie__foto--staand img {
+    position: absolute;
+    inset: 0;
+    aspect-ratio: auto;
+  }
+}
+
+.editie__namen {
+  margin: 0;
+}
+
+.editie__namen div {
+  display: flex;
+  gap: var(--ruimte-s);
+  padding: var(--ruimte-xs) 0;
+}
+
+.editie__namen dt {
+  flex: 0 0 7rem;
+  color: var(--kleur-bruin-zacht);
+}
+
+.editie__namen dd {
+  margin: 0;
 }

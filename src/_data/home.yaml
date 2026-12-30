@@ -49,7 +49,8 @@ eerstvolgende:
   kalenderLink: "Alle retraites in de kalender"
 
 routes:
-  # Drie grote links onderaan de pagina.
+  # Grote links onderaan de pagina. "Over de stichting" is verborgen zolang
+  # "tonen" in stichting.yaml op false staat.
   kop: "Verder kijken"
   lijst:
     - kop: "Over ons"
