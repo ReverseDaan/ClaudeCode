@@ -12,7 +12,7 @@ intro: "Een paar dagen vertragen, in een kleine groep in de natuur. Zo ziet dat 
 
 Een paar dagen samen in de natuur, in een kleine groep. De creatieve sessies vormen de rode draad, met daaromheen meditatie, yoga en stilte. Ervaring is niet nodig.
 
-<p><a class="knop" href="/kalender/">Bekijk de kalender</a></p>
+<p><a class="knop" href="/retraites/">Bekijk de retraites</a></p>
 
 {% include "partials/past-bij-mij.njk" %}
 

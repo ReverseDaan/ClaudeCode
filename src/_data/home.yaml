@@ -42,23 +42,7 @@ eerstvolgende:
   # Blok met de eerstvolgende retraite. Welke dat is, bepaalt de site zelf:
   # de eerste retraite in de toekomst.
   kop: "Eerstvolgende retraite"
-  knop: "Vraag een plek aan"
   leeg: "Er staat op dit moment geen nieuwe retraite gepland."
   leegLink: "Laat het ons weten als je bericht wilt"
   # Link onder de kaart
-  kalenderLink: "Alle retraites in de kalender"
-
-routes:
-  # Grote links onderaan de pagina. "Over de stichting" is verborgen zolang
-  # "tonen" in stichting.yaml op false staat.
-  kop: "Verder kijken"
-  lijst:
-    - kop: "Over ons"
-      tekst: "Wie we zijn, waar we voor staan en wat we aanbieden."
-      url: "/over-ons/kennismaken/"
-    - kop: "Kalender"
-      tekst: "Alle retraites op een rij, per maand."
-      url: "/kalender/"
-    - kop: "Over de stichting"
-      tekst: "Wie erachter zitten en waarom we dit doen."
-      url: "/over-ons/stichting/"
+  alleLink: "Alle retraites"
