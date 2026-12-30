@@ -3,10 +3,11 @@
 # hieronder gewoon aan. Wat vroeger op "Over ons" en "Onze filosofie" stond,
 # staat nu samen hier.
 # {{ site | naamHtml | safe }} wordt automatisch de naam uit
-# src/_data/site.yaml (in Daan opzet 2 de proefnaam). Aan het begin van een
+# src/_data/site.yaml. Aan het begin van een
 # zin: {{ site | naamHtml("begin") | safe }}.
 # De begeleiders komen uit src/_data/personen.yaml.
 layout: layouts/pagina.njk
+boven: "Over ons"
 title: "Even kennismaken"
 description: "Wie we zijn, waarom we dit doen en hoe we werken: retraites met stilte, meditatie, yoga en creatief werken in de natuur."
 intro: "In een wereld waarin alles om jouw aandacht vraagt, groeit de noodzaak om te kunnen verbinden met jezelf en je omgeving."
