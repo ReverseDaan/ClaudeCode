@@ -1,39 +1,57 @@
 {# Vorige edities uit src/_data/edities.yaml (pagina Kalender). Elke editie
-   is een blok dat open- en dichtklapt; <details> werkt zonder JavaScript. #}
+   is een blok dat open- en dichtklapt; <details> werkt zonder JavaScript.
+   Foto's met een quote staan in kaders, om en om links en rechts; foto's
+   zonder quote staan er klein onder (story 050). #}
+{% macro plaatje(editie, foto, maat) %}
+{%- set pad = "edities/" + editie.map + "/" + foto.bestand %}
+{%- set padKlein = pad | replace(".jpg", "-klein.jpg") -%}
+<img src="/images/{{ pad }}"
+  {%- if padKlein | afbeeldingBestaat %} srcset="/images/{{ padKlein }} {{ (foto.breedte / 2) | round }}w, /images/{{ pad }} {{ foto.breedte }}w" sizes="{{ maat }}"{% endif %}
+  width="{{ foto.breedte }}" height="{{ foto.hoogte }}" loading="lazy" alt="{{ foto.alt }}">
+{%- endmacro %}
 {% if edities and edities.length %}
 <section class="vorige-edities" aria-labelledby="vorige-edities-kop">
   <h2 id="vorige-edities-kop">Vorige edities</h2>
   <div class="uitklap-lijst">
     {% for editie in edities %}
     <details>
-      <summary>{{ editie.titel }} <span class="editie__waar">{{ editie.periode }}, {{ editie.plaats }}</span></summary>
-      <p>{{ editie.tekst | metLinks | safe }}</p>
-
-      <ul class="editie__fotos kale-lijst">
-        {% for foto in editie.fotos %}
-        {% set pad = "edities/" + editie.map + "/" + foto.bestand %}
-        {% set padKlein = pad | replace(".jpg", "-klein.jpg") %}
-        {% if pad | afbeeldingBestaat %}
-        <li{% if foto.hoogte > foto.breedte %} class="editie__foto--staand"{% endif %}>
-          <img src="/images/{{ pad }}"
-            {%- if padKlein | afbeeldingBestaat %} srcset="/images/{{ padKlein }} {{ (foto.breedte / 2) | round }}w, /images/{{ pad }} {{ foto.breedte }}w" sizes="(min-width: 48em) 22rem, 100vw"{% endif %}
-            width="{{ foto.breedte }}" height="{{ foto.hoogte }}" loading="lazy" alt="{{ foto.alt }}">
-        </li>
-        {% endif %}
-        {% endfor %}
-      </ul>
+      <summary>{{ editie.titel }} <span class="editie__waar">{{ editie.periode }}</span></summary>
 
       {% if editie.samenwerking and editie.samenwerking.length %}
-      <h3>Met wie we samenwerkten</h3>
+      <h3>Mede mogelijk gemaakt door</h3>
       <dl class="editie__namen">
         {% for wie in editie.samenwerking %}
         <div>
           <dt>{{ wie.rol }}</dt>
-          <dd>{% if wie.url %}<a href="{{ wie.url }}" rel="noopener noreferrer">{{ wie.naam }}</a>{% else %}{{ wie.naam }}{% endif %}</dd>
+          <dd>{{ wie.naam }}{% if wie.url %} <a class="editie__link" href="{{ wie.url }}" rel="noopener noreferrer">{{ wie.url | kortAdres }}</a>{% endif %}</dd>
         </div>
         {% endfor %}
       </dl>
       {% endif %}
+
+      <p>{{ editie.tekst | metLinks | safe }}</p>
+
+      {% set kolommen = editie.fotos | quoteKolommen %}
+      {% if kolommen.length %}
+      <div class="editie__quotes">
+        {% for kolom in kolommen %}
+        <div class="editie__kolom">
+          {% for foto in kolom %}
+          <figure class="editie__kaart">
+            <blockquote class="editie__quote"><p>“{{ foto.quote }}”</p></blockquote>
+            {{ plaatje(editie, foto, "(min-width: 48em) 22rem, 85vw") }}
+          </figure>
+          {% endfor %}
+        </div>
+        {% endfor %}
+      </div>
+      {% endif %}
+
+      <ul class="editie__fotos kale-lijst">
+        {% for foto in editie.fotos %}{% if not foto.quote %}
+        <li>{{ plaatje(editie, foto, "10rem") }}</li>
+        {% endif %}{% endfor %}
+      </ul>
     </details>
     {% endfor %}
   </div>
