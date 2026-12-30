@@ -2,24 +2,29 @@
 layout: layouts/base.njk
 ---
 {# Pagina van één retraite. Alle gegevens komen uit het retraitebestand in
-   src/retraites/; de praktische informatie uit src/_data/praktisch.yaml. #}
+   src/retraites/; de tekst van het aanmeldblok uit src/_data/aanmelden.yaml. #}
 {% set slug = page.fileSlug %}
 {% set datum = start | datumBereik(eind) %}
 {% set voorbij = eind | isVoorbij %}
-{# Aanmeldformulier (site.yaml of eigen aanmeldlink); leeg = naar de aanmeldpagina #}
-{% set formulier = { titel: titel, start: start, eind: eind, aanmeldlink: aanmeldlink } | aanmeldUrl(site) %}
+{# De aanmeldknop: het formulier (site.yaml, of een eigen aanmeldlink in het
+   retraitebestand). Is er geen formulier, dan opent de knop een mail. #}
+{% set knopTekst = aanmelden.knopVol if status == "vol" else aanmelden.knop %}
+{% set knopLink = { titel: titel, start: start, eind: eind, aanmeldlink: aanmeldlink } | aanmeldUrl(site) %}
+{% if not knopLink %}
+  {% set onderwerp = "Aanmelden: " + titel + " (" + datum + ")" %}
+  {% set knopLink = "mailto:" + site.contact.email + "?subject=" + (onderwerp | urlencode) %}
+{% endif %}
 {# Evenementgegevens voor zoekmachines: alleen voor bevestigde, komende retraites #}
-{% set aanmeldAdres = formulier or ((site.adres | replace(r/\/$/, "")) + "/aanmelden/#" + slug) %}
-{% set evenement = { titel: titel, samenvatting: samenvatting, start: start, eind: eind, bevestigd: bevestigd, locatie: locatie, prijs: prijs, status: status } | eventGegevens(site, page.url, aanmeldAdres) %}
+{% set evenement = { titel: titel, samenvatting: samenvatting, start: start, eind: eind, bevestigd: bevestigd, locatie: locatie, prijs: prijs, status: status } | eventGegevens(site, page.url) %}
 {% if evenement %}
 <script type="application/ld+json">
 {{ evenement | jsonLd | safe }}
 </script>
 {% endif %}
-<article class="pagina retraite-pagina">
+<article class="pagina retraite-pagina{% if not voorbij %} retraite-pagina--aanmelden{% endif %}">
   <header class="pagina__kop">
     <div class="container">
-      <p class="retraite-pagina__terug"><a href="/kalender/">← Naar de kalender</a></p>
+      <p class="retraite-pagina__terug"><a href="/retraites/">← Alle retraites</a></p>
       <div class="retraite-kaart__labels">
         {% if voorbij %}
           <span class="retraite-label retraite-label--voorbij">Voorbij</span>
@@ -36,7 +41,7 @@ layout: layouts/base.njk
 
   <div class="container pagina__tekst">
     {% if voorbij %}
-      <p class="melding" role="note"><strong>Deze retraite is voorbij.</strong> Bekijk de <a href="/kalender/">komende retraites</a>.</p>
+      <p class="melding" role="note"><strong>Deze retraite is voorbij.</strong> Bekijk de <a href="/retraites/">komende retraites</a>.</p>
     {% endif %}
 
     <dl class="retraite-kaart__feiten retraite-pagina__feiten">
@@ -57,19 +62,19 @@ layout: layouts/base.njk
     </dl>
 
     {% if not voorbij %}
-      {% if formulier %}
-        {% set knopTekst = ("Zet me op de wachtlijst" if status == "vol" else "Vraag een plek aan") + " via het formulier" %}
-        {% set knopLink = formulier %}
-      {% else %}
-        {% set knopTekst = "Op de wachtlijst" if status == "vol" else "Aanmelden" %}
-        {% set knopLink = "/aanmelden/#" + slug %}
-      {% endif %}
-      <p class="retraite-pagina__acties">
-        <a class="knop" href="{{ knopLink }}">{{ knopTekst }}</a>
-        <a class="knop knop--rustig" href="/kalender/{{ slug }}.ics" download>Zet in je agenda</a>
-      </p>
-      <h2 class="sr-only">Zo werkt aanmelden</h2>
-      {% set kort = true %}{% include "partials/aanmeldstappen.njk" %}
+      <p class="retraite-pagina__acties"><a class="knop knop--rustig" href="/retraites/{{ slug }}.ics" download>Zet in je agenda</a></p>
+    {% endif %}
+
+    {# Laptop: rechts, naast de kop en de tekst, en blijft in beeld bij het scrollen. Telefoon: hier,
+       boven de beschrijving, met de knop vast onderaan het scherm. #}
+    {% if not voorbij %}
+    <div class="aanmeldblok-baan">
+    <aside class="aanmeldblok" aria-labelledby="aanmeldblok-kop">
+      <h2 class="aanmeldblok__kop" id="aanmeldblok-kop">{{ aanmelden.kop }}</h2>
+      {% include "partials/aanmeldstappen.njk" %}
+      <p class="aanmeldblok__actie"><a class="knop" href="{{ knopLink }}">{{ knopTekst }}</a></p>
+    </aside>
+    </div>
     {% endif %}
 
     <h2>Over deze retraite</h2>
@@ -86,41 +91,6 @@ layout: layouts/base.njk
     {% if personenLijst.length %}
       <h2>Begeleiding</h2>
       {% include "partials/personen-lijst.njk" %}
-    {% endif %}
-
-    <h2>Praktische informatie</h2>
-    <div class="uitklap-lijst">
-      <details>
-        <summary>Wat neem je mee?</summary>
-        {% for groep in praktisch.paklijst %}
-          <h3>{{ groep.kop }}</h3>
-          <ul>{% for punt in groep.punten %}<li>{{ punt }}</li>{% endfor %}</ul>
-        {% endfor %}
-      </details>
-      <details>
-        <summary>Voorbereiding</summary>
-        <ul>{% for punt in praktisch.voorbereiding %}<li>{{ punt }}</li>{% endfor %}</ul>
-      </details>
-      {% if verblijf %}
-      <details>
-        <summary>Slapen</summary>
-        <p>{{ verblijf }}</p>
-      </details>
-      {% endif %}
-      {% if digitale_rust %}
-      <details>
-        <summary>Digitale rust</summary>
-        <p>{{ praktisch.digitale_rust_standaard }}</p>
-      </details>
-      {% endif %}
-      <details>
-        <summary>Bereikbaarheid</summary>
-        <p>{{ bereikbaarheid or praktisch.bereikbaarheid_standaard }}</p>
-      </details>
-    </div>
-
-    {% if not voorbij %}
-      <p class="pagina__actie"><a class="knop" href="{{ knopLink }}">{{ knopTekst }}</a></p>
     {% endif %}
   </div>
 </article>

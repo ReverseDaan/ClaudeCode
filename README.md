@@ -28,13 +28,14 @@ ververst de pagina vanzelf.
 | -------------------------------------- | -------------------------- |
 | Naam, contactgegevens, social, menu    | `src/_data/site.yaml`      |
 | KvK, RSIN, statutaire zetel, ANBI      | `src/_data/stichting.yaml` |
-| Tekst van een gewone pagina            | `src/<pagina>.md` (bijv. `src/kalender.md`) |
+| Tekst van een gewone pagina            | `src/<pagina>.md` (bijv. `src/contact.md`) |
 | Teksten op de homepagina               | `src/_data/home.yaml`      |
 | Even kennismaken, Wat kun je verwachten| `src/over-ons/kennismaken.md`, `src/over-ons/aanbod.md` |
 | Los aanbod van Daan en Vincent         | `src/_data/aanbod.yaml`    |
 | "Is dit iets voor mij?"                | `src/_data/pastbijmij.yaml` |
-| Veelgestelde vragen                    | `src/_data/vragen.yaml`    |
-| Vorige edities (Kalender)              | `src/_data/edities.yaml`, foto's in `src/images/edities/` |
+| Titel en intro van Retraites           | bovenin `src/retraites.njk` |
+| De stappen en de knop bij het aanmelden | `src/_data/aanmelden.yaml` |
+| Vorige edities (Retraites)             | `src/_data/edities.yaml`, foto's in `src/images/edities/` |
 | Stichting tonen of verbergen           | `src/_data/stichting.yaml` (`tonen`) |
 | Kleuren, lettertypes, witruimte        | `src/css/style.css` (bovenaan, onder "Design tokens") |
 | Foto's                                 | `src/images/`              |
@@ -45,8 +46,8 @@ hem daar aan, dan verandert hij overal op de site.
 ## Een link in een tekst zetten
 
 Typ `[tekst](https://adres)`. Voor een pagina van de site zelf laat je het
-begin weg, bijvoorbeeld `[onze kalender](/kalender/)`. Dit werkt in de bio's,
-het losse aanbod, de antwoorden bij de vragen, de tekst van een vorige editie
+begin weg, bijvoorbeeld `[onze retraites](/retraites/)`. Dit werkt in de bio's,
+het losse aanbod, de tekst van een vorige editie
 en in alle `.md`-bestanden (onder de tweede `---`).
 
 ## Een retraite toevoegen
@@ -65,13 +66,8 @@ toe, ook zonder programmeerkennis, rechtstreeks op GitHub:
 5. Klik op **Commit changes**. Na ongeveer een minuut is de site bijgewerkt.
 
 Elke retraite krijgt vanzelf een eigen pagina, bijv.
-`/kalender/2027-04-voorjaar/`. De paklijst en de voorbereidingstips op die
-pagina staan in `src/_data/praktisch.yaml` en gelden voor alle retraites. Wil
-je per retraite vertellen hoe je er komt, vul dan in het retraitebestand het
-veld `bereikbaarheid` in. Op dezelfde manier vul je per retraite
-`aankomst` en `vertrek` in (anders staat er "volgt"), `verblijf` (hoe je
-slaapt; zonder dit veld staat het blok "Slapen" er niet) en
-`digitale_rust: true` (dan staat het blok "Digitale rust" erbij).
+`/retraites/2027-04-voorjaar/`, met rechts het aanmeldblok. Per retraite kun
+je ook `aankomst` en `vertrek` invullen; anders staat er "volgt".
 
 Een retraite wijzigen (bijv. de status op `vol` zetten) gaat op dezelfde
 manier: bestand openen, potloodje, aanpassen, **Commit changes**.
@@ -86,7 +82,8 @@ met hun code (bijv. `daan`).
 ## Aanmeldformulier koppelen
 
 Aanmelden gaat via een Google Form in het gedeelde account. Zolang er geen
-formulier gekoppeld is, opent de knop "Vraag een plek aan" een mail.
+formulier gekoppeld is (`url: ""`), opent de aanmeldknop een mail. **Nu staat
+er een nepadres; vervang dat vóór de lancering.**
 
 1. Maak het formulier in Google Forms. Zet de vraag **Retraite** als eerste
    vraag (kort antwoord). Zet onder **Instellingen → Antwoorden** aan:
@@ -99,8 +96,8 @@ formulier gekoppeld is, opent de knop "Vraag een plek aan" een mail.
    menu met de drie puntjes → **Vooraf ingevulde link ophalen**. Vul bij
    Retraite iets in, klik **Link ophalen** en kopieer de link. Daarin staat
    iets als `entry.123456789=...`. Zet `entry.123456789` bij `retraiteVeld`.
-4. **Commit changes.** De knoppen op de aanmeldpagina en op de pagina van elke
-   retraite openen nu het formulier, met de retraite al ingevuld.
+4. **Commit changes.** De knop op de pagina van elke retraite
+   opent nu het formulier, met de retraite al ingevuld.
 
 Heeft één retraite een eigen formulier, zet dan in dat retraitebestand een
 `aanmeldlink`. Die gaat voor het algemene formulier.
@@ -176,7 +173,7 @@ Pages"):
 - bij elke push of merge naar `main`; na ongeveer een minuut staat de nieuwe
   versie online;
 - elke nacht rond 04:00, zodat een retraite die voorbij is vanzelf van Home,
-  en de Kalender verdwijnt, ook als er niets is aangepast.
+  en Retraites verdwijnt, ook als er niets is aangepast.
 
 Een adres dat niet bestaat, toont de eigen pagina "Pagina niet gevonden"
 (`src/404.md`).

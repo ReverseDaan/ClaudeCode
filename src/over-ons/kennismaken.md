@@ -21,7 +21,7 @@ Met {{ site | naamHtml | safe }} nodigen we je uit voor een intieme en bezielde 
 
 {{ site | naamHtml("begin") | safe }} is er voor iedereen die verlangt naar verdieping in creativiteit, in stilte en in contact met de natuur. Ervaring is niet nodig. Alleen de wens om te vertragen, te ontdekken en op te laden.
 
-<p><a class="knop" href="/kalender/">Bekijk de retraites</a></p>
+<p><a class="knop" href="/retraites/">Bekijk de retraites</a></p>
 
 ## Waarom
 

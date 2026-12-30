@@ -31,7 +31,7 @@ layout: layouts/base.njk
     {#- Dezelfde naam als gewone tekst, voor de opzetten met een band -#}
     <p class="hero__naamkop" data-vorm aria-hidden="true">{{ site | naam("begin") }}</p>
     <p class="hero__slogan">{{ home.hero.slogan }}</p>
-    <a class="knop" href="/kalender/">{{ home.hero.knop }}</a>
+    <a class="knop" href="/retraites/">{{ home.hero.knop }}</a>
   </div>
   {#- loading="lazy": in een opzet zonder collage wordt hij niet opgehaald. -#}
   {% if home.hero.collage | afbeeldingBestaat %}
@@ -62,10 +62,10 @@ layout: layouts/base.njk
     <h2 class="sectie__kop" id="eerstvolgende-kop">{{ home.eerstvolgende.kop }}</h2>
     {% if eerstvolgende %}
       <div class="home-eerstvolgende">
-        {% set retraite = eerstvolgende %}{% set knop = "aanmelden" %}{% set knopLabel = home.eerstvolgende.knop %}
+        {% set retraite = eerstvolgende %}
         {% include "partials/retraite-kaart.njk" %}
       </div>
-      <p class="home-eerstvolgende__meer"><a href="/kalender/">{{ home.eerstvolgende.kalenderLink }} →</a></p>
+      <p class="home-eerstvolgende__meer"><a href="/retraites/">{{ home.eerstvolgende.alleLink }} →</a></p>
     {% elif site.interesselijst.url %}
       <p class="retraite-leeg">{{ home.eerstvolgende.leeg }}</p>
       {% include "partials/interesselijst.njk" %}
@@ -87,21 +87,7 @@ layout: layouts/base.njk
 </section>
 {% endif %}
 
-{% include "partials/penseelstreek.njk" %}
-
-{# 6. Drie routes naar de rest van de site #}
-<section class="sectie" aria-labelledby="routes-kop">
-  <div class="container">
-    <h2 class="sectie__kop" id="routes-kop">{{ home.routes.kop }}</h2>
-    <ul class="home-routes kale-lijst">
-      {% for route in home.routes.lijst | zichtbaar %}
-      <li><a class="home-route" href="{{ route.url }}"><span class="home-route__kop">{{ route.kop }}</span><span class="home-route__tekst">{{ route.tekst }}</span></a></li>
-      {% endfor %}
-    </ul>
-  </div>
-</section>
-
-{# 7. Houd me op de hoogte (alleen als de link in site.yaml staat; staat hij
+{# 6. Houd me op de hoogte (alleen als de link in site.yaml staat; staat hij
    al bij "Eerstvolgende retraite" omdat er niets gepland is, dan niet nog eens) #}
 {% if site.interesselijst.url and eerstvolgende %}
 <section class="sectie sectie--compact">

@@ -19,12 +19,7 @@
   --kleur-bruin-zacht: #4a4f6e;
   --kleur-oker: #f2b33d;         /* saffraangeel, voor knoppen */
   --kleur-oker-licht: #f5c45f;
-  --kleur-groen: #3e8a5c;        /* een vleugje groen, voor details */
 
-  --hero-gloed-1: #f2b33d;
-  --hero-gloed-2: #2d3fa8;
-  --hero-verloop-van: #f6f0e4;
-  --hero-verloop-naar: #ebe0cc;
 
   --font-kop: "Fraunces", Georgia, serif;
   --hoek: 4px;
@@ -173,15 +168,10 @@
 /* Iets onregelmatige randen aan vlakken en kaarten, als gescheurd papier */
 [data-thema="penseel"] .retraite-kaart,
 [data-thema="penseel"] .ervaring,
-[data-thema="penseel"] .home-route,
 [data-thema="penseel"] .persoon-kaart,
 [data-thema="penseel"] .melding,
 [data-thema="penseel"] .interesselijst {
   border-radius: 6px 3px 7px 2px / 3px 7px 2px 6px;
-}
-
-[data-thema="penseel"] .home-route {
-  border-left-color: var(--kleur-aarde);
 }
 
 @media (prefers-reduced-motion: reduce) {

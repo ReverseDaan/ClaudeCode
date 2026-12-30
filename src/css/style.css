@@ -9,7 +9,7 @@
    6. Homepagina
    7. Gewone pagina's
    8. Stijlwisselaar (tijdelijk, om thema's te vergelijken)
-   9. Retraites: kaarten, kalender en aanmelden
+   9. Retraites: kaarten, overzicht en aanmelden
   10. Inhoudspagina's: tabellen, citaten, personen en meldingen
   11. Pagina van één retraite en uitklapblokken
   12. Ervaringen en secties op Home
@@ -44,10 +44,6 @@
   --kleur-oker-licht: #d9b066;   /* oker bij hover */
 
   /* Kleuren van de hero zolang er nog geen foto is (een bosverloop) */
-  --hero-gloed-1: #7d8b55;
-  --hero-gloed-2: #4b5a2e;
-  --hero-verloop-van: #56653a;
-  --hero-verloop-naar: #2f3a1c;
 
   /* Lettertypes */
   --font-kop: "Cormorant Garamond", Georgia, "Times New Roman", serif;
@@ -1032,11 +1028,10 @@ html {
 
 
 /* ------------------------------------------------------------------
-   9. Retraites: kaarten, kalender en aanmelden
-   Gebruikt op Retraites en events, Kalender en Aanmelden.
+   9. Retraites: kaarten, overzicht en aanmelden
    ------------------------------------------------------------------ */
 
-/* Tekst alleen voor schermlezers (bijv. "Aanmelden: Voorjaarsretraite") */
+/* Tekst alleen voor schermlezers (bijv. "Bekijken: Voorjaarsretraite") */
 .sr-only {
   position: absolute;
   width: 1px;
@@ -1095,13 +1090,6 @@ html {
   color: var(--kleur-bruin-zacht);
 }
 
-/* "Jouw keuze" verschijnt alleen bij de retraite waar je vandaan kwam */
-.retraite-label--gekozen {
-  display: none;
-  background: var(--kleur-oker);
-  color: var(--kleur-bruin);
-}
-
 .retraite-kaart__titel {
   font-size: var(--kop-3);
   margin-bottom: var(--ruimte-s);
@@ -1128,7 +1116,7 @@ html {
   margin-bottom: var(--ruimte-m);
 }
 
-/* Kalender: kop per maand */
+/* Retraites: kop per maand */
 .kalender-maand + .kalender-maand {
   margin-top: var(--ruimte-l);
 }
@@ -1139,19 +1127,13 @@ html {
   padding-bottom: var(--ruimte-xs);
 }
 
-/* Aanmelden: uitleg en melding */
-.aanmeld-kop {
-  font-size: var(--kop-3);
-}
-
-/* De drie stappen van het aanmelden: op mobiel onder elkaar,
-   vanaf tabletbreedte naast elkaar. */
+/* De drie stappen van het aanmelden */
 .aanmeldstappen {
   list-style: none;
   padding: 0;
   margin: 0 0 var(--ruimte-m);
   display: grid;
-  gap: var(--ruimte-m);
+  gap: var(--ruimte-s);
 }
 
 .aanmeldstap {
@@ -1190,62 +1172,6 @@ html {
   font-size: var(--tekst-groot);
   line-height: 1.25;
   margin-bottom: 0.25rem;
-}
-
-/* Korte versie op de pagina van een retraite: alleen de koppen */
-.aanmeldstappen--kort {
-  gap: var(--ruimte-s);
-  margin-top: var(--ruimte-s);
-}
-
-.aanmeldstappen--kort .aanmeldstap {
-  align-items: center;
-}
-
-.aanmeldstappen--kort .aanmeldstap__cijfer {
-  width: 2.25rem;
-  height: 2.25rem;
-  font-size: var(--tekst-basis);
-}
-
-.aanmeldstappen--kort .aanmeldstap__kop {
-  font-family: inherit;
-  font-size: var(--tekst-klein);
-  margin: 0;
-}
-
-@media (min-width: 48em) {
-  .aanmeldstappen {
-    grid-template-columns: repeat(3, 1fr);
-  }
-
-  /* Naast elkaar staat het cijfer boven de tekst, zodat de kolommen
-     breed genoeg blijven. De korte versie blijft onder elkaar. */
-  .aanmeldstappen:not(.aanmeldstappen--kort) .aanmeldstap {
-    flex-direction: column;
-  }
-
-  .aanmeldstappen--kort {
-    grid-template-columns: none;
-  }
-}
-
-.aanmeld-melding {
-  background: var(--kleur-zand-donker);
-  border-radius: var(--hoek);
-  padding: var(--ruimte-s) var(--ruimte-m);
-  margin-block: var(--ruimte-l);
-}
-
-/* De retraite waar je vandaan kwam (bijv. /aanmelden/#2027-04-voorjaar) */
-.retraite-lijst--aanmelden .retraite-kaart:target {
-  border-color: var(--kleur-oker);
-  border-left-color: var(--kleur-oker);
-  box-shadow: 0 0 0 3px var(--kleur-oker);
-}
-
-.retraite-lijst--aanmelden .retraite-kaart:target .retraite-label--gekozen {
-  display: inline-block;
 }
 
 .retraite-leeg {
@@ -1380,10 +1306,6 @@ html {
   margin: 0;
 }
 
-.pagina__actie {
-  margin-top: var(--ruimte-l);
-}
-
 /* Opvallende melding, bijv. "voorbeeldgegevens" */
 .melding {
   padding: var(--ruimte-s) var(--ruimte-m);
@@ -1415,7 +1337,6 @@ html {
 
 /* ------------------------------------------------------------------
    11. Pagina van één retraite en uitklapblokken
-  12. Ervaringen en secties op Home
    ------------------------------------------------------------------ */
 .retraite-pagina__terug {
   margin: 0 0 var(--ruimte-s);
@@ -1434,6 +1355,107 @@ html {
   margin-bottom: var(--ruimte-l);
 }
 
+/* Het aanmeldblok (story 051). Telefoon: tussen de gegevens en de
+   beschrijving, met de knop in een balk vast onderaan het scherm. */
+.aanmeldblok {
+  margin-bottom: var(--ruimte-l);
+  padding: var(--ruimte-m);
+  background: var(--kleur-zand);
+  border: 1px solid var(--kleur-zand-donker);
+  border-radius: var(--hoek);
+}
+
+.pagina__tekst .aanmeldblok__kop {
+  margin: 0 0 var(--ruimte-s);
+  font-size: var(--kop-3);
+}
+
+.aanmeldblok .aanmeldstap {
+  font-size: var(--tekst-klein);
+  line-height: 1.5;
+}
+
+.aanmeldblok .aanmeldstap__cijfer {
+  width: 2.25rem;
+  height: 2.25rem;
+  font-size: var(--tekst-basis);
+}
+
+.aanmeldblok .aanmeldstappen {
+  margin-bottom: 0;
+}
+
+.aanmeldblok__actie {
+  position: fixed;
+  z-index: 15;
+  inset: auto 0 0;
+  margin: 0;
+  padding: var(--ruimte-xs) var(--ruimte-m) max(var(--ruimte-xs), env(safe-area-inset-bottom));
+  background: var(--kleur-zand);
+  border-top: 1px solid var(--kleur-zand-donker);
+}
+
+.aanmeldblok__actie .knop {
+  display: block;
+  text-align: center;
+}
+
+@media (max-width: 1023px) {
+  /* Ruimte voor de balk, zodat de voettekst er niet achter valt */
+  body:has(.aanmeldblok) {
+    padding-bottom: 5rem;
+  }
+
+  body:has(.aanmeldblok) .stijlwisselaar {
+    bottom: 5.5rem;
+  }
+}
+
+/* Laptop: het aanmeldblok staat rechts, in een baan die zo hoog is als de
+   hele pagina. Daarbinnen schuift het mee, onder de bovenbalk. */
+@media (min-width: 1024px) {
+  .retraite-pagina--aanmelden {
+    --blok: 23rem;
+    --pagina: calc(var(--breedte-tekst) + var(--blok) + 5 * var(--ruimte-m));
+    position: relative;
+  }
+
+  .retraite-pagina--aanmelden .pagina__kop > .container,
+  .retraite-pagina--aanmelden .pagina__tekst {
+    max-width: var(--pagina);
+    padding-right: calc(var(--blok) + 4 * var(--ruimte-m));
+  }
+
+  .aanmeldblok-baan {
+    position: absolute;
+    z-index: 1;
+    top: 0;
+    bottom: 0;
+    right: max(var(--ruimte-m), calc((100% - var(--pagina)) / 2 + var(--ruimte-m)));
+    width: var(--blok);
+    padding-block: var(--ruimte-s);
+  }
+
+  .aanmeldblok {
+    position: sticky;
+    top: 5.75rem;
+    margin: 0;
+  }
+
+  .aanmeldblok__actie {
+    position: static;
+    margin-top: var(--ruimte-s);
+    padding: 0;
+    background: none;
+    border: 0;
+  }
+
+  .aanmeldblok__actie .knop {
+    padding-inline: var(--ruimte-xs);
+    font-size: 1rem;
+  }
+}
+
 .retraite-kaart__titel a {
   color: inherit;
   text-decoration: none;
@@ -1441,10 +1463,6 @@ html {
 
 .retraite-kaart__titel a:hover {
   text-decoration: underline;
-}
-
-.retraite-kaart__meer {
-  margin: 0 0 var(--ruimte-s);
 }
 
 .retraite-label--voorbij {
@@ -1495,21 +1513,6 @@ html {
 
 .knop--rustig:hover {
   background: var(--kleur-zand-donker);
-}
-
-.retraite-pagina__acties {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--ruimte-s);
-}
-
-/* Veelgestelde vragen: groepen met uitklapblokken */
-.vragen-groep {
-  margin-bottom: var(--ruimte-l);
-}
-
-.vragen-groep h2 {
-  margin-top: 0;
 }
 
 .uitklap-lijst details p:last-child {
@@ -1581,56 +1584,9 @@ html[data-home] main > .sectie--compact {
   margin-bottom: 0;
 }
 
-/* Home: sectie op een zandvlak */
-.sectie--zand {
-  background: var(--kleur-zand-donker);
-}
-
-
 /* Home: eerstvolgende retraite */
 .home-eerstvolgende {
   max-width: 40rem;
-}
-
-/* Home: drie routes als grote links */
-.home-routes {
-  display: grid;
-  gap: var(--ruimte-m);
-}
-
-@media (min-width: 48em) {
-  .home-routes {
-    grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
-  }
-}
-
-.home-route {
-  display: block;
-  height: 100%;
-  padding: var(--ruimte-m);
-  border: 1px solid var(--kleur-zand-donker);
-  border-left: 4px solid var(--kleur-mos);
-  border-radius: var(--hoek);
-  color: var(--kleur-bruin);
-  text-decoration: none;
-}
-
-.home-route:hover {
-  background: var(--kleur-zand-donker);
-}
-
-.home-route__kop {
-  display: block;
-  font-family: var(--font-kop);
-  font-size: var(--kop-3);
-  color: var(--kleur-mos);
-  text-decoration: underline;
-  text-underline-offset: 0.2em;
-}
-
-.home-route__tekst {
-  display: block;
-  margin-top: var(--ruimte-xs);
 }
 
 /* Scheidingslijn als penseelstreek */
@@ -1875,7 +1831,7 @@ html[data-home] main > .sectie--compact {
 
 
 /* ------------------------------------------------------------------
-   20. Vorige edities op de Kalender (story 048)
+   20. Vorige edities, op de pagina Retraites (story 048)
    ------------------------------------------------------------------ */
 .vorige-edities {
   margin-top: var(--ruimte-xl);

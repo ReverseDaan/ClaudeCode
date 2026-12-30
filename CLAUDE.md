@@ -86,18 +86,15 @@ opzet 2** (`zand`) zijn van Daan, **Vincent opzet 1** (`penseel`) en
 Daan heeft de pagina-opzet goedgekeurd (`docs/pagina-opzet.md`, story-overzicht
 US-01 t/m US-19). Daarin zijn deze punten besloten:
 
-- **Menu en pagina's: volg het siteplan**, plus "Veelgestelde vragen" (Daan,
-  3 nov 2026, story 022) en zonder "Retraites en events", omdat de Kalender
-  hetzelfde overzicht is (Daan, 4 nov 2026, story 030). Home · Over ons
-  (Even kennismaken · Wat kun je verwachten · Over de stichting) · Kalender · Aanmelden ·
-  Veelgestelde vragen · Contact. "Over ons" is zelf geen pagina, alleen de
-  kop van het uitklapmenu (Daan, 24 nov 2026, story 042).
-  Pagina's van losse retraites staan op `/kalender/<naam>/`.
-  Sinds story 035 (Daan, 5 nov 2026) heet "Wat en waarom" **"Over ons"**
-  met subpagina's; sinds story 042 zijn "Over ons" en "Onze filosofie" samen
-  **"Even kennismaken"** (`/over-ons/kennismaken/`). Verder `/over-ons/aanbod/`
-  (de retraites; het losse aanbod staat sinds story 047 op Even kennismaken)
-  en `/over-ons/stichting/`. "Programma" vervalt.
+- **Menu en pagina's** (Daan, 30 dec 2026, story 051): Home · Over ons (Even
+  kennismaken · Wat kun je verwachten) · Retraites · Contact. Dit gaat vóór het
+  siteplan. "Over ons" is zelf geen pagina, alleen de kop van het uitklapmenu
+  (story 042). Adressen: `/over-ons/kennismaken/`, `/over-ons/aanbod/`,
+  `/retraites/` en per retraite `/retraites/<naam>/`.
+- **Aanmelden** gaat vanaf de pagina van een retraite, met een blok dat in beeld
+  blijft (laptop: rechts; telefoon: de knop onderaan). Er is geen aparte
+  aanmeldpagina en geen pagina Veelgestelde vragen of "Praktische informatie"
+  meer (Daan, story 051). Voeg ze niet opnieuw toe zonder vraag.
 - **De stichting is verborgen** zolang er geen stichting is (Daan, 30 dec 2026,
   story 047): `tonen: false` in `stichting.yaml`. Dan is er geen pagina, geen
   link en geen KvK/RSIN/zetel op de site.
@@ -109,6 +106,8 @@ US-01 t/m US-19). Daarin zijn deze punten besloten:
   databestand dat aangeeft.
 - **Formulierdienst:** Google Forms (stories 014 en 018). Meldingen naar de
   gedeelde mailbox en een kopie aan de aanvrager regel je in Google Forms.
+  Tot het formulier er is, staat er een nepadres in `site.yaml`
+  (`aanmelden-via-google-forms.nl`); vervangen vóór de lancering.
   Aanbetaling € 100; annuleringstermijnen als in editie 1 (Daan, 3 nov 2026).
 - **Gedeeld account:** de repo staat nu onder ReverseDaan. Overzetten naar een
   gedeeld account of een organisatie-account gebeurt later.
@@ -238,9 +237,8 @@ claudecode/
     │   ├── personen.yaml   # begeleiders en bestuursleden
     │   ├── stichting.yaml  # KvK, RSIN, zetel, ANBI aan/uit; "tonen" zet de stichting op de site
     │   ├── aanbod.yaml     # los aanbod van Daan en Vincent (Even kennismaken)
-    │   ├── praktisch.yaml  # paklijst, voorbereiding, standaardtekst bereikbaarheid
-    │   ├── edities.yaml    # vorige edities: foto's en met wie jullie samenwerkten (Kalender)
-    │   ├── vragen.yaml     # veelgestelde vragen
+    │   ├── aanmelden.yaml  # de drie stappen en de knop van het aanmeldblok
+    │   ├── edities.yaml    # vorige edities: foto's en met wie jullie samenwerkten (Retraites)
     │   └── pastbijmij.yaml # "Is dit iets voor mij?"
     ├── _includes/
     │   ├── layouts/
@@ -256,7 +254,7 @@ claudecode/
     │       ├── past-bij-mij.njk    # "Is dit iets voor mij?"
     │       ├── interesselijst.njk  # "Houd me op de hoogte"
     │       ├── aanbod-individueel.njk # los aanbod uit aanbod.yaml (Even kennismaken)
-    │       ├── vorige-edities.njk  # vorige edities uit edities.yaml (Kalender)
+    │       ├── vorige-edities.njk  # vorige edities uit edities.yaml (Retraites)
     │       ├── aanmeldstappen.njk  # de drie stappen van het aanmelden
     │       ├── landschap.njk       # getekend landschap achter de hero (per stijl)
     │       ├── overgang-penseel.njk # het penseel bij een overgang (Penseel & papier)
@@ -279,11 +277,9 @@ claudecode/
     ├── over-ons/
     │   ├── kennismaken.md  # Even kennismaken (wie we zijn, waarom, hoe we werken)
     │   └── aanbod.md       # Wat kun je verwachten (de retraites)
-    ├── kalender.njk        # overzicht van alle komende retraites, per maand
-    ├── aanmelden.njk
+    ├── retraites.njk       # Retraites: komende retraites per maand, en vorige edities
     ├── stichting.md        # Over de stichting (/over-ons/stichting/)
     ├── contact.md
-    ├── vragen.njk          # Veelgestelde vragen
     ├── agenda.njk          # maakt per retraite een .ics-bestand
     ├── sitemap.njk         # /sitemap.xml
     ├── robots.njk          # /robots.txt
@@ -364,10 +360,11 @@ Extra stories (buiten het stappenplan):
 - [x] Story 048: vorige edities op de Kalender, met foto's en met wie we samenwerkten (`edities.yaml`): ter review
 - [x] Story 049: links `[tekst](https://adres)` in aanbod, bio's, antwoorden en edities (filter `metLinks`); Daans aanbod "Live meditaties": ter review
 - [x] Story 050: vorige editie "Schilderen op de Veluwe" met quotes bij de foto's in een kader (veld `quote`), "Mede mogelijk gemaakt door" met losse links: ter review
+- [x] Story 051: "Kalender" heet "Retraites" (`/retraites/`), één knop "Bekijken", aanmelden op de pagina van de retraite met een meebewegend blok; Aanmelden, Veelgestelde vragen, Praktische informatie en "Verder kijken" weg; opgeruimd: ter review
 - [ ] Story 021: retraites "in voorbereiding": in de wacht (nog niet tonen; Daan, 3 nov 2026)
 
 ## Menu
 
-Home · Over ons (Even kennismaken · Wat kun je verwachten) · Kalender · Aanmelden · Veelgestelde vragen · Contact
+Home · Over ons (Even kennismaken · Wat kun je verwachten) · Retraites · Contact
 
 "Over de stichting" komt terug onder Over ons zodra er een stichting is.

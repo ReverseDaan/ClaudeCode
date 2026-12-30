@@ -100,14 +100,14 @@ export default function (eleventyConfig) {
   eleventyConfig.addFilter("personenMetCodes", personenMetCodes);
 
   // Link naar het aanmeldformulier (of "" als er geen is):
-  // {% set formulier = retraite.data | aanmeldUrl(site) %}
+  // {% set knopLink = retraite.data | aanmeldUrl(site) %}
   eleventyConfig.addFilter("aanmeldUrl", (gegevens, site) => aanmeldUrl(gegevens, site.aanmeldformulier));
 
   // Gestructureerde gegevens voor zoekmachines (zie lib/retraites.js):
   // {{ gegevens | jsonLd | safe }} in een <script type="application/ld+json">
   eleventyConfig.addFilter("jsonLd", jsonLd);
-  eleventyConfig.addFilter("eventGegevens", (d, site, paginaUrl, aanmelden) =>
-    eventGegevens(d, site, paginaUrl, aanmelden));
+  eleventyConfig.addFilter("eventGegevens", (d, site, paginaUrl) =>
+    eventGegevens(d, site, paginaUrl));
   eleventyConfig.addFilter("organisatieGegevens", organisatieGegevens);
 
   // Agenda-bestand voor een retraite (zie src/agenda.njk)
@@ -142,7 +142,7 @@ export default function (eleventyConfig) {
   );
 
   // Links in gewone teksten uit de databestanden (story 049):
-  // "Kijk op [onze kalender](/kalender/)." wordt een zin met een link.
+  // "Kijk bij [onze retraites](/retraites/)." wordt een zin met een link.
   // Eerst wordt alle code in de tekst onschadelijk gemaakt; daarna worden
   // alleen links naar https://, mailto: of een eigen pagina (/...) gemaakt.
   // Gebruik: {{ tekst | metLinks | safe }}
