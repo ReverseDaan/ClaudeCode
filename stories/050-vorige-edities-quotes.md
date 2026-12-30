@@ -13,7 +13,7 @@ zodat **ik me kan voorstellen hoe zo'n retraite voelt**.
 ## Scope
 **Wel:**
 1. De regel van de editie wordt "**Schilderen op de Veluwe** juli 2025".
-2. "Met wie we samenwerkten" komt bovenaan, met links:
+2. "Met wie we samenwerkten" komt bovenaan. De link staat los onder de naam, bijvoorbeeld "instagram.com/jurriaan.wesselink" (Daan, 30 dec 2026):
    - Jurriaan Wesselink: https://www.instagram.com/jurriaan.wesselink/
    - Govert van Loon: https://www.govertvanloon.com/
    - Lotte Bulters: https://www.instagram.com/zensations.lot (zonder de deelcode achter het vraagteken)
@@ -24,6 +24,14 @@ zodat **ik me kan voorstellen hoe zo'n retraite voelt**.
 
 **Niet:** de quotes op Home en Wat kun je verwachten; namen van deelnemers
 
+## Quotes en foto's (Daan, 30 dec 2026)
+| Foto | Quote |
+|---|---|
+| 0N4A1120 | Schilderen is iets waarvan ik dacht: 'dat kan ik echt niet, nooit gedaan' en door het te doen (…) stond ik versteld van het resultaat. |
+| 0N4A1372 | Het gevoel dat boven komt als ik aan de retraite terugdenk is vooral liefde en dankbaarheid. Ik voel me echt gezegend dat ik dit heb mogen meemaken. |
+| 0N4A1198 | De schilder sessies vond ik uitdagend en inspirerend. |
+| 0N4A0519 | Nieuwe vorm van aandacht of verdieping van aandacht, doorbraak in hoe mn gedachten werken (…) |
+
 ## Acceptatiecriteria
 1. Titel, volgorde en de drie links kloppen met punt 1 en 2.
 2. Elke quote staat in hetzelfde kader als zijn eigen foto, ook op 375 px, en een blok breekt nooit over twee kolommen.
@@ -32,8 +40,10 @@ zodat **ik me kan voorstellen hoe zo'n retraite voelt**.
 5. Geen horizontaal scrollen; controle en stijlcontrole groen.
 
 ## Open vragen voor Daan
-1. Is de opzet in het voorbeeld goed?
-2. Welke quote hoort bij welke foto, en welke van de vijf huidige foto's blijven?
+1. Variant A (alleen de vier quotes met foto) of B (met de vijf huidige foto's klein eronder)?
+2. Vinden de vier mensen op de foto's het goed dat er een quote bij hun foto staat? Een bezoeker denkt dat zij dat zeiden.
+3. Spelling verbeteren: "schilder sessies" naar "schildersessies" en "mn" naar "mijn"?
+4. De foto's in volle kwaliteit, in de chat of in de repo.
 
 ## Definition of Done
 - [ ] Alle acceptatiecriteria gehaald en per criterium gerapporteerd
