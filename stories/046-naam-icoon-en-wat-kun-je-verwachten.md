@@ -1,6 +1,6 @@
 # 046 — Naam met streepje, icoon weg, "Wat kun je verwachten"
 
-**Status:** Concept
+**Status:** Gebouwd — ter review (goedgekeurd door Daan, 30 dec 2026)
 **Bron:** Daan, 30 dec 2026: "Ik wil graag de naam overal aanpassen naar Stile-smederij. Ook mag het icoon weg. 'Ons aanbod' mag aangepast worden naar 'Wat kun je verwachten'."
 **Geldt voor:** alle vier de opzetten
 **Afhankelijk van:** 040 (icoon), 044 (naam), 045 (gelijke stijlen)
@@ -40,13 +40,25 @@ De naam staat op één plek (`site.yaml`), dus wijzigen werkt overal door. Het s
 - `index.njk`, `stijlen/bos.css`, `stijlen/zand.css`: icoon weg; `icoon-smederij.njk` en `.svg` verwijderd
 - `lib/controle.js`: vorige schrijfwijze melden
 
-## Open vragen voor Daan
-1. **Schrijfwijze:** je schreef "Stile-smederij". Ik ga uit van een tikfout en bedoeld "Stilte-smederij". Klopt dat, met een kleine s na het streepje?
-2. **Weet Vincent hiervan?** "de StilteSmederij" is op 13 december als officiële naam vastgelegd.
+## Antwoorden van Daan (30 dec 2026)
+1. "Stile" was een tikfout; het is "Stilte-smederij", met een kleine s.
+2. Daan en Vincent zijn het samen eens over de nieuwe schrijfwijze.
 
 ## Definition of Done
-- [ ] Alle acceptatiecriteria gehaald en per criterium gerapporteerd
-- [ ] Alleen bestanden binnen de scope gewijzigd
-- [ ] Geen echte persoonsgegevens, prijzen of data die niet bevestigd zijn
-- [ ] Op mobiel en desktop gecontroleerd
-- [ ] Status bijgewerkt naar `Gebouwd — ter review`
+- [x] Alle acceptatiecriteria gehaald en per criterium gerapporteerd
+- [x] Alleen bestanden binnen de scope gewijzigd
+- [x] Geen echte persoonsgegevens, prijzen of data die niet bevestigd zijn
+- [x] Op mobiel en desktop gecontroleerd
+- [x] Status bijgewerkt naar `Gebouwd — ter review`
+
+## Testresultaat (30 dec 2026)
+| # | Resultaat |
+|---|---|
+| 1 | ✅ "StilteSmederij" komt in de gebouwde site niet meer voor, ook niet in de agenda-bestanden |
+| 2 | ✅ "De Stilte-smederij", "Met de Stilte-smederij…" en "Stichting Stilte-smederij" |
+| 3 | ✅ Icoon weg; de naam staat links uitgelijnd met de zin eronder |
+| 4 | ✅ Menu, titel en link aangepast; "Ons aanbod" komt niet meer voor |
+| 5 | ✅ Geen horizontaal scrollen; de naam breekt alleen op het streepje af; menu op één regel op 1200 px |
+| 6 | ✅ Beide controles groen |
+
+Extra, voor alle opzetten: het logo is op de telefoon iets kleiner. Door de langere naam viel de menuknop in Daan opzet 1 en Vincent opzet 1 anders op een tweede regel. Vanaf 360 px past het nu; op 320 px staat de knop in die twee opzetten nog onder het logo.

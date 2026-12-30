@@ -28,8 +28,8 @@ layout: layouts/base.njk
       <svg class="hero__naam" data-vorm aria-hidden="true" focusable="false"><text x="50%" y="1em" text-anchor="middle">{{ site | naam("begin") }}</text></svg>
     </h1>
     <svg class="hero__streek" data-vorm viewBox="0 0 300 20" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path pathLength="1" d="M6 13c40-6 80-9 124-8 50 1 96 5 164-3"/></svg>
-    {#- Dezelfde naam met het icoon ervoor, voor de opzetten met een band -#}
-    <p class="hero__naamkop" data-vorm aria-hidden="true">{% include "partials/icoon-smederij.njk" %}<span>{{ site | naam("begin") }}</span></p>
+    {#- Dezelfde naam als gewone tekst, voor de opzetten met een band -#}
+    <p class="hero__naamkop" data-vorm aria-hidden="true">{{ site | naam("begin") }}</p>
     <p class="hero__slogan">{{ home.hero.slogan }}</p>
     <a class="knop" href="/kalender/">{{ home.hero.knop }}</a>
   </div>

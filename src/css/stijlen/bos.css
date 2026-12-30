@@ -161,24 +161,6 @@
   overflow-wrap: anywhere;       /* een lang woord past ook op de telefoon */
 }
 
-/* Het icoon links naast de naamkop (story 040). Het kleurt mee met de
-   tekst; de tekening staat in partials/icoon-smederij.njk. */
-[data-thema="bos"] .hero__naamkop {
-  display: flex;
-  align-items: center;
-  gap: 0.25em;
-}
-
-[data-thema="bos"] .hero__naamkop > span {
-  min-width: 0;
-}
-
-[data-thema="bos"] .icoon-smederij {
-  flex: none;
-  width: 1em;
-  height: 1em;
-}
-
 [data-thema="bos"] .hero__slogan {
   max-width: 34rem;
   margin: 0 0 var(--ruimte-l);

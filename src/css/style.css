@@ -220,7 +220,8 @@ a:hover {
 
 .logo {
   font-family: var(--font-kop);
-  font-size: 1.5rem;
+  /* op een telefoon iets kleiner, zodat de menuknop ernaast past */
+  font-size: clamp(1.05rem, 5.6vw, 1.5rem);
   font-weight: 600;
   color: var(--kleur-bruin);
   text-decoration: none;
@@ -1235,7 +1236,7 @@ a:hover {
    10. Inhoudspagina's: tabellen, citaten, personen en meldingen
   11. Pagina van één retraite en uitklapblokken
   12. Ervaringen en secties op Home
-   (Over ons, Ons aanbod, Over de stichting)
+   (Over ons, Wat kun je verwachten, Over de stichting)
    ------------------------------------------------------------------ */
 .pagina__tekst h2 {
   font-size: var(--kop-3);
@@ -1737,7 +1738,7 @@ html[data-home] main > .sectie--compact {
 
 
 /* ------------------------------------------------------------------
-   17. Ons aanbod: los aanbod van Daan en Vincent (story 035)
+   17. Wat kun je verwachten: los aanbod van Daan en Vincent (story 035)
    ------------------------------------------------------------------ */
 .aanbod-individueel {
   margin-top: var(--ruimte-xl);
@@ -1769,7 +1770,7 @@ html[data-home] main > .sectie--compact {
 /* ------------------------------------------------------------------
    18. Onderdelen bovenaan Home die bij de vormgeving horen (data-vorm in
    index.njk): elke opzet kiest zelf wat hij toont. Standaard staan de naam
-   met icoon en de collage uit; stijlen/bos.css en stijlen/zand.css zetten
+   als gewone tekst en de collage uit; stijlen/bos.css en stijlen/zand.css zetten
    ze aan.
    ------------------------------------------------------------------ */
 .hero__naamkop,
