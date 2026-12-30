@@ -17,7 +17,7 @@ zodat **ik niet hoef te zoeken in het menu of op een aparte aanmeldpagina**.
 3. **Kaart van een retraite** (Retraites en Home): één knop "Bekijken", in plaats van "Meer informatie" en "Aanmelden".
 4. **Pagina van een retraite, laptop:** rechts een blok "Zo werkt aanmelden" met de drie stappen en de knop "Vraag een plek aan via het formulier". Het blok blijft in beeld bij het scrollen.
 5. **Pagina van een retraite, telefoon:** er is geen ruimte rechts. De stappen staan boven de beschrijving, en een smalle balk met de knop blijft onderaan in beeld.
-6. **Aanmeldformulier:** de tekst en knop staan er al, met een nepadres in `site.yaml`. Zolang dat er staat, zie je eronder: "Het formulier volgt binnenkort. Tot die tijd kun je ons mailen", met een werkende maillink.
+6. **Aanmeldformulier:** de tekst en knop staan er al, met het nepadres `https://aanmelden-via-google-forms.nl` in `site.yaml`. Er komt geen melding of maillink bij.
 7. **Weg:** "Praktische informatie" op de pagina van een retraite, "Verder kijken" onderaan Home, en de pagina's Aanmelden en Veelgestelde vragen, met alle links ernaartoe. De teksten van vragen en paklijst blijven bewaard in `src/_data/`.
 
 **Niet:** het echte Google Form; de inhoud van "Over deze retraite" ("Beschrijving volgt")
@@ -27,15 +27,15 @@ zodat **ik niet hoef te zoeken in het menu of op een aparte aanmeldpagina**.
 2. Elke retraitekaart heeft één knop, "Bekijken".
 3. Op 1280 px blijft het aanmeldblok volledig zichtbaar van boven tot onderaan de pagina, onder de vaste bovenbalk; ook bij een schermhoogte van 700 px.
 4. Op 375 px blijft de knop in beeld en valt er geen tekst achter de balk.
-5. De knop gaat naar het adres uit `site.yaml`; met het nepadres staat de melding met maillink erbij.
+5. De knop gaat naar het adres uit `site.yaml`; nu het nepadres.
 6. Een voorbije retraite toont geen aanmeldblok; een volle retraite toont "Zet me op de wachtlijst".
 7. Agenda-bestand, gegevens voor zoekmachines en sitemap gebruiken de nieuwe adressen.
 8. Controle en stijlcontrole groen.
 
-## Open vragen voor Daan
-1. **Nepadres:** voorstel `https://aanmelden-via-google-forms.example`. Adressen op `.example` kan niemand registreren. Een verzonnen `.nl` wel, en dan kan een ander er een formulier op zetten.
-2. **Telefoon inleveren en gedeelde kamers:** dit staat nu alleen in Praktische informatie en Veelgestelde vragen, en verdwijnt dus van de site. Eén regel in het aanmeldblok houden, of alleen vertellen in het kennismakingsgesprek?
-3. Is de oplossing voor de telefoon (punt 5) goed?
+## Antwoorden van Daan (30 dec 2026)
+1. Nepadres: gewoon `aanmelden-via-google-forms.nl`. Vervangen vóór de lancering.
+2. Geen regel over telefoon inleveren en gedeelde kamers, en geen melding "formulier volgt".
+3. De oplossing voor de telefoon (punt 5) is goed.
 
 ## Definition of Done
 - [ ] Alle acceptatiecriteria gehaald en per criterium gerapporteerd
