@@ -11,6 +11,11 @@
 # en zet "voorbeeld" op false.
 # ------------------------------------------------------------------
 
+# Is de stichting er? Zet "tonen" dan op true. Zolang hij op false staat,
+# is de stichting nergens op de site te zien: geen pagina "Over de
+# stichting", geen links ernaartoe en geen KvK, RSIN of zetel (story 047).
+tonen: false
+
 voorbeeld: true
 
 kvk: "12345678"

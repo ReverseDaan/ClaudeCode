@@ -96,8 +96,11 @@ US-01 t/m US-19). Daarin zijn deze punten besloten:
   Sinds story 035 (Daan, 5 nov 2026) heet "Wat en waarom" **"Over ons"**
   met subpagina's; sinds story 042 zijn "Over ons" en "Onze filosofie" samen
   **"Even kennismaken"** (`/over-ons/kennismaken/`). Verder `/over-ons/aanbod/`
-  (de retraites, en wat Daan en Vincent ieder los aanbieden, uit `aanbod.yaml`)
+  (de retraites; het losse aanbod staat sinds story 047 op Even kennismaken)
   en `/over-ons/stichting/`. "Programma" vervalt.
+- **De stichting is verborgen** zolang er geen stichting is (Daan, 30 dec 2026,
+  story 047): `tonen: false` in `stichting.yaml`. Dan is er geen pagina, geen
+  link en geen KvK/RSIN/zetel op de site.
 - **Taal: eerst alles in het Nederlands**, maar zo opgezet dat Engels later onder
   `/en/` kan worden toegevoegd (aparte fase, US-19). Zet teksten daarom in data-
   of Markdown-bestanden en niet in templates.
@@ -233,8 +236,8 @@ claudecode/
     │   ├── home.yaml       # teksten homepagina
     │   ├── ervaringen.yaml # deelnemersquotes
     │   ├── personen.yaml   # begeleiders en bestuursleden
-    │   ├── stichting.yaml  # KvK, RSIN, zetel, ANBI aan/uit
-    │   ├── aanbod.yaml     # los aanbod van Daan en Vincent (Wat kun je verwachten)
+    │   ├── stichting.yaml  # KvK, RSIN, zetel, ANBI aan/uit; "tonen" zet de stichting op de site
+    │   ├── aanbod.yaml     # los aanbod van Daan en Vincent (Even kennismaken)
     │   ├── praktisch.yaml  # paklijst, voorbereiding, standaardtekst bereikbaarheid
     │   ├── vragen.yaml     # veelgestelde vragen
     │   └── pastbijmij.yaml # "Is dit iets voor mij?"
@@ -251,8 +254,7 @@ claudecode/
     │       ├── ervaringen.njk      # quotes uit ervaringen.yaml
     │       ├── past-bij-mij.njk    # "Is dit iets voor mij?"
     │       ├── interesselijst.njk  # "Houd me op de hoogte"
-    │       ├── aanbod-individueel.njk # los aanbod uit aanbod.yaml (Wat kun je verwachten)
-    │       ├── routes.njk          # grote links naar andere pagina's (Over ons)
+    │       ├── aanbod-individueel.njk # los aanbod uit aanbod.yaml (Even kennismaken)
     │       ├── aanmeldstappen.njk  # de drie stappen van het aanmelden
     │       ├── landschap.njk       # getekend landschap achter de hero (per stijl)
     │       ├── overgang-penseel.njk # het penseel bij een overgang (Penseel & papier)
@@ -274,7 +276,7 @@ claudecode/
     ├── index.njk           # Home
     ├── over-ons/
     │   ├── kennismaken.md  # Even kennismaken (wie we zijn, waarom, hoe we werken)
-    │   └── aanbod.md       # Wat kun je verwachten (retraites en los aanbod)
+    │   └── aanbod.md       # Wat kun je verwachten (de retraites)
     ├── kalender.njk        # overzicht van alle komende retraites, per maand
     ├── aanmelden.njk
     ├── stichting.md        # Over de stichting (/over-ons/stichting/)
@@ -356,8 +358,11 @@ Extra stories (buiten het stappenplan):
 - [x] Story 044: de officiële naam "de StilteSmederij" overal op de site (alle opzetten); proefnaam weg; Controle meldt de oude naam: ter review (bevat ook 040 en 043)
 - [x] Story 045: alle opzetten dezelfde teksten en onderdelen, per opzet een eigen stijlbestand, en een controle die dat bewaakt: ter review
 - [x] Story 046: naam wordt "de Stilte-smederij", aambeeld-icoon weg, "Ons aanbod" heet "Wat kun je verwachten" (adres blijft `/over-ons/aanbod/`): ter review
+- [x] Story 047: volgorde Wat kun je verwachten, los aanbod en "Hoe het begon" naar Even kennismaken, vast menu, stichting verborgen: ter review
 - [ ] Story 021: retraites "in voorbereiding": in de wacht (nog niet tonen; Daan, 3 nov 2026)
 
 ## Menu
 
-Home · Over ons (Even kennismaken · Wat kun je verwachten · Over de stichting) · Kalender · Aanmelden · Veelgestelde vragen · Contact
+Home · Over ons (Even kennismaken · Wat kun je verwachten) · Kalender · Aanmelden · Veelgestelde vragen · Contact
+
+"Over de stichting" komt terug onder Over ons zodra er een stichting is.

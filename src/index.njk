@@ -94,7 +94,7 @@ layout: layouts/base.njk
   <div class="container">
     <h2 class="sectie__kop" id="routes-kop">{{ home.routes.kop }}</h2>
     <ul class="home-routes kale-lijst">
-      {% for route in home.routes.lijst %}
+      {% for route in home.routes.lijst | zichtbaar %}
       <li><a class="home-route" href="{{ route.url }}"><span class="home-route__kop">{{ route.kop }}</span><span class="home-route__tekst">{{ route.tekst }}</span></a></li>
       {% endfor %}
     </ul>

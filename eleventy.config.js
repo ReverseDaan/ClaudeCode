@@ -131,6 +131,16 @@ export default function (eleventyConfig) {
     String(tekst || "").split("\n").map((a) => a.trim()).filter((a) => a !== "")
   );
 
+  // De stichting is verborgen zolang "tonen" in stichting.yaml op false
+  // staat (story 047): dan wordt de pagina niet gemaakt, en haalt deze
+  // filter links ernaartoe uit menu's en lijsten.
+  // {% for sub in item.sub | zichtbaar %}
+  const stichting = yaml.load(fs.readFileSync("src/_data/stichting.yaml", "utf8"));
+  if (!stichting.tonen) eleventyConfig.ignores.add("src/stichting.md");
+  eleventyConfig.addFilter("zichtbaar", (lijst) =>
+    (lijst || []).filter((item) => stichting.tonen || item.url !== "/over-ons/stichting/")
+  );
+
   // Menu: staat de huidige pagina in deze lijst met subitems? (story 035)
   // {% if item.sub | bevatUrl(page.url) %} ... {% endif %}
   eleventyConfig.addFilter("bevatUrl", (lijst, url) =>

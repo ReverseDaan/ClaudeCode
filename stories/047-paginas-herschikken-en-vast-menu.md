@@ -1,6 +1,6 @@
 # 047 — Pagina's herschikken, vast menu en de stichting verborgen
 
-**Status:** Concept
+**Status:** Gebouwd — ter review (goedgekeurd door Daan, 30 dec 2026)
 **Bron:** Daan, 30 dec 2026
 **Geldt voor:** alle vier de opzetten
 **Afhankelijk van:** 046 (naam en "Wat kun je verwachten")
@@ -41,15 +41,27 @@ zodat **ik makkelijk rondkijk en niets lees over een stichting die er nog niet i
 ## Inhoud
 | Onderdeel | Tekst | Status |
 |---|---|---|
-| Intro Wat kun je verwachten | "Een paar dagen vertragen, in een kleine groep in de natuur. Zo ziet dat eruit." | Voorstel |
+| Intro Wat kun je verwachten | "Een paar dagen vertragen, in een kleine groep in de natuur. Zo ziet dat eruit." | Akkoord Daan, 30 dec 2026 |
 
-## Open vragen voor Daan
-1. Is de nieuwe intro hierboven goed?
-2. Op de stichtingspagina staat ook "Hoe het begon" (je reis door India en de houtskoolcursus). Dat verdwijnt nu mee. Wil je dat stukje op Even kennismaken? Voorstel: nog niet, tenzij je het zegt.
+## Antwoorden van Daan (30 dec 2026)
+1. De nieuwe intro is goed.
+2. "Hoe het begon" verhuist naar Even kennismaken (boven "Wie wij zijn").
 
 ## Definition of Done
-- [ ] Alle acceptatiecriteria gehaald en per criterium gerapporteerd
-- [ ] Alleen bestanden binnen de scope gewijzigd
-- [ ] Geen echte persoonsgegevens, prijzen of data die niet bevestigd zijn
-- [ ] Op mobiel en desktop gecontroleerd
-- [ ] Status bijgewerkt naar `Gebouwd — ter review`
+- [x] Alle acceptatiecriteria gehaald en per criterium gerapporteerd
+- [x] Alleen bestanden binnen de scope gewijzigd
+- [x] Geen echte persoonsgegevens, prijzen of data die niet bevestigd zijn
+- [x] Op mobiel en desktop gecontroleerd
+- [x] Status bijgewerkt naar `Gebouwd — ter review`
+
+## Testresultaat (30 dec 2026)
+| # | Resultaat |
+|---|---|
+| 1 | ✅ Retraites · Is dit iets voor mij? · Wat deelnemers zeggen · Zo kan een dag eruitzien |
+| 2 | ✅ Even kennismaken eindigt met het individuele aanbod; "Verder lezen" is weg |
+| 3 | ✅ Bovenbalk blijft staan op vier pagina's, in alle opzetten, op 1280, 375 en 320 px en op een gekantelde telefoon |
+| 4 | ✅ Het laatste menu-item is bereikbaar, ook op 320 × 568 en 667 × 375 px |
+| 5 | ✅ "stichting", KvK en RSIN komen niet meer voor in de gebouwde site; met `tonen: true` is alles terug |
+| 6 | ✅ Beide controles groen |
+
+"Verder kijken" op Home heeft nu twee links in plaats van drie; die vullen samen de breedte.

@@ -36,7 +36,7 @@
               {% endif %}
             </div>
             <ul class="submenu" id="submenu-{{ loop.index }}">
-              {% for sub in item.sub %}
+              {% for sub in item.sub | zichtbaar %}
               <li><a href="{{ sub.url }}"{% if page.url == sub.url %} aria-current="page"{% endif %}>{{ sub.tekst }}</a></li>
               {% endfor %}
             </ul>
