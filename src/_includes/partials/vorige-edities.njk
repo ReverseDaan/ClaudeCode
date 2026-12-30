@@ -7,7 +7,7 @@
     {% for editie in edities %}
     <details>
       <summary>{{ editie.titel }} <span class="editie__waar">{{ editie.periode }}, {{ editie.plaats }}</span></summary>
-      <p>{{ editie.tekst }}</p>
+      <p>{{ editie.tekst | metLinks | safe }}</p>
 
       <ul class="editie__fotos kale-lijst">
         {% for foto in editie.fotos %}

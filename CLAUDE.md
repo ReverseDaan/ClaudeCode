@@ -362,6 +362,7 @@ Extra stories (buiten het stappenplan):
 - [x] Story 046: naam wordt "de Stilte-smederij", aambeeld-icoon weg, "Ons aanbod" heet "Wat kun je verwachten" (adres blijft `/over-ons/aanbod/`): ter review
 - [x] Story 047: volgorde Wat kun je verwachten, los aanbod en "Hoe het begon" naar Even kennismaken, vast menu, stichting verborgen: ter review
 - [x] Story 048: vorige edities op de Kalender, met foto's en met wie we samenwerkten (`edities.yaml`): ter review. De links van de kunstenaars volgen
+- [x] Story 049: links `[tekst](https://adres)` in aanbod, bio's, antwoorden en edities (filter `metLinks`); Daans aanbod "Live meditaties": ter review
 - [ ] Story 021: retraites "in voorbereiding": in de wacht (nog niet tonen; Daan, 3 nov 2026)
 
 ## Menu

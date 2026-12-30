@@ -13,7 +13,7 @@ intro: "Antwoorden op de vragen die we het vaakst krijgen. Staat jouw vraag er n
     {% for v in groep.vragen %}
     <details>
       <summary>{{ v.vraag }}</summary>
-      <p>{{ v.antwoord }}</p>
+      <p>{{ v.antwoord | metLinks | safe }}</p>
       {% if v.link %}<p><a href="{{ v.link.url }}">{{ v.link.tekst }}</a></p>{% endif %}
     </details>
     {% endfor %}

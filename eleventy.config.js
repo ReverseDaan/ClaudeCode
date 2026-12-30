@@ -141,6 +141,17 @@ export default function (eleventyConfig) {
     (lijst || []).filter((item) => stichting.tonen || item.url !== "/over-ons/stichting/")
   );
 
+  // Links in gewone teksten uit de databestanden (story 049):
+  // "Kijk op [onze kalender](/kalender/)." wordt een zin met een link.
+  // Eerst wordt alle code in de tekst onschadelijk gemaakt; daarna worden
+  // alleen links naar https://, mailto: of een eigen pagina (/...) gemaakt.
+  // Gebruik: {{ tekst | metLinks | safe }}
+  eleventyConfig.addFilter("metLinks", (tekst) =>
+    String(tekst || "")
+      .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;")
+      .replace(/\[([^\]]+)\]\((https:\/\/[^\s)]+|mailto:[^\s)]+|\/(?!\/)[^\s)]*)\)/g, '<a href="$2">$1</a>')
+  );
+
   // Menu: staat de huidige pagina in deze lijst met subitems? (story 035)
   // {% if item.sub | bevatUrl(page.url) %} ... {% endif %}
   eleventyConfig.addFilter("bevatUrl", (lijst, url) =>

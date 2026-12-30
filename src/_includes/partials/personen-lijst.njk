@@ -24,13 +24,13 @@
     <details> werkt zonder JavaScript) #}
 {%- set alineas = persoon.bio | alineas %}
 <div class="persoon-kaart__bio">
-<p>{{ alineas[0] }}</p>
+<p>{{ alineas[0] | metLinks | safe }}</p>
 {%- if alineas.length > 1 %}
 <details class="lees-verder">
 <summary><span class="lees-verder__open">Lees verder</span><span class="lees-verder__dicht">Minder tonen</span></summary>
 <div class="lees-verder__rest">
 {%- for alinea in alineas %}{% if not loop.first %}
-<p>{{ alinea }}</p>
+<p>{{ alinea | metLinks | safe }}</p>
 {%- endif %}{% endfor %}
 </div>
 </details>

@@ -3,7 +3,8 @@
 # ------------------------------------------------------------------
 # De vragen staan in groepen. Per vraag:
 #  - vraag:    de vraag zoals bezoekers hem zien
-#  - antwoord: het antwoord (gewone tekst)
+#  - antwoord: het antwoord (gewone tekst); een link typ je zo:
+#              [tekst](https://adres)
 #  - link:     optioneel, een link onder het antwoord, met "tekst" en "url"
 # Nieuwe vraag? Kopieer een blok (vanaf "- vraag:") en pas het aan.
 # Let op: "volgt" betekent dat het antwoord nog niet vastligt.

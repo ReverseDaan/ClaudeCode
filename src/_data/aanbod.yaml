@@ -11,6 +11,7 @@
 #  - tekst:     wat het is, voor wie, hoe lang, waar. Elke regel met een
 #               streepje is een alinea. Laat je "tekst" leeg ([]), dan
 #               verschijnt het blok niet op de site.
+#               Een link typ je zo: [tekst](https://adres)
 #  - voorbeeld: true zolang de tekst nog een voorbeeld is; dan staat er
 #               een duidelijke melding bij. Zet op false als de tekst echt is.
 #
@@ -22,11 +23,11 @@ intro: "Naast de retraites bieden we ieder ook iets eigens aan."
 
 lijst:
   - persoon: "daan"
-    titel: "Persoonlijk begeleide meditatie"
-    voorbeeld: true
+    titel: "Live meditaties"
+    voorbeeld: false
     tekst:
-      - "Ik geef live medititaties via de LIVE serie van het Nederlands Meditatie Instituut. "
-      - "Je kunt mijn pagina bekijken op de website van het Nederlands meditatie instituut: https://meditatieinstituut.nl/LIVE/."
+      - "Ik geef live meditaties in de LIVE-serie van het Nederlands Meditatie Instituut."
+      - "Bekijk mijn pagina op de [website van het Nederlands Meditatie Instituut](https://meditatieinstituut.nl/LIVE/)."
 
   # Vincent: nog af te stemmen. Zolang "tekst" leeg is, staat dit blok niet op de site.
   - persoon: "vincent"

@@ -3,7 +3,7 @@
 # ------------------------------------------------------------------
 # Eén blok per editie, de nieuwste bovenaan. Per editie:
 #  - titel, periode, plaats:  de regel die je ziet als het blok dicht is
-#  - tekst:      een korte beschrijving
+#  - tekst:      een korte beschrijving; een link typ je zo: [tekst](https://adres)
 #  - map:        de map met de foto's, in src/images/edities/
 #  - fotos:      per foto de bestandsnaam ("bestand"), een beschrijving voor
 #                wie hem niet kan zien ("alt") en breedte en hoogte in
