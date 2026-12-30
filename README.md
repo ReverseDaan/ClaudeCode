@@ -103,8 +103,8 @@ een paar huisstijlen (thema's). Je keuze blijft bewaard als je doorklikt.
 
 | Wat wil je?                     | Waar                                         |
 | ------------------------------- | -------------------------------------------- |
-| Kleuren van een thema aanpassen | `src/css/style.css`, sectie "1b. Thema's"    |
-| Thema toevoegen                 | Kopieer een blok in sectie 1b, geef het een nieuwe code en zet code + naam in `src/_data/site.yaml` onder `stijlwisselaar` |
+| Kleuren van een thema aanpassen | `src/css/stijlen/<code>.css`, bovenaan        |
+| Thema toevoegen                 | Kopieer een bestand in `src/css/stijlen/`, vervang overal de code en zet code + naam in `src/_data/site.yaml` onder `stijlwisselaar` |
 | Knop uitzetten (vóór lancering) | `src/_data/site.yaml`: `stijlwisselaar: aan: false` |
 
 Het eerste thema in de lijst (nu **Daan opzet 1**) is de standaard: dat
@@ -125,11 +125,14 @@ Er zijn vier opzetten, twee per persoon:
 De afspraak:
 - Een wijziging aan de **opmaak** (kleuren, lettertypes, landschap,
   overgangen, een foto in één stijl) van Daan komt alleen in Daan opzet 1
-  en 2, en van Vincent alleen in Vincent opzet 1 en 2. In `style.css` staat
-  zo'n wijziging altijd onder het kenmerk van die opzet, bijvoorbeeld
-  `[data-thema="zand"] .hero { … }`.
+  en 2, en van Vincent alleen in Vincent opzet 1 en 2. Elke
+  opzet heeft een eigen bestand: `src/css/stijlen/<code>.css`.
+  `src/css/style.css` is de gedeelde basis.
 - De **inhoud** (teksten, pagina's, menu) en de **indeling** van een pagina
-  zijn gedeeld: een wijziging daarin geldt voor alle vier.
+  zijn gedeeld: een wijziging daarin geldt voor alle vier. De controle op
+  GitHub wordt rood als een opzet andere tekst, onderdelen of een andere
+  volgorde heeft (story 045). Alleen de vormgeving bovenaan Home (collage of
+  grote foto, icoon) mag per opzet verschillen.
 - Iets aan de gedeelde basis voor alle stijlen veranderen kan, maar alleen
   als je dat er expliciet bij zegt ("voor alle stijlen").
 - Dit is een afspraak, geen slot: GitHub kan niet per stuk bestand regelen

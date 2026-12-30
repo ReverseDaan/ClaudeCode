@@ -13,7 +13,7 @@ document.addEventListener("DOMContentLoaded", () => {
   (document.fonts ? document.fonts.ready : Promise.resolve()).then(() => {
     tekst.setAttribute("x", svg.clientWidth / 2);
     const vak = tekst.getBBox();
-    // Verborgen naam (Daan opzet 1 en 2 tonen een proefkop, story 039):
+    // Verborgen naam (Daan opzet 1 en 2 tonen de naam met icoon):
     // dan valt er niets te meten.
     if (vak.width === 0) return;
     const marge = vak.height * 0.08;

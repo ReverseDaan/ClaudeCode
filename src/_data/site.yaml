@@ -87,9 +87,9 @@ menu:
 # Staat hij uit, dan zie je altijd het eerste thema hieronder.
 #
 # Elk thema heeft:
-#  - code: moet gelijk zijn aan de naam in style.css, bij [data-thema="..."]
+#  - code: moet gelijk zijn aan het bestand src/css/stijlen/<code>.css
 #  - naam: de tekst in het keuzelijstje
-# Het eerste thema is de standaard en heeft geen eigen blok in style.css.
+# Het eerste thema is de standaard.
 stijlwisselaar:
   aan: true
   themas:
