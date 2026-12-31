@@ -1,0 +1,18 @@
+# ------------------------------------------------------------------
+# Teksten van de pagina Retraites (het overzicht)
+# ------------------------------------------------------------------
+# De retraites zelf staan in de map komende-retraites (één bestand per
+# retraite), de vorige edities in vorige-edities.yaml.
+# ------------------------------------------------------------------
+
+titel: "Retraites"
+
+# Deze zin zie je in zoekmachines, onder de titel
+beschrijving: "Alle komende retraites per maand, met datum, locatie en prijs. Geen ervaring nodig."
+
+# De zin onder de titel op de pagina
+intro: "Alle komende retraites, per maand. Geen ervaring nodig: je hoeft niet te kunnen schilderen om mee te doen."
+
+# Staat er geen retraite gepland, dan zie je dit, met een link naar Contact
+leeg: "Er staan op dit moment geen retraites gepland. Wil je bericht als er een nieuwe datum is?"
+leegLink: "Laat het ons weten"

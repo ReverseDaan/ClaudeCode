@@ -1,13 +1,11 @@
-{# Vorige edities uit src/_data/edities.yaml (pagina Retraites). Elke editie
+{# Vorige edities uit src/retraites/vorige-edities.yaml (pagina Retraites). Elke editie
    is een blok dat open- en dichtklapt; <details> werkt zonder JavaScript.
    Foto's met een quote staan in kaders, om en om links en rechts; foto's
    zonder quote staan er klein onder (story 050). #}
 {% macro plaatje(editie, foto, maat) %}
-{%- set pad = "edities/" + editie.map + "/" + foto.bestand %}
-{%- set padKlein = pad | replace(".jpg", "-klein.jpg") -%}
-<img src="/images/{{ pad }}"
-  {%- if padKlein | afbeeldingBestaat %} srcset="/images/{{ padKlein }} {{ (foto.breedte / 2) | round }}w, /images/{{ pad }} {{ foto.breedte }}w" sizes="{{ maat }}"{% endif %}
-  width="{{ foto.breedte }}" height="{{ foto.hoogte }}" loading="lazy" alt="{{ foto.alt }}">
+{%- set f = ("retraites/fotos/" + editie.map + "/" + foto.bestand) | foto -%}
+<img src="{{ f.src }}" srcset="{{ f.srcset }}" sizes="{{ maat }}"
+  width="{{ f.breedte }}" height="{{ f.hoogte }}" loading="lazy" alt="{{ foto.alt }}">
 {%- endmacro %}
 {% if edities and edities.length %}
 <section class="vorige-edities" aria-labelledby="vorige-edities-kop">

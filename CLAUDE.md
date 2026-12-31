@@ -160,8 +160,10 @@ en gebruik tot die tijd placeholders.
   ongeveer 24 px en nooit cursief. **Alegreya Sans** voor de lopende tekst.
   Uitzondering: in Stijl 1 en 3 staat alle tekst in ons eigen lettertype, ook
   klein (Daan, 31 dec 2026, story 054).
-- Foto's: de eigen foto's staan in `src/images/`, met een kleine versie
-  (`-klein.jpg`), elk onder ca. 200 kB en met een zinnige `alt`-tekst.
+- Foto's: één origineel (JPG of PNG) in de map `fotos` van de pagina, met een
+  zinnige `alt`-tekst. `lib/fotos.js` maakt bij het bouwen de kleinere versies
+  (WebP, hooguit 200 kB, zonder locatiegegevens). Zet geen afmetingen of
+  uitsneden met de hand in templates of CSS; op Home regelt `focus` de uitsnede.
 - **Mobile first.** Op mobiel moet de site er minstens zo goed uitzien als
   op desktop.
 - Toegankelijk: voldoende contrast, zichtbare focus-stijlen, semantische
@@ -171,17 +173,16 @@ en gebruik tot die tijd placeholders.
 
 - **Eleventy (11ty)**: een static site generator op Node.js met
   Nunjucks-templates. De output is gewone HTML/CSS die overal gehost kan worden.
-- **Inhoud los van opmaak**:
-  - `src/_data/site.yaml`: naam, contactgegevens, social media, menu
-  - `src/_data/home.yaml`: teksten en foto's van de homepagina
-  - `src/_data/ervaringen.yaml`: quotes van deelnemers
-  - `src/retraites/*.md`: één bestand per retraite, met de gegevens in
-    front matter (titel, datum, locatie, prijs, plekken, aanmeldlink) en de
-    beschrijving als Markdown
-  - `src/_data/personen.yaml`: begeleiders en bestuursleden (foto, naam, rol, bio)
-  - `src/_data/stichting.yaml`: KvK, RSIN, statutaire zetel, ANBI aan/uit
-  - Lopende tekst van pagina's (Over ons en subpagina's, Over de stichting, privacy,
-    voorwaarden) als Markdown
+- **Inhoud los van opmaak, per pagina één map** (Daan, 31 dec 2026, story 055):
+  `src/home/`, `src/over-ons/kennismaken/`, `src/over-ons/wat-kun-je-verwachten/`
+  en `src/retraites/`. Daarin staan alle teksten en foto's van die pagina:
+  lopende tekst als Markdown (`tekst.md`), lijstjes als YAML, foto's in `fotos/`.
+  Een foto die op twee pagina's staat, komt in beide mappen.
+  - Welke naam een YAML-bestand in de templates heeft, staat in `TEKSTEN`
+    bovenin `eleventy.config.js` (bijv. `personen` = `begeleiders.yaml`).
+  - `src/_data/` is alleen voor wat bij meerdere pagina's hoort: `site.yaml` en
+    `stichting.yaml`.
+  - `src/index.njk` en `src/retraites.njk` bevatten alleen de opbouw, geen tekst.
 - Gebruik YAML in plaats van JSON voor data, omdat YAML commentaar toestaat en
   makkelijker met de hand te bewerken is. Zet bij elk databestand
   uitleg-commentaar voor de eigenaar.
@@ -226,20 +227,20 @@ claudecode/
 ├── eleventy.config.js      # Eleventy-configuratie
 ├── lib/
 │   ├── retraites.js        # controle en sortering van retraites (gebruikt in eleventy.config.js)
+│   ├── fotos.js            # maakt van elke foto kleinere versies (gebruikt in eleventy.config.js)
 │   ├── controle.js         # controle van de gebouwde site (workflow Controle)
 │   └── stijlcontrole.js    # verschillen de stijlen alleen in vormgeving? (workflow Controle)
 ├── .gitignore              # o.a. node_modules/ en _site/
 └── src/
-    ├── _data/
-    │   ├── site.yaml       # naam, contact, social, menu
-    │   ├── home.yaml       # teksten homepagina
-    │   ├── ervaringen.yaml # deelnemersquotes
-    │   ├── personen.yaml   # begeleiders en bestuursleden
-    │   ├── stichting.yaml  # KvK, RSIN, zetel, ANBI aan/uit; "tonen" zet de stichting op de site
-    │   ├── aanbod.yaml     # los aanbod van Daan en Vincent (Even kennismaken)
-    │   ├── aanmelden.yaml  # de drie stappen en de knop van het aanmeldblok
-    │   ├── edities.yaml    # vorige edities: foto's en met wie jullie samenwerkten (Retraites)
-    │   └── pastbijmij.yaml # "Is dit iets voor mij?"
+    ├── home/               # Home: teksten.yaml en fotos/
+    ├── over-ons/
+    │   ├── kennismaken/    # tekst.md, begeleiders.yaml, los-aanbod.yaml, fotos/
+    │   └── wat-kun-je-verwachten/ # tekst.md, is-dit-iets-voor-mij.yaml, quotes.yaml
+    ├── retraites/          # teksten.yaml, aanmelden.yaml, vorige-edities.yaml, fotos/
+    │   └── komende-retraites/ # één bestand per retraite; de .json heeft de standaardinstellingen
+    ├── _data/              # alleen wat bij meerdere pagina's hoort
+    │   ├── site.yaml       # naam, contact, social, menu, formulierlinks
+    │   └── stichting.yaml  # KvK, RSIN, zetel, ANBI aan/uit; "tonen" zet de stichting op de site
     ├── _includes/
     │   ├── layouts/
     │   │   ├── base.njk    # HTML-skelet: head, header, footer
@@ -249,17 +250,14 @@ claudecode/
     │       ├── header.njk
     │       ├── footer.njk
     │       ├── retraite-kaart.njk
-    │       ├── personen-lijst.njk  # kaarten van begeleiders/oprichters uit personen.yaml
-    │       ├── ervaringen.njk      # quotes uit ervaringen.yaml
+    │       ├── personen-lijst.njk  # kaarten van begeleiders/oprichters uit begeleiders.yaml
+    │       ├── ervaringen.njk      # quotes uit quotes.yaml
     │       ├── past-bij-mij.njk    # "Is dit iets voor mij?"
     │       ├── interesselijst.njk  # "Houd me op de hoogte"
-    │       ├── aanbod-individueel.njk # los aanbod uit aanbod.yaml (Even kennismaken)
-    │       ├── vorige-edities.njk  # vorige edities uit edities.yaml (Retraites)
+    │       ├── aanbod-individueel.njk # los aanbod uit los-aanbod.yaml (Even kennismaken)
+    │       ├── vorige-edities.njk  # vorige edities uit vorige-edities.yaml (Retraites)
     │       ├── aanmeldstappen.njk  # de drie stappen van het aanmelden
     │       └── stijlwisselaar.njk  # tijdelijke knop om de vier stijlen te vergelijken
-    ├── retraites/
-    │   ├── retraites.json  # standaardinstellingen voor alle retraites (tag, geen eigen pagina)
-    │   └── 2027-04-voorjaar.md     # de voorjaarsretraite 2027
     ├── css/
     │   ├── fonts.css       # lettertypes (eigen site, geen Google)
     │   ├── style.css       # gedeelde basis voor alle stijlen
@@ -269,12 +267,9 @@ claudecode/
     │   ├── vooraf.js       # draait in de <head>: js-class en onthouden stijl
     │   ├── menu.js
     │   └── stijlwisselaar.js
-    ├── images/             # eigen foto's: deelkaart.jpg (+ bron .svg), persoon-daan-2.jpg; edities/ voor de foto's per vorige editie
-    ├── index.njk           # Home
-    ├── over-ons/
-    │   ├── kennismaken.md  # Even kennismaken (wie we zijn, waarom, hoe we werken)
-    │   └── aanbod.md       # Wat kun je verwachten (de retraites)
-    ├── retraites.njk       # Retraites: komende retraites per maand, en vorige edities
+    ├── images/             # alleen deelkaart.jpg (+ bron .svg), het plaatje bij een gedeelde link
+    ├── index.njk           # opbouw van Home
+    ├── retraites.njk       # opbouw van Retraites: komende retraites per maand, en vorige edities
     ├── stichting.md        # Over de stichting (/over-ons/stichting/)
     ├── contact.md
     ├── agenda.njk          # maakt per retraite een .ics-bestand
@@ -361,6 +356,7 @@ Extra stories (buiten het stappenplan):
 - [x] Story 052: vier nieuwe huisstijlen (Stijl 1 t/m 4: Jasje, Krullen, Aambeeld, Smidse), eigen lettertype, Home met de visie, "Contact" uit het menu, oude stijlen opgeruimd: ter review
 - [x] Story 053: "Snelle links" weg uit de voettekst: ter review
 - [x] Story 054: op Home een quote van een deelnemer in plaats van "We zijn ervan overtuigd …"; in Stijl 1 en 3 alle tekst in ons eigen lettertype: ter review
+- [x] Story 055: per pagina één map met teksten en foto's, foto's automatisch verkleind, `focus` voor de uitsnede op Home: ter review
 - [ ] Story 021: retraites "in voorbereiding": in de wacht (nog niet tonen; Daan, 3 nov 2026)
 
 ## Menu

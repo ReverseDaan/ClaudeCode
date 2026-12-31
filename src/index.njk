@@ -2,7 +2,7 @@
 layout: layouts/base.njk
 ---
 {# Homepagina: onze visie (story 052). De teksten en foto's staan in
-   src/_data/home.yaml. De teksten en hun volgorde zijn in alle stijlen
+   src/home/teksten.yaml. De teksten en hun volgorde zijn in alle stijlen
    gelijk. De foto's hebben data-vorm: elke stijl kiest in zijn eigen
    bestand (src/css/stijlen/) welke hij toont en waar ze staan. #}
 
@@ -13,10 +13,11 @@ layout: layouts/base.njk
 
 {# loading="lazy": foto's die een stijl niet toont, worden niet opgehaald #}
 {% macro fotos(lijst) %}
-{% for foto in lijst %}
-<img class="visie__foto visie__foto--{{ foto.code }}" data-vorm
-  src="/images/edities/2025-zomer/{{ foto.bestand }}.jpg"
-  srcset="/images/edities/2025-zomer/{{ foto.bestand }}-klein.jpg {{ foto.klein }}w, /images/edities/2025-zomer/{{ foto.bestand }}.jpg {{ foto.breed }}w"
+{% for plek in lijst %}
+{% set foto = home.fotos[plek] %}
+{% set f = ("home/fotos/" + foto.bestand) | foto %}
+<img class="visie__foto visie__foto--{{ plek }} {{ foto.focus | focusKlassen(foto.bestand) }}" data-vorm
+  src="{{ f.src }}" srcset="{{ f.srcset }}"
   sizes="(min-width: 1101px) 55vw, 100vw" loading="lazy" alt="{{ foto.alt }}">
 {% endfor %}
 {% endmacro %}
@@ -25,7 +26,7 @@ layout: layouts/base.njk
 <div class="visie">
   <section class="visie__blok visie__top">
     <h1 class="visie__naam">{{ naam }}</h1>
-    {{ fotos(home.fotosPerBlok.top) }}
+    {{ fotos(["ezel", "koffie", "ontbijt", "bank", "lunch", "handpan"]) }}
   </section>
 
   <section class="visie__blok visie__intro">
@@ -33,14 +34,14 @@ layout: layouts/base.njk
     <div class="visie__tekst">
       {% for alinea in home.visie %}<p>{{ alinea | replace("[Naam]", naam) }}</p>{% endfor %}
     </div>
-    {{ fotos(home.fotosPerBlok.visie) }}
+    {{ fotos(["ezel", "handpan", "koffie", "vijver", "portretten", "bos"]) }}
   </section>
 
   <section class="visie__blok visie__werkwijze">
     <div class="visie__tekst">
       {% for alinea in home.werkwijze %}<p>{{ alinea | replace("[Naam]", naam) }}</p>{% endfor %}
     </div>
-    {{ fotos(home.fotosPerBlok.werkwijze) }}
+    {{ fotos(["bank", "handpan", "portretten"]) }}
   </section>
 
   <section class="visie__blok visie__overtuiging">
@@ -49,6 +50,6 @@ layout: layouts/base.njk
 
   <section class="visie__blok visie__quote">
     <blockquote>“{{ home.quote }}”</blockquote>
-    {{ fotos(home.fotosPerBlok.quote) }}
+    {{ fotos(["bos"]) }}
   </section>
 </div>

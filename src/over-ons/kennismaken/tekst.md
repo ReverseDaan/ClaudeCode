@@ -5,8 +5,10 @@
 # {{ site | naamHtml | safe }} wordt automatisch de naam uit
 # src/_data/site.yaml. Aan het begin van een
 # zin: {{ site | naamHtml("begin") | safe }}.
-# De begeleiders komen uit src/_data/personen.yaml.
+# De begeleiders komen uit begeleiders.yaml en het losse aanbod uit
+# los-aanbod.yaml, allebei in deze map.
 layout: layouts/pagina.njk
+permalink: /over-ons/kennismaken/
 boven: "Over ons"
 title: "Even kennismaken"
 description: "Wie we zijn, waarom we dit doen en hoe we werken: retraites met stilte, meditatie, yoga en creatief werken in de natuur."

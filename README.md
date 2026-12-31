@@ -6,7 +6,7 @@ gratis kunt hosten.
 
 ## Eenmalig installeren
 
-Je hebt [Node.js](https://nodejs.org/) nodig (versie 18 of hoger). Voer daarna
+Je hebt [Node.js](https://nodejs.org/) nodig (versie 22 of hoger). Voer daarna
 in deze map uit:
 
 ```bash
@@ -24,25 +24,81 @@ ververst de pagina vanzelf.
 
 ## Waar staat wat?
 
+Elke pagina heeft een eigen map met de teksten en foto's:
+
+```
+src/
+├── home/
+│   ├── teksten.yaml                 alle teksten, en welke foto waar staat
+│   └── fotos/
+├── over-ons/
+│   ├── kennismaken/
+│   │   ├── tekst.md                 de lopende tekst
+│   │   ├── begeleiders.yaml         naam, foto en bio
+│   │   ├── los-aanbod.yaml          wat Daan en Vincent los aanbieden
+│   │   └── fotos/
+│   └── wat-kun-je-verwachten/
+│       ├── tekst.md
+│       ├── is-dit-iets-voor-mij.yaml
+│       └── quotes.yaml              wat deelnemers zeggen
+└── retraites/
+    ├── teksten.yaml                 titel en intro van het overzicht
+    ├── aanmelden.yaml               de stappen en de knop bij het aanmelden
+    ├── vorige-edities.yaml
+    ├── komende-retraites/           één bestand per retraite
+    └── fotos/                       per vorige editie een map
+```
+
+Wat bij meerdere pagina's hoort, staat ergens anders:
+
 | Wat wil je aanpassen?                  | Bestand                    |
 | -------------------------------------- | -------------------------- |
-| Naam, contactgegevens, social, menu    | `src/_data/site.yaml`      |
-| KvK, RSIN, statutaire zetel, ANBI      | `src/_data/stichting.yaml` |
-| Tekst van een gewone pagina            | `src/<pagina>.md` (bijv. `src/contact.md`) |
-| Teksten en foto's op de homepagina     | `src/_data/home.yaml`      |
-| Even kennismaken, Wat kun je verwachten| `src/over-ons/kennismaken.md`, `src/over-ons/aanbod.md` |
-| Los aanbod van Daan en Vincent         | `src/_data/aanbod.yaml`    |
-| "Is dit iets voor mij?"                | `src/_data/pastbijmij.yaml` |
-| Titel en intro van Retraites           | bovenin `src/retraites.njk` |
-| De stappen en de knop bij het aanmelden | `src/_data/aanmelden.yaml` |
-| Vorige edities (Retraites)             | `src/_data/edities.yaml`, foto's in `src/images/edities/` |
-| Stichting tonen of verbergen           | `src/_data/stichting.yaml` (`tonen`) |
+| Naam, mailadres, social, menu, links naar formulieren | `src/_data/site.yaml` |
+| KvK, RSIN, zetel, ANBI, stichting tonen of verbergen (`tonen`) | `src/_data/stichting.yaml` |
+| Contact, privacybeleid, voorwaarden    | `src/contact.md`, `src/privacy.md`, `src/voorwaarden.md` |
 | Kleuren van een stijl                  | `src/css/stijlen/<code>.css` (bovenaan) |
 | Lettertypes, witruimte                 | `src/css/style.css` (bovenaan, onder "Design tokens") |
-| Foto's                                 | `src/images/`              |
+
+De bestanden `src/index.njk` en `src/retraites.njk` bepalen alleen de opbouw
+van Home en Retraites. Daar hoef je voor teksten en foto's niet in.
 
 De naam van de organisatie staat **alleen** in `src/_data/site.yaml`. Pas je
 hem daar aan, dan verandert hij overal op de site.
+
+## Een tekst aanpassen
+
+Dat kan rechtstreeks op GitHub: open het bestand, klik op het potloodje, pas de
+tekst aan en klik op **Commit changes**.
+
+- **`.md`-bestanden** (lopende tekst): onder de tweede `---` typ je gewoon door.
+  Een lege regel begint een nieuwe alinea en `##` maakt een kop.
+- **`.yaml`-bestanden** (lijstjes): pas de tekst tussen de aanhalingstekens aan
+  en laat de aanhalingstekens en het woord vóór de dubbele punt staan. Typ je in
+  de tekst zelf een aanhalingsteken, gebruik dan ‘enkele’.
+
+## Een foto vervangen of toevoegen
+
+1. Open de map `fotos` van de pagina en kies **Add file → Upload files**.
+   Gebruik een JPG of PNG, liefst minstens 1600 pixels breed.
+2. Zet de naam van de foto in het tekstbestand van die pagina (bij `bestand` of
+   `foto`). Heeft de nieuwe foto precies dezelfde naam als de oude, dan is dit
+   niet nodig.
+3. Pas ook de beschrijving (`alt`) aan, voor wie de foto niet kan zien.
+
+De site maakt zelf kleinere versies en leest de afmetingen uit. Een foto wordt
+nooit uitgerekt:
+
+| Pagina      | Een foto met andere afmetingen |
+| ----------- | ------------------------------ |
+| Home        | wordt bijgesneden; met `focus` kies je wat in beeld blijft, bijv. `"rechts boven"` |
+| Retraites   | is helemaal te zien; een staande foto maakt het blok hoger |
+| Begeleiders | wordt rond bijgesneden vanuit het midden; 320 pixels breed is genoeg |
+
+- Een foto die op Home én op Retraites staat, zit in beide mappen. Wil je hem
+  overal anders, vervang hem dan twee keer.
+- Een iPhone-foto (HEIC) werkt niet; sla hem eerst op als JPG.
+- **Let op:** het origineel blijft in GitHub staan, met de gegevens die erin
+  zitten (soms ook de locatie). Op de site zelf zijn die gegevens weg.
 
 ## Een link in een tekst zetten
 
@@ -53,11 +109,11 @@ en in alle `.md`-bestanden (onder de tweede `---`).
 
 ## Een retraite toevoegen
 
-Elke retraite is één bestand in `src/retraites/`. Bovenin staan de gegevens
+Elke retraite is één bestand in `src/retraites/komende-retraites/`. Bovenin staan de gegevens
 (datum, locatie, prijs, status), daaronder de beschrijving. Zo voeg je er een
 toe, ook zonder programmeerkennis, rechtstreeks op GitHub:
 
-1. Open op GitHub de map `src/retraites/` en klik op het meest recente
+1. Open op GitHub de map `src/retraites/komende-retraites/` en klik op het meest recente
    retraitebestand (bijv. `2027-04-voorjaar.md`).
 2. Kopieer de hele inhoud (het potloodje → alles selecteren → kopiëren).
 3. Ga terug naar de map, kies **Add file → Create new file** en geef het een
@@ -77,7 +133,7 @@ manier: bestand openen, potloodje, aanpassen, **Commit changes**.
 site online. In het tabblad **Actions** zie je een rood kruisje; klik erop en
 je ziet in gewone taal welk bestand en welk veld je moet aanpassen.
 
-Begeleiders staan in `src/_data/personen.yaml`. Een retraite verwijst ernaar
+Begeleiders staan in `src/over-ons/kennismaken/begeleiders.yaml`. Een retraite verwijst ernaar
 met hun code (bijv. `daan`).
 
 ## Aanmeldformulier koppelen
@@ -126,14 +182,6 @@ huisstijlen. Je keuze blijft bewaard als je doorklikt.
 - De knop uitzetten (vóór de lancering): `stijlwisselaar: aan: false` in
   `src/_data/site.yaml`.
 
-## Foto's op Home
-
-De foto's staan in `src/images/edities/2025-zomer/`, elk met een kleine versie
-die eindigt op `-klein.jpg`. In `src/_data/home.yaml` staat per foto het bestand
-en de beschrijving. Vervang je daar een foto, dan verandert hij in elke stijl
-die hem laat zien. Welke foto een stijl op welke plek toont, staat in zijn
-eigen bestand.
-
 ## Site bouwen
 
 ```bash
@@ -163,6 +211,7 @@ Bij elke pull request en bij elke push naar een andere branch dan `main`
 draait de workflow **Controle**. Die bouwt de site en kijkt of:
 
 - alle retraitebestanden kloppen;
+- alle foto's er zijn en te openen zijn;
 - er geen losse template-code (`{{` of `{%`) op een pagina staat;
 - elke pagina één hoofdkop en een titel heeft;
 - alle links naar andere pagina's van de site werken.

@@ -1,6 +1,6 @@
 ---
 # ==================================================================
-# Eén retraite = één bestand in deze map (src/retraites/).
+# Eén retraite = één bestand in deze map.
 #
 # Nieuwe retraite toevoegen?
 #  1. Kopieer dit bestand en geef de kopie een nieuwe naam,
@@ -51,12 +51,12 @@ inbegrepen:
   - "Schildermaterialen"
   - "Alle maaltijden, plantaardig"
 
-# Wie begeleiden deze retraite? Gebruik de codes uit src/_data/personen.yaml.
+# Wie begeleiden deze retraite? Gebruik de codes uit src/over-ons/kennismaken/begeleiders.yaml.
 begeleiders:
   - daan
   - vincent
 
-# Foto's: bestandsnamen in src/images/. Mag leeg blijven: []
+# Foto's van een komende retraite staan nog niet op de site. Laat dit leeg: []
 fotos: []
 
 # Hoe laat begint en eindigt de retraite? Optioneel. Laat je dit weg, dan

@@ -1,13 +1,12 @@
 ---
 # Pagina "Retraites": het overzicht van alle komende retraites, per maand.
-# De teksten staan hier bovenin; de retraites zelf komen uit src/retraites/.
-# Onderaan staan de vorige edities, uit src/_data/edities.yaml.
+# Dit is alleen de opbouw. De teksten, retraites, vorige edities en foto's
+# staan in de map src/retraites/.
 layout: layouts/pagina.njk
-title: "Retraites"
-description: "Alle komende retraites per maand, met datum, locatie en prijs. Geen ervaring nodig."
-intro: "Alle komende retraites, per maand. Geen ervaring nodig: je hoeft niet te kunnen schilderen om mee te doen."
-leeg: "Er staan op dit moment geen retraites gepland. Wil je bericht als er een nieuwe datum is?"
-leegLink: "Laat het ons weten"
+eleventyComputed:
+  title: "{{ retraitesTeksten.titel | safe }}"
+  description: "{{ retraitesTeksten.beschrijving | safe }}"
+  intro: "{{ retraitesTeksten.intro | safe }}"
 ---
 {% if collections.komendeRetraites.length %}
 {% for maand in collections.komendeRetraites | perMaand %}
@@ -25,7 +24,7 @@ leegLink: "Laat het ons weten"
 {% if site.interesselijst.url %}
 {% include "partials/interesselijst.njk" %}
 {% else %}
-<p class="retraite-leeg">{{ leeg }} <a href="/contact/">{{ leegLink }}</a>.</p>
+<p class="retraite-leeg">{{ retraitesTeksten.leeg }} <a href="/contact/">{{ retraitesTeksten.leegLink }}</a>.</p>
 {% endif %}
 {% endif %}
 

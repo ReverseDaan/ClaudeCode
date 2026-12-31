@@ -1,7 +1,7 @@
 ---
 # Pagina "Over de stichting". Pas de tekst hieronder gewoon aan.
 # Staat alleen op de site als "tonen" in src/_data/stichting.yaml op true staat.
-# De personen komen uit src/_data/personen.yaml, de gegevens uit
+# De personen komen uit src/over-ons/kennismaken/begeleiders.yaml, de gegevens uit
 # src/_data/stichting.yaml.
 layout: layouts/pagina.njk
 boven: "Over ons"

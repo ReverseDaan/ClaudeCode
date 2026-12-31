@@ -1,6 +1,6 @@
 # 055 — Per pagina één map met teksten en foto's
 
-**Status:** Concept
+**Status:** Gebouwd — ter review (goedgekeurd door Daan op 31 dec 2026)
 **Bron:** Daan, 31 dec 2026
 **Geldt voor:** alle vier de stijlen (de site ziet er vrijwel hetzelfde uit; alleen de uitsnede van foto's op Home kan iets verschuiven)
 **Afhankelijk van:** 048, 052, 054
@@ -44,7 +44,7 @@ src/
 3. **Bijsnijden op Home:** het vak houdt zijn vorm. Per foto kies je in `teksten.yaml` met `focus` welk deel in beeld blijft: `links`, `midden` of `rechts`, met `boven`, `midden` of `onder` (bijv. `"rechts boven"`). Laat je het weg, dan is het `midden`. Dit vervangt de instellingen per stijl.
 4. **Eigen kopie:** foto's die op Home én Retraites staan, komen in beide mappen.
 5. **Begeleiders** staan in `kennismaken/`; de pagina van een retraite gebruikt dezelfde gegevens.
-6. **Duidelijke meldingen:** ontbreekt een foto, of is het bestandstype niet geschikt (zoals HEIC), dan stopt het bouwen met een Nederlandse melding die zegt welk bestand het is. De online site blijft dan zoals hij was. Is een foto smaller dan 1000 pixels, dan komt er alleen een waarschuwing.
+6. **Duidelijke meldingen:** ontbreekt een foto, of is het bestandstype niet geschikt (zoals HEIC), dan stopt het bouwen met een Nederlandse melding die zegt welk bestand het is. De online site blijft dan zoals hij was. Is een foto smaller dan 1000 pixels, dan komt er alleen een waarschuwing (voor een begeleider ligt die grens op 320, want die foto staat klein op de site).
 7. **Uitleg:** README (tekst wijzigen, foto vervangen, retraite toevoegen, in GitHub zelf) en CLAUDE.md. Oude bestanden en mappen gaan weg.
 
 **Niet:**
@@ -74,8 +74,8 @@ Geen nieuwe inhoud. Wat nu "volgt" of voorbeeldtekst is, blijft dat.
 Geen. Besloten op 31 dec 2026: Markdown voor lopende tekst met YAML voor lijstjes, eigen kopie per pagina, en begeleiders bij Even kennismaken.
 
 ## Definition of Done
-- [ ] Alle acceptatiecriteria gehaald en per criterium gerapporteerd
-- [ ] Alleen bestanden binnen de scope gewijzigd
-- [ ] Geen echte persoonsgegevens, prijzen of data die niet bevestigd zijn
-- [ ] Op mobiel en desktop gecontroleerd
-- [ ] Status bijgewerkt naar `Gebouwd — ter review`
+- [x] Alle acceptatiecriteria gehaald en per criterium gerapporteerd
+- [x] Alleen bestanden binnen de scope gewijzigd
+- [x] Geen echte persoonsgegevens, prijzen of data die niet bevestigd zijn
+- [x] Op mobiel en desktop gecontroleerd
+- [x] Status bijgewerkt naar `Gebouwd — ter review`

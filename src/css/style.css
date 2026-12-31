@@ -702,7 +702,15 @@ html[data-home] main {
   height: auto;
   aspect-ratio: 4 / 3;
   object-fit: cover;
+  object-position: var(--focus-x, 50%) var(--focus-y, 50%);
 }
+
+/* Welk deel van een foto blijft in beeld bij het bijsnijden: "focus" in
+   src/home/teksten.yaml */
+.focus-links  { --focus-x: 20%; }
+.focus-rechts { --focus-x: 75%; }
+.focus-boven  { --focus-y: 20%; }
+.focus-onder  { --focus-y: 80%; }
 
 @media (min-width: 1101px) {
   .visie__blok {
