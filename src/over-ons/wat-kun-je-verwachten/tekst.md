@@ -1,7 +1,9 @@
 ---
 # Pagina "Wat kun je verwachten" (onder Over ons). Pas de tekst hieronder gewoon aan.
 # Wat Daan en Vincent ieder los aanbieden, staat op Even kennismaken.
+# "Is dit iets voor mij?" en de quotes staan in de andere bestanden in deze map.
 layout: layouts/pagina.njk
+permalink: /over-ons/aanbod/
 boven: "Over ons"
 title: "Wat kun je verwachten"
 description: "Onze retraites met stilte, meditatie, yoga en creatief werken in de natuur: hoe een dag eruitziet en wat deelnemers zeggen."

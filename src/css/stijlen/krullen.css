@@ -60,14 +60,6 @@
   min-height: 0;
 }
 
-[data-thema="krullen"] .visie__foto--ezel { object-position: 70% 14%; }
-[data-thema="krullen"] .visie__foto--koffie { object-position: 50% 20%; }
-[data-thema="krullen"] .visie__foto--ontbijt { object-position: 20% 60%; }
-[data-thema="krullen"] .visie__foto--bank { object-position: 50% 25%; }
-[data-thema="krullen"] .visie__foto--portretten { object-position: 62% 50%; }
-[data-thema="krullen"] .visie__foto--handpan { object-position: 50% 30%; }
-[data-thema="krullen"] .visie__foto--bos { object-position: 62% 60%; }
-
 /* De twee lege kleurvlakken in de wand en in de strook */
 [data-thema="krullen"] .visie__top::before,
 [data-thema="krullen"] .visie__top::after,

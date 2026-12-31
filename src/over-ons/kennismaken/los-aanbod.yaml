@@ -6,7 +6,7 @@
 # kop:   de kop boven dit deel van de pagina
 # intro: een zin onder de kop
 # lijst: één blok per aanbod, met:
-#  - persoon:   de code uit src/_data/personen.yaml (voor de naam)
+#  - persoon:   de code uit begeleiders.yaml (voor de naam)
 #  - titel:     bijv. "Persoonlijk begeleide meditatie"
 #  - tekst:     wat het is, voor wie, hoe lang, waar. Elke regel met een
 #               streepje is een alinea. Laat je "tekst" leeg ([]), dan

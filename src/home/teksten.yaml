@@ -25,71 +25,75 @@ quoteAandacht: "Nieuwe vorm van aandacht of verdieping van aandacht, doorbraak i
 # De quote onderaan, ook van een deelnemer en zonder naam. De aanhalingstekens zet de site erom.
 quote: "Wat ik mooi vond, was vooral dat het totaal niet ongemakkelijk voelde om niets te zeggen. Dat voelde heel vertrouwd."
 
-# De foto's, per blok. Elke stijl kiest in zijn eigen bestand
-# (src/css/stijlen/) welke hij laat zien. Per foto:
-#  - code:    korte naam, gebruikt in de stijlbestanden
-#  - bestand: naam in src/images/edities/2025-zomer/, zonder .jpg. Er hoort
-#             een kleine versie bij die eindigt op -klein.jpg.
-#  - breed / klein: de breedte in pixels van de grote en de kleine versie
+# ------------------------------------------------------------------
+# De foto's
+# ------------------------------------------------------------------
+# Een foto vervangen? Zet de nieuwe (JPG of PNG, liefst minstens 1600 pixels
+# breed) in de map fotos hiernaast en vul zijn naam in bij "bestand". Andere
+# afmetingen zijn geen probleem: de site snijdt de foto bij en rekt hem
+# nooit uit.
+#
+#  - bestand: de naam van de foto in de map fotos
+#  - focus:   welk deel in beeld blijft als de foto wordt bijgesneden:
+#             links, midden of rechts, met boven, midden of onder. Bijv.
+#             "rechts boven" als het gezicht daar zit. Weglaten = het midden.
 #  - alt:     beschrijving voor wie de foto niet kan zien
+#
+# Het woord vóór de dubbele punt (zoals "ezel") is de naam van de plek. Laat
+# dat staan, ook als er een heel andere foto komt. Erboven staat waar je de
+# foto ziet.
 fotos:
-  - &ezel
-    code: "ezel"
-    bestand: "aan-de-ezel"
-    breed: 1300
-    klein: 650
-    alt: "Een deelnemer met rode krullen schildert lachend aan een ezel in het bos"
-  - &koffie
-    code: "koffie"
-    bestand: "lachend-met-koffie"
-    breed: 1000
-    klein: 500
-    alt: "Een lachende vrouw met een dikke sjaal en een mok"
-  - &ontbijt
-    code: "ontbijt"
-    bestand: "ontbijt"
-    breed: 1400
-    klein: 700
-    alt: "Kommen yoghurt met noten en een handgeschreven kaartje"
-  - &bank
-    code: "bank"
-    bestand: "samen-op-de-bank"
-    breed: 1300
-    klein: 650
-    alt: "Twee mannen zitten naast elkaar op een houten bank"
-  - &lunch
-    code: "lunch"
-    bestand: "lunch"
-    breed: 1400
-    klein: 700
-    alt: "Deelnemers aan een lange tafel in het bos"
-  - &handpan
-    code: "handpan"
-    bestand: "handpan"
-    breed: 1008
-    klein: 504
-    alt: "Twee mannen in het gras met een handpan"
-  - &vijver
-    code: "vijver"
-    bestand: "schilderen-buiten"
-    breed: 1100
-    klein: 550
-    alt: "Twee mensen schilderen samen bij een vijver"
-  - &portretten
-    code: "portretten"
-    bestand: "portretten"
-    breed: 1400
-    klein: 700
-    alt: "Geschilderde portretten op ezels in een schuur"
-  - &bos
-    code: "bos"
-    bestand: "schilderen-bos"
-    breed: 1000
-    klein: 500
-    alt: "Een deelnemer mengt verf bij een ezel tussen de bomen"
 
-fotosPerBlok:
-  top: [*ezel, *koffie, *ontbijt, *bank, *lunch, *handpan]
-  visie: [*ezel, *handpan, *koffie, *vijver, *portretten, *bos]
-  werkwijze: [*bank, *handpan, *portretten]
-  quote: [*bos]
+  # Stijl 1 en 2: bovenaan. Stijl 3: bij de grote zin.
+  ezel:
+    bestand: "aan-de-ezel.jpg"
+    focus: "rechts boven"
+    alt: "Een deelnemer met rode krullen schildert lachend aan een ezel in het bos"
+
+  # Stijl 2: bovenaan. Stijl 3: bij de grote zin.
+  koffie:
+    bestand: "lachend-met-koffie.jpg"
+    focus: "midden boven"
+    alt: "Een lachende vrouw met een dikke sjaal en een mok"
+
+  # Stijl 2: bovenaan.
+  ontbijt:
+    bestand: "ontbijt.jpg"
+    focus: "links"
+    alt: "Kommen yoghurt met noten en een handgeschreven kaartje"
+
+  # Stijl 1: naast "Als basisingrediënten". Stijl 2: bovenaan.
+  bank:
+    bestand: "samen-op-de-bank.jpg"
+    focus: "midden boven"
+    alt: "Twee mannen zitten naast elkaar op een houten bank"
+
+  # Stijl 3: bovenaan.
+  lunch:
+    bestand: "lunch.jpg"
+    focus: "midden"
+    alt: "Deelnemers aan een lange tafel in het bos"
+
+  # Stijl 2: naast "Als basisingrediënten". Stijl 3: bij de grote zin. Stijl 4: bovenaan.
+  handpan:
+    bestand: "handpan.jpg"
+    focus: "midden boven"
+    alt: "Twee mannen in het gras met een handpan"
+
+  # Stijl 1: bij de grote zin.
+  vijver:
+    bestand: "schilderen-buiten.jpg"
+    focus: "midden"
+    alt: "Twee mensen schilderen samen bij een vijver"
+
+  # Stijl 2: bij de grote zin. Stijl 3: naast "Als basisingrediënten".
+  portretten:
+    bestand: "portretten.jpg"
+    focus: "midden"
+    alt: "Geschilderde portretten op ezels in een schuur"
+
+  # Stijl 2: naast de quote onderaan. Stijl 4: bij de grote zin.
+  bos:
+    bestand: "schilderen-bos.jpg"
+    focus: "midden"
+    alt: "Een deelnemer mengt verf bij een ezel tussen de bomen"

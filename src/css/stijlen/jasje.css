@@ -80,15 +80,6 @@
 
 [data-thema="jasje"] .visie__top .visie__foto--ezel {
   aspect-ratio: 1;
-  object-position: 66% 50%;
-}
-
-[data-thema="jasje"] .visie__intro .visie__foto--vijver {
-  object-position: 45% 50%;
-}
-
-[data-thema="jasje"] .visie__werkwijze .visie__foto--bank {
-  object-position: 50% 40%;
 }
 
 /* Telefoon: foto's tot aan de rand, boven de tekst */

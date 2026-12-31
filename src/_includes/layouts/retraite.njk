@@ -2,7 +2,7 @@
 layout: layouts/base.njk
 ---
 {# Pagina van één retraite. Alle gegevens komen uit het retraitebestand in
-   src/retraites/; de tekst van het aanmeldblok uit src/_data/aanmelden.yaml. #}
+   src/retraites/komende-retraites/; de tekst van het aanmeldblok uit src/retraites/aanmelden.yaml. #}
 {% set slug = page.fileSlug %}
 {% set datum = start | datumBereik(eind) %}
 {% set voorbij = eind | isVoorbij %}

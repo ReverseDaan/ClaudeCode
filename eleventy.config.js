@@ -9,10 +9,51 @@ import {
   jsonLd, eventGegevens, organisatieGegevens,
   naamVorm,
 } from "./lib/retraites.js";
+import { verwerkFotos, zoekFoto, focusKlassen } from "./lib/fotos.js";
+
+// Teksten die in de map van een pagina staan (story 055): de naam die de
+// templates gebruiken, en het bestand.
+const TEKSTEN = {
+  home: "src/home/teksten.yaml",
+  personen: "src/over-ons/kennismaken/begeleiders.yaml",
+  aanbod: "src/over-ons/kennismaken/los-aanbod.yaml",
+  pastbijmij: "src/over-ons/wat-kun-je-verwachten/is-dit-iets-voor-mij.yaml",
+  ervaringen: "src/over-ons/wat-kun-je-verwachten/quotes.yaml",
+  retraitesTeksten: "src/retraites/teksten.yaml",
+  aanmelden: "src/retraites/aanmelden.yaml",
+  edities: "src/retraites/vorige-edities.yaml",
+};
+
+// Leest een YAML-bestand; bij een typfout zegt de melding welk bestand het is.
+function leesYaml(bestand) {
+  try {
+    return yaml.load(fs.readFileSync(bestand, "utf8"));
+  } catch (fout) {
+    throw new Error(`\n\nEr klopt iets niet in ${bestand}:\n${fout.message}\n`);
+  }
+}
 
 export default function (eleventyConfig) {
   // Databestanden in src/_data/ mogen YAML zijn (.yaml of .yml).
   eleventyConfig.addDataExtension("yaml,yml", (inhoud) => yaml.load(inhoud));
+
+  // De teksten uit de map van elke pagina
+  for (const [naam, bestand] of Object.entries(TEKSTEN)) {
+    eleventyConfig.addGlobalData(naam, () => leesYaml(bestand));
+    eleventyConfig.addWatchTarget(bestand);
+  }
+
+  // Foto's: vóór het bouwen worden van alle foto's kleinere versies gemaakt
+  // (zie lib/fotos.js).
+  // {% set f = "home/fotos/lunch.jpg" | foto %} → f.src, f.srcset, f.breedte, f.hoogte
+  let fotos = new Map();
+  eleventyConfig.on("eleventy.before", async ({ directories }) => {
+    fotos = await verwerkFotos(directories.output);
+  });
+  eleventyConfig.addWatchTarget("src/**/fotos/**");
+  eleventyConfig.addFilter("foto", (pad) => zoekFoto(fotos, pad));
+  // {{ "rechts boven" | focusKlassen("lunch.jpg") }}: welk deel blijft in beeld
+  eleventyConfig.addFilter("focusKlassen", focusKlassen);
 
   // Deze mappen worden ongewijzigd naar de website gekopieerd.
   eleventyConfig.addPassthroughCopy("src/css");
@@ -41,7 +82,7 @@ export default function (eleventyConfig) {
   eleventyConfig.addGlobalData("jaar", new Date().getFullYear());
 
   // ----------------------------------------------------------------
-  // Retraites: één bestand per retraite in src/retraites/.
+  // Retraites: één bestand per retraite in src/retraites/komende-retraites/.
   // ----------------------------------------------------------------
 
   // Alle retraites, gecontroleerd en gesorteerd op startdatum.
@@ -128,7 +169,7 @@ export default function (eleventyConfig) {
   // staat (story 047): dan wordt de pagina niet gemaakt, en haalt deze
   // filter links ernaartoe uit menu's en lijsten.
   // {% for sub in item.sub | zichtbaar %}
-  const stichting = yaml.load(fs.readFileSync("src/_data/stichting.yaml", "utf8"));
+  const stichting = leesYaml("src/_data/stichting.yaml");
   if (!stichting.tonen) eleventyConfig.ignores.add("src/stichting.md");
   eleventyConfig.addFilter("zichtbaar", (lijst) =>
     (lijst || []).filter((item) => stichting.tonen || item.url !== "/over-ons/stichting/")
@@ -167,12 +208,6 @@ export default function (eleventyConfig) {
   // Aanbod: alleen de blokken waar tekst in staat (story 035)
   eleventyConfig.addFilter("metTekst", (lijst) =>
     (lijst || []).filter((blok) => Array.isArray(blok.tekst) && blok.tekst.length > 0)
-  );
-
-  // Bestaat er een afbeelding met deze naam in src/images/?
-  // {% if persoon.foto | afbeeldingBestaat %} ... {% endif %}
-  eleventyConfig.addFilter("afbeeldingBestaat", (naam) =>
-    Boolean(naam) && fs.existsSync(`src/images/${naam}`)
   );
 
   return {

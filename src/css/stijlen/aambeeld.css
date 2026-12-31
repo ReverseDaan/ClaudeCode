@@ -79,12 +79,6 @@
   display: block;
 }
 
-[data-thema="aambeeld"] .visie__foto--lunch { object-position: 50% 42%; }
-[data-thema="aambeeld"] .visie__foto--ezel { object-position: 72% 50%; }
-[data-thema="aambeeld"] .visie__foto--handpan { object-position: 50% 30%; }
-[data-thema="aambeeld"] .visie__foto--koffie { object-position: 50% 20%; }
-[data-thema="aambeeld"] .visie__foto--portretten { object-position: 60% 50%; }
-
 /* Bovenaan: de foto over de volle breedte, dan de driekleur, dan de naam */
 [data-thema="aambeeld"] .visie__top .visie__foto {
   order: -2;
