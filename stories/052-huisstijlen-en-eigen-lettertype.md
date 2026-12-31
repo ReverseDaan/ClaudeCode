@@ -17,7 +17,7 @@ zodat **we samen kunnen kiezen welke stijl het wordt**.
 3. **Homepage uit de HTML:** de naam, vijf tekstblokken en één quote, met de indeling en foto's per stijl. De huidige onderdelen van Home vervallen: de slogan, de knop "Bekijk de retraites", "Even uit de drukte", de eerstvolgende retraite en de vier quotes.
 4. **Stijl 2, collage bovenaan:** middenonder komt de foto van de twee mannen op het bankje, in plaats van de twee schilders bij de vijver.
 5. **Eigen lettertype** "Stilte-smederij Hand" in alle stijlen: naam, koppen, quotes en grote zinnen. Langere tekst staat in Alegreya Sans (uit de HTML), omdat handschrift klein en lang minder leesbaar is.
-6. **"Contact" weg** uit het menu en de snelle links onderaan, in alle stijlen. Het mailadres blijft onderaan elke pagina staan.
+6. **"Contact" weg** uit het menu en de snelle links onderaan, in alle stijlen. Het mailadres blijft onderaan elke pagina staan. De contactpagina blijft bestaan, omdat "Is dit iets voor mij?" en de pagina "niet gevonden" ernaar verwijzen.
 7. **Regel uit story 045 aangepast:** teksten en volgorde blijven in alle stijlen gelijk; op Home mogen foto's, kleurvlakken en indeling per stijl verschillen. De stijlcontrole gaat daarin mee.
 8. **Opruimen:** oude stijlen, hun lettertypes, animaties, tekeningen, foto's en teksten die niemand meer gebruikt.
 
