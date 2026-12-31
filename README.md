@@ -29,7 +29,7 @@ ververst de pagina vanzelf.
 | Naam, contactgegevens, social, menu    | `src/_data/site.yaml`      |
 | KvK, RSIN, statutaire zetel, ANBI      | `src/_data/stichting.yaml` |
 | Tekst van een gewone pagina            | `src/<pagina>.md` (bijv. `src/contact.md`) |
-| Teksten op de homepagina               | `src/_data/home.yaml`      |
+| Teksten en foto's op de homepagina     | `src/_data/home.yaml`      |
 | Even kennismaken, Wat kun je verwachten| `src/over-ons/kennismaken.md`, `src/over-ons/aanbod.md` |
 | Los aanbod van Daan en Vincent         | `src/_data/aanbod.yaml`    |
 | "Is dit iets voor mij?"                | `src/_data/pastbijmij.yaml` |
@@ -37,7 +37,8 @@ ververst de pagina vanzelf.
 | De stappen en de knop bij het aanmelden | `src/_data/aanmelden.yaml` |
 | Vorige edities (Retraites)             | `src/_data/edities.yaml`, foto's in `src/images/edities/` |
 | Stichting tonen of verbergen           | `src/_data/stichting.yaml` (`tonen`) |
-| Kleuren, lettertypes, witruimte        | `src/css/style.css` (bovenaan, onder "Design tokens") |
+| Kleuren van een stijl                  | `src/css/stijlen/<code>.css` (bovenaan) |
+| Lettertypes, witruimte                 | `src/css/style.css` (bovenaan, onder "Design tokens") |
 | Foto's                                 | `src/images/`              |
 
 De naam van de organisatie staat **alleen** in `src/_data/site.yaml`. Pas je
@@ -104,56 +105,34 @@ Heeft één retraite een eigen formulier, zet dan in dat retraitebestand een
 
 ## Stijlen vergelijken
 
-Rechtsonder op elke pagina staat een knop **Stijl** waarmee je wisselt tussen
-een paar huisstijlen (thema's). Je keuze blijft bewaard als je doorklikt.
+Rechtsonder op elke pagina staat een knop waarmee je wisselt tussen vier
+huisstijlen. Je keuze blijft bewaard als je doorklikt.
 
-| Wat wil je?                     | Waar                                         |
-| ------------------------------- | -------------------------------------------- |
-| Kleuren van een thema aanpassen | `src/css/stijlen/<code>.css`, bovenaan        |
-| Thema toevoegen                 | Kopieer een bestand in `src/css/stijlen/`, vervang overal de code en zet code + naam in `src/_data/site.yaml` onder `stijlwisselaar` |
-| Knop uitzetten (vóór lancering) | `src/_data/site.yaml`: `stijlwisselaar: aan: false` |
+| Naam in de knop | Code       | Bestand                        |
+| --------------- | ---------- | ------------------------------ |
+| Stijl 1         | `jasje`    | `src/css/stijlen/jasje.css`    |
+| Stijl 2         | `krullen`  | `src/css/stijlen/krullen.css`  |
+| Stijl 3         | `aambeeld` | `src/css/stijlen/aambeeld.css` |
+| Stijl 4         | `smidse`   | `src/css/stijlen/smidse.css`   |
 
-Het eerste thema in de lijst (nu **Daan opzet 1**) is de standaard: dat
-zien bezoekers als de knop uit staat. Kies je later een ander thema als vaste
-stijl, zet dat thema dan bovenaan de lijst in `site.yaml`.
+- De kleuren van een stijl staan bovenaan zijn bestand.
+  `src/css/style.css` is de gedeelde basis voor alle stijlen.
+- De teksten, de volgorde en het menu zijn in alle stijlen gelijk. Op Home
+  mogen de foto's, kleurvlakken en indeling per stijl verschillen. De controle
+  op GitHub wordt rood als een stijl andere tekst of een andere volgorde heeft.
+- De eerste stijl in de lijst in `src/_data/site.yaml` (nu **Stijl 1**) is de
+  standaard: die zien bezoekers als de knop uit staat. Kies je een andere stijl,
+  zet die dan bovenaan de lijst.
+- De knop uitzetten (vóór de lancering): `stijlwisselaar: aan: false` in
+  `src/_data/site.yaml`.
 
-### Wie past welke stijl aan? (story 037)
+## Foto's op Home
 
-Er zijn vier opzetten, twee per persoon:
-
-| Naam in de knop  | Code      | Van wie |
-| ---------------- | --------- | ------- |
-| Daan opzet 1     | `bos`     | Daan    |
-| Daan opzet 2     | `zand`    | Daan    |
-| Vincent opzet 1  | `penseel` | Vincent |
-| Vincent opzet 2  | `ochtend` | Vincent |
-
-De afspraak:
-- Een wijziging aan de **opmaak** (kleuren, lettertypes, landschap,
-  overgangen, een foto in één stijl) van Daan komt alleen in Daan opzet 1
-  en 2, en van Vincent alleen in Vincent opzet 1 en 2. Elke
-  opzet heeft een eigen bestand: `src/css/stijlen/<code>.css`.
-  `src/css/style.css` is de gedeelde basis.
-- De **inhoud** (teksten, pagina's, menu) en de **indeling** van een pagina
-  zijn gedeeld: een wijziging daarin geldt voor alle vier. De controle op
-  GitHub wordt rood als een opzet andere tekst, onderdelen of een andere
-  volgorde heeft (story 045). Alleen de vormgeving bovenaan Home (collage of
-  grote foto) mag per opzet verschillen.
-- Iets aan de gedeelde basis voor alle stijlen veranderen kan, maar alleen
-  als je dat er expliciet bij zegt ("voor alle stijlen").
-- Dit is een afspraak, geen slot: GitHub kan niet per stuk bestand regelen
-  wie wat mag wijzigen. Claude houdt zich eraan en vraagt het als het niet
-  duidelijk is.
-
-## Foto's toevoegen
-
-Zet je foto's in `src/images/` met deze bestandsnamen:
-
-| Bestand        | Waar                          | Tip                                  |
-| -------------- | ----------------------------- | ------------------------------------ |
-| `hero-bos.jpg` | Grote afbeelding bovenaan home | Liggend, minstens 2000 px breed, maximaal ~400 kB |
-
-Zolang een foto ontbreekt, toont de site een rustige groene achtergrond.
+De foto's staan in `src/images/edities/2025-zomer/`, elk met een kleine versie
+die eindigt op `-klein.jpg`. In `src/_data/home.yaml` staat per foto het bestand
+en de beschrijving. Vervang je daar een foto, dan verandert hij in elke stijl
+die hem laat zien. Welke foto een stijl op welke plek toont, staat in zijn
+eigen bestand.
 
 ## Site bouwen
 
@@ -172,8 +151,8 @@ Pages"):
 
 - bij elke push of merge naar `main`; na ongeveer een minuut staat de nieuwe
   versie online;
-- elke nacht rond 04:00, zodat een retraite die voorbij is vanzelf van Home,
-  en Retraites verdwijnt, ook als er niets is aangepast.
+- elke nacht rond 04:00, zodat een retraite die voorbij is vanzelf van de
+  pagina Retraites verdwijnt, ook als er niets is aangepast.
 
 Een adres dat niet bestaat, toont de eigen pagina "Pagina niet gevonden"
 (`src/404.md`).

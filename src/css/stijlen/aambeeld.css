@@ -1,0 +1,207 @@
+/* ==================================================================
+   Stijl 3: Aambeeld, staalblauw met een band van drie kleuren
+
+   Alleen vormgeving. Elke regel begint met [data-thema="aambeeld"], zodat
+   hij de andere stijlen niet raakt. Geen teksten, en geen onderdelen
+   verbergen of verplaatsen: dat ziet de controle (lib/stijlcontrole.js).
+   Alleen onderdelen met data-vorm in de HTML (de foto's op Home) mag een
+   stijl aan- of uitzetten. De gedeelde basis staat in ../style.css.
+   ================================================================== */
+
+[data-thema="aambeeld"] {
+  --kleur-mos: #37434d;          /* aambeeld: links en accenten */
+  --kleur-mos-donker: #422314;
+  --kleur-zand: #e9ebec;         /* schildersdoek: de achtergrond */
+  --kleur-zand-donker: #d3d8db;
+  --kleur-bruin: #37434d;        /* aambeeld: ook de tekst */
+  --kleur-bruin-zacht: #4c5963;
+  --kleur-oker: #a9522b;         /* koper: accent */
+  --knop: #a9522b;
+  --knop-hover: #8c4122;
+  --knop-tekst: #ffffff;
+  --balk: #37434d;
+  --balk-tekst: #ffffff;
+  --band: #37434d;
+  --band-tekst: #ffffff;
+  --voet: #37434d;
+  --voet-tekst: #ffffff;
+
+  /* De band van drie kleuren: kastanje, krul en koper */
+  --driekleur: linear-gradient(90deg, #422314 58.33%, #7e4f40 58.33% 83.33%, #a9522b 83.33%);
+}
+
+/* Home: kleuren per blok */
+[data-thema="aambeeld"] .visie__top,
+[data-thema="aambeeld"] .visie__quote {
+  background: #37434d;
+  color: #fff;
+}
+
+[data-thema="aambeeld"] .visie__werkwijze {
+  background: #455543;
+  color: #fff;
+}
+
+[data-thema="aambeeld"] .visie__overtuiging {
+  background: #422314;
+  color: #fff;
+}
+
+/* Home: foto's */
+[data-thema="aambeeld"] .visie__top .visie__foto--lunch,
+[data-thema="aambeeld"] .visie__intro .visie__foto--ezel,
+[data-thema="aambeeld"] .visie__intro .visie__foto--handpan,
+[data-thema="aambeeld"] .visie__intro .visie__foto--koffie,
+[data-thema="aambeeld"] .visie__werkwijze .visie__foto--portretten {
+  display: block;
+}
+
+[data-thema="aambeeld"] .visie__foto--lunch { object-position: 50% 42%; }
+[data-thema="aambeeld"] .visie__foto--ezel { object-position: 72% 50%; }
+[data-thema="aambeeld"] .visie__foto--handpan { object-position: 50% 30%; }
+[data-thema="aambeeld"] .visie__foto--koffie { object-position: 50% 20%; }
+[data-thema="aambeeld"] .visie__foto--portretten { object-position: 60% 50%; }
+
+/* Bovenaan: de foto over de volle breedte, dan de driekleur, dan de naam */
+[data-thema="aambeeld"] .visie__top .visie__foto {
+  order: -2;
+  aspect-ratio: 5 / 4;
+}
+
+[data-thema="aambeeld"] .visie__top::before {
+  content: "";
+  order: -1;
+  height: 26px;
+  background: var(--driekleur);
+}
+
+/* De driekleur keert terug onder de quote en onder de kop van een pagina */
+[data-thema="aambeeld"] .visie__quote {
+  position: relative;
+}
+
+[data-thema="aambeeld"] .visie__quote::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  height: 26px;
+  background: var(--driekleur);
+}
+
+[data-thema="aambeeld"] .pagina__kop {
+  border-bottom: 16px solid;
+  border-image: var(--driekleur) 1;
+}
+
+@media (max-width: 1100px) {
+  /* Drie foto's: één grote met twee kleine eronder */
+  [data-thema="aambeeld"] .visie__intro {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    padding-top: 0;
+    gap: 10px;
+  }
+
+  [data-thema="aambeeld"] .visie__intro .visie__foto--handpan {
+    grid-area: 1 / 1 / 2 / 3;
+    width: 100cqw;
+    margin-inline: calc(-1 * var(--rand));
+    aspect-ratio: 1;
+  }
+
+  [data-thema="aambeeld"] .visie__intro .visie__foto--ezel,
+  [data-thema="aambeeld"] .visie__intro .visie__foto--koffie {
+    width: calc(100% + var(--rand));
+    aspect-ratio: 4 / 5;
+  }
+
+  [data-thema="aambeeld"] .visie__intro .visie__foto--ezel {
+    grid-area: 2 / 1;
+    margin-left: calc(-1 * var(--rand));
+  }
+
+  [data-thema="aambeeld"] .visie__intro .visie__foto--koffie {
+    grid-area: 2 / 2;
+  }
+
+  [data-thema="aambeeld"] .visie__intro .visie__groot {
+    grid-area: 3 / 1 / 4 / 3;
+    margin-top: 1.75rem;
+  }
+
+  [data-thema="aambeeld"] .visie__intro .visie__tekst {
+    grid-area: 4 / 1 / 5 / 3;
+    margin-top: 1rem;
+  }
+
+  [data-thema="aambeeld"] .visie__werkwijze {
+    padding-top: 0;
+  }
+
+  [data-thema="aambeeld"] .visie__werkwijze .visie__foto {
+    order: -1;
+    width: 100cqw;
+    margin-inline: calc(-1 * var(--rand));
+  }
+
+  [data-thema="aambeeld"] .visie__quote {
+    padding-bottom: calc(3.25rem + 26px);
+  }
+}
+
+/* Laptop */
+@media (min-width: 1101px) {
+  [data-thema="aambeeld"] .visie__top .visie__foto {
+    aspect-ratio: auto;
+    height: 32.5rem;
+  }
+
+  [data-thema="aambeeld"] .visie__naam {
+    padding-block: 4rem 4.5rem;
+    font-size: min(16cqw, 13rem);
+  }
+
+  [data-thema="aambeeld"] .visie__intro {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    gap: 2.5rem 1.5rem;
+    padding-block: 0 6rem;
+  }
+
+  [data-thema="aambeeld"] .visie__intro .visie__foto--ezel { grid-area: 1 / 1 / 2 / 5; height: 28.75rem; }
+  [data-thema="aambeeld"] .visie__intro .visie__foto--handpan { grid-area: 1 / 5 / 2 / 9; height: 33.75rem; }
+  [data-thema="aambeeld"] .visie__intro .visie__foto--koffie { grid-area: 1 / 9 / 2 / 13; height: 26.25rem; }
+
+  [data-thema="aambeeld"] .visie__intro .visie__groot {
+    grid-area: 2 / 1 / 3 / 7;
+    font-size: min(3.5cqw, 2.8rem);
+  }
+
+  [data-thema="aambeeld"] .visie__intro .visie__tekst {
+    grid-area: 2 / 7 / 3 / 13;
+    padding-left: 2rem;
+  }
+
+  [data-thema="aambeeld"] .visie__werkwijze {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: minmax(30rem, auto);
+    align-items: center;
+    gap: 0;
+    padding: 0;
+  }
+
+  [data-thema="aambeeld"] .visie__werkwijze .visie__tekst {
+    padding: 3rem 3.5rem 3rem var(--rand);
+  }
+
+  [data-thema="aambeeld"] .visie__werkwijze .visie__foto {
+    /* zo hoog als de tekst ernaast */
+    height: 0;
+    min-height: 100%;
+  }
+
+  [data-thema="aambeeld"] .visie__quote {
+    padding-block: 6.5rem calc(6.5rem + 26px);
+  }
+}

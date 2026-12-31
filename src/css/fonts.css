@@ -1,102 +1,42 @@
-/* Lettertypes van de eigen site (geen Google Fonts).
-   De bestanden komen uit de npm-pakketten van Fontsource en worden bij het
-   bouwen naar /fonts/ gekopieerd (zie eleventy.config.js).
-   Licentie: SIL Open Font License. */
+/* Lettertypes van de eigen site (geen Google Fonts). */
 
+/* Ons eigen lettertype, getekend naar het handschrift van Daan: voor de
+   naam, koppen, quotes en grote zinnen. Het staat in src/fonts/. */
 @font-face {
-  font-family: "Cormorant Garamond";
-  font-style: normal;
-  font-weight: 500;
-  font-display: swap;
-  src: url("../fonts/cormorant-garamond-latin-500-normal.woff2") format("woff2");
-}
-
-@font-face {
-  font-family: "Cormorant Garamond";
-  font-style: normal;
-  font-weight: 600;
-  font-display: swap;
-  src: url("../fonts/cormorant-garamond-latin-600-normal.woff2") format("woff2");
-}
-
-@font-face {
-  font-family: "Cormorant Garamond";
-  font-style: italic;
-  font-weight: 500;
-  font-display: swap;
-  src: url("../fonts/cormorant-garamond-latin-500-italic.woff2") format("woff2");
-}
-
-@font-face {
-  font-family: "Source Sans 3";
-  font-style: normal;
+  font-family: "Stilte-smederij Hand";
   font-weight: 400;
   font-display: swap;
-  src: url("../fonts/source-sans-3-latin-400-normal.woff2") format("woff2");
+  src: url("../fonts/stilte-smederij-hand-regular.woff2") format("woff2");
 }
 
 @font-face {
-  font-family: "Source Sans 3";
-  font-style: normal;
-  font-weight: 600;
-  font-display: swap;
-  src: url("../fonts/source-sans-3-latin-600-normal.woff2") format("woff2");
-}
-
-/* Koplettertypes van Daan opzet 1 en Vincent opzet 1 (Fraunces) en Vincent
-   opzet 2 (Nunito). Een browser haalt alleen op wat een pagina gebruikt. */
-@font-face {
-  font-family: "Fraunces";
-  font-style: normal;
-  font-weight: 500;
-  font-display: swap;
-  src: url("../fonts/fraunces-latin-500-normal.woff2") format("woff2");
-}
-
-@font-face {
-  font-family: "Fraunces";
-  font-style: normal;
-  font-weight: 600;
-  font-display: swap;
-  src: url("../fonts/fraunces-latin-600-normal.woff2") format("woff2");
-}
-
-@font-face {
-  font-family: "Nunito";
-  font-style: normal;
-  font-weight: 500;
-  font-display: swap;
-  src: url("../fonts/nunito-latin-500-normal.woff2") format("woff2");
-}
-
-@font-face {
-  font-family: "Nunito";
-  font-style: normal;
-  font-weight: 600;
-  font-display: swap;
-  src: url("../fonts/nunito-latin-600-normal.woff2") format("woff2");
-}
-
-@font-face {
-  font-family: "Nunito";
-  font-style: normal;
+  font-family: "Stilte-smederij Hand";
   font-weight: 700;
   font-display: swap;
-  src: url("../fonts/nunito-latin-700-normal.woff2") format("woff2");
+  src: url("../fonts/stilte-smederij-hand-bold.woff2") format("woff2");
+}
+
+/* Alegreya Sans, voor de lopende tekst. Komt uit het npm-pakket van
+   Fontsource en wordt bij het bouwen naar /fonts/ gekopieerd (zie
+   eleventy.config.js). Licentie: SIL Open Font License. */
+@font-face {
+  font-family: "Alegreya Sans";
+  font-weight: 400;
+  font-display: swap;
+  src: url("../fonts/alegreya-sans-latin-400-normal.woff2") format("woff2");
 }
 
 @font-face {
-  font-family: "Fraunces";
+  font-family: "Alegreya Sans";
   font-style: italic;
-  font-weight: 500;
+  font-weight: 400;
   font-display: swap;
-  src: url("../fonts/fraunces-latin-500-italic.woff2") format("woff2");
+  src: url("../fonts/alegreya-sans-latin-400-italic.woff2") format("woff2");
 }
 
 @font-face {
-  font-family: "Fraunces";
-  font-style: italic;
-  font-weight: 600;
+  font-family: "Alegreya Sans";
+  font-weight: 700;
   font-display: swap;
-  src: url("../fonts/fraunces-latin-600-italic.woff2") format("woff2");
+  src: url("../fonts/alegreya-sans-latin-700-normal.woff2") format("woff2");
 }

@@ -11,7 +11,7 @@
     {% endfor %}
   </ul>
   <button class="stijlwisselaar__knop" type="button" aria-expanded="false" aria-controls="stijlwisselaar-lijst">
-    Stijl: <span class="stijlwisselaar__huidig">{{ site.stijlwisselaar.themas[0].naam }}</span>
+    <span class="sr-only">Kies een stijl, nu:</span> <span class="stijlwisselaar__huidig">{{ site.stijlwisselaar.themas[0].naam }}</span>
     <span class="stijlwisselaar__pijl" aria-hidden="true">▴</span>
   </button>
 </div>

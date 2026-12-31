@@ -36,7 +36,7 @@
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="icon" href="/favicon.png" type="image/png" sizes="32x32">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-  <meta name="theme-color" content="#5f6f3e">
+  <meta name="theme-color" content="#422314">
 
   {# Beveiliging: de browser laadt alleen bestanden van deze site zelf
      (geen scripts, stijlen of lettertypes van andere servers). Links naar
@@ -44,13 +44,13 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'inline-speculation-rules'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
   <meta name="referrer" content="strict-origin-when-cross-origin">
 
-  {# Lettertypes van de eigen site: Cormorant Garamond (koppen) en
-     Source Sans 3 (lopende tekst). Zie src/css/fonts.css. #}
-  <link rel="preload" href="/fonts/source-sans-3-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="/fonts/cormorant-garamond-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
+  {# Lettertypes van de eigen site: Stilte-smederij Hand (koppen) en
+     Alegreya Sans (lopende tekst). Zie src/css/fonts.css. #}
+  <link rel="preload" href="/fonts/alegreya-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/stilte-smederij-hand-bold.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/css/fonts.css">
-  {# Eerst de gedeelde basis, dan de opzetten (story 045). Staat de
-     stijlwisselaar uit, dan alleen de eerste opzet uit site.yaml. #}
+  {# Eerst de gedeelde basis, dan de stijlen (story 045). Staat de
+     stijlwisselaar uit, dan alleen de eerste stijl uit site.yaml. #}
   <link rel="stylesheet" href="/css/style.css">
   {% for thema in site.stijlwisselaar.themas %}{% if site.stijlwisselaar.aan or loop.first %}
   <link rel="stylesheet" href="/css/stijlen/{{ thema.code }}.css">
@@ -70,7 +70,6 @@
   <script type="speculationrules">
   {"prefetch": [{"where": {"href_matches": "{{ '/' | url }}*"}, "eagerness": "moderate"}]}
   </script>
-  {% if page.url == "/" %}<script src="/js/landschap.js" defer></script>{% endif %}
 </head>
 <body>
   <a class="skip-link" href="#inhoud">Direct naar de inhoud</a>
@@ -85,9 +84,6 @@
 
   {% if site.stijlwisselaar.aan %}
     {% include "partials/stijlwisselaar.njk" %}
-  {% endif %}
-  {% if site.stijlwisselaar.aan or site.stijlwisselaar.themas[0].code == "penseel" %}
-    {% include "partials/overgang-penseel.njk" %}
   {% endif %}
 </body>
 </html>
