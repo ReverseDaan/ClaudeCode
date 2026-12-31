@@ -34,6 +34,22 @@
   font-style: normal;
 }
 
+/* Ons handschrift is breder: lange woorden in een tabel en het mailadres
+   mogen afbreken, zodat de pagina op de telefoon past */
+[data-thema="jasje"] .pagina__tekst th,
+[data-thema="jasje"] .pagina__tekst td,
+[data-thema="jasje"] .pagina__tekst a {
+  overflow-wrap: anywhere;
+}
+
+/* Op de telefoon mag de eerste kolom ook over twee regels, anders blijft er
+   voor de tweede kolom te weinig ruimte over */
+@media (max-width: 600px) {
+  [data-thema="jasje"] .pagina__tekst td:first-child:nth-last-child(2) {
+    white-space: normal;
+  }
+}
+
 /* Home: kleuren per blok */
 [data-thema="jasje"] .visie__top {
   background: #455543;

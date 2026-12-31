@@ -18,6 +18,7 @@ Op Home staat op het gekleurde vlak een eigen zin: "We zijn ervan overtuigd dat 
 - Home: de zin "We zijn ervan overtuigd dat wie zijn creatieve kracht omarmt, …" wordt vervangen door de tweede quote uit Daans lijst.
 - Stijl 1 en 3: alle letters op alle pagina's in Stilte-smederij Hand, ook menu, knoppen, lopende tekst en voettekst. "volgt" staat daar rechtop, want ons handschrift is nooit cursief.
 - De regel over typografie in CLAUDE.md krijgt deze uitzondering.
+- Stijl 1 en 3: lange woorden in tabellen en het mailadres mogen afbreken, omdat het handschrift breder is en de pagina op de telefoon moet passen (criterium 5; gevonden bij het bouwen).
 
 **Niet (expliciet buiten deze story):**
 - Stijl 2 en 4, lettergroottes, kleuren en indeling.
