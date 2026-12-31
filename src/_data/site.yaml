@@ -57,7 +57,7 @@ aanmeldformulier:
 #     url: "https://www.instagram.com/jullie-account/"
 social: []
 
-# Het hoofdmenu, in deze volgorde (ook de "Snelle links" onderaan). "tekst" is wat in het menu staat.
+# Het hoofdmenu, in deze volgorde. "tekst" is wat in het menu staat.
 # Een item kan subitems hebben ("sub"): op de laptop klappen die open via
 # het item, op de telefoon staan ze eronder. Zonder "url" is het item zelf
 # geen pagina, alleen de kop van het uitklapmenu (zoals "Over ons").

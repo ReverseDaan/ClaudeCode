@@ -624,7 +624,7 @@ html {
 
 @media (min-width: 700px) {
   .site-footer__inner {
-    grid-template-columns: 2fr 1fr 1fr;
+    grid-template-columns: 1fr auto;
   }
 }
 
