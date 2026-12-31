@@ -158,6 +158,8 @@ en gebruik tot die tijd placeholders.
 - Typografie: ons eigen lettertype **Stilte-smederij Hand** (`src/fonts/`, naar
   het handschrift van Daan) voor de naam, koppen, quotes en grote zinnen, vanaf
   ongeveer 24 px en nooit cursief. **Alegreya Sans** voor de lopende tekst.
+  Uitzondering: in Stijl 1 en 3 staat alle tekst in ons eigen lettertype, ook
+  klein (Daan, 31 dec 2026, story 054).
 - Foto's: de eigen foto's staan in `src/images/`, met een kleine versie
   (`-klein.jpg`), elk onder ca. 200 kB en met een zinnige `alt`-tekst.
 - **Mobile first.** Op mobiel moet de site er minstens zo goed uitzien als
@@ -358,6 +360,7 @@ Extra stories (buiten het stappenplan):
 - [x] Story 051: "Kalender" heet "Retraites" (`/retraites/`), één knop "Bekijken", aanmelden op de pagina van de retraite met een meebewegend blok; Aanmelden, Veelgestelde vragen, Praktische informatie en "Verder kijken" weg; opgeruimd: ter review
 - [x] Story 052: vier nieuwe huisstijlen (Stijl 1 t/m 4: Jasje, Krullen, Aambeeld, Smidse), eigen lettertype, Home met de visie, "Contact" uit het menu, oude stijlen opgeruimd: ter review
 - [x] Story 053: "Snelle links" weg uit de voettekst: ter review
+- [x] Story 054: op Home een quote van een deelnemer in plaats van "We zijn ervan overtuigd …"; in Stijl 1 en 3 alle tekst in ons eigen lettertype: ter review
 - [ ] Story 021: retraites "in voorbereiding": in de wacht (nog niet tonen; Daan, 3 nov 2026)
 
 ## Menu

@@ -28,6 +28,29 @@
 
   /* De band van drie kleuren: kastanje, krul en koper */
   --driekleur: linear-gradient(90deg, #422314 58.33%, #7e4f40 58.33% 83.33%, #a9522b 83.33%);
+  --font-tekst: var(--font-kop); /* alles in ons handschrift (story 054) */
+}
+
+/* Ons handschrift is nooit cursief */
+[data-thema="aambeeld"] em,
+[data-thema="aambeeld"] .volgt {
+  font-style: normal;
+}
+
+/* Ons handschrift is breder: lange woorden in een tabel en het mailadres
+   mogen afbreken, zodat de pagina op de telefoon past */
+[data-thema="aambeeld"] .pagina__tekst th,
+[data-thema="aambeeld"] .pagina__tekst td,
+[data-thema="aambeeld"] .pagina__tekst a {
+  overflow-wrap: anywhere;
+}
+
+/* Op de telefoon mag de eerste kolom ook over twee regels, anders blijft er
+   voor de tweede kolom te weinig ruimte over */
+@media (max-width: 600px) {
+  [data-thema="aambeeld"] .pagina__tekst td:first-child:nth-last-child(2) {
+    white-space: normal;
+  }
 }
 
 /* Home: kleuren per blok */
