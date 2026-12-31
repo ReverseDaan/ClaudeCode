@@ -25,6 +25,13 @@
   --band-tekst: #ffffff;
   --voet: #455543;
   --voet-tekst: #ffffff;
+  --font-tekst: var(--font-kop); /* alles in ons handschrift (story 054) */
+}
+
+/* Ons handschrift is nooit cursief */
+[data-thema="jasje"] em,
+[data-thema="jasje"] .volgt {
+  font-style: normal;
 }
 
 /* Home: kleuren per blok */

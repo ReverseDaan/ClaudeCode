@@ -28,6 +28,13 @@
 
   /* De band van drie kleuren: kastanje, krul en koper */
   --driekleur: linear-gradient(90deg, #422314 58.33%, #7e4f40 58.33% 83.33%, #a9522b 83.33%);
+  --font-tekst: var(--font-kop); /* alles in ons handschrift (story 054) */
+}
+
+/* Ons handschrift is nooit cursief */
+[data-thema="aambeeld"] em,
+[data-thema="aambeeld"] .volgt {
+  font-style: normal;
 }
 
 /* Home: kleuren per blok */

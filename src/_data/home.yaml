@@ -18,9 +18,11 @@ werkwijze:
   - "Als basisingrediënten voor jouw ervaring brengen we stilte, creativiteit, yoga en gezonde voeding samen op een mooie plek in de natuur."
   - "[Naam] werkt samen met kunstenaars en creatieve geesten die hun makerschap delen. Daarmee is geen retraite hetzelfde. Afhankelijk van de samenwerking, kunstvorm, plek en seizoen wordt het programma gesmeed."
 
-overtuiging: "We zijn ervan overtuigd dat wie zijn creatieve kracht omarmt, gegrond en levendig in de wereld staat!"
+# Een quote van een deelnemer, letterlijk en zonder naam, op het gekleurde vlak.
+# De aanhalingstekens zet de site erom (story 054).
+quoteAandacht: "Nieuwe vorm van aandacht of verdieping van aandacht, doorbraak in hoe mn gedachten werken (…)"
 
-# Eén quote van een deelnemer, zonder naam. De aanhalingstekens zet de site erom.
+# De quote onderaan, ook van een deelnemer en zonder naam. De aanhalingstekens zet de site erom.
 quote: "Wat ik mooi vond, was vooral dat het totaal niet ongemakkelijk voelde om niets te zeggen. Dat voelde heel vertrouwd."
 
 # De foto's, per blok. Elke stijl kiest in zijn eigen bestand
