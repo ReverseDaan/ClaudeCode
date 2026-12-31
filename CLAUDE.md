@@ -357,6 +357,7 @@ Extra stories (buiten het stappenplan):
 - [x] Story 050: vorige editie "Schilderen op de Veluwe" met quotes bij de foto's in een kader (veld `quote`), "Mede mogelijk gemaakt door" met losse links: ter review
 - [x] Story 051: "Kalender" heet "Retraites" (`/retraites/`), één knop "Bekijken", aanmelden op de pagina van de retraite met een meebewegend blok; Aanmelden, Veelgestelde vragen, Praktische informatie en "Verder kijken" weg; opgeruimd: ter review
 - [x] Story 052: vier nieuwe huisstijlen (Stijl 1 t/m 4: Jasje, Krullen, Aambeeld, Smidse), eigen lettertype, Home met de visie, "Contact" uit het menu, oude stijlen opgeruimd: ter review
+- [x] Story 053: "Snelle links" weg uit de voettekst: ter review
 - [ ] Story 021: retraites "in voorbereiding": in de wacht (nog niet tonen; Daan, 3 nov 2026)
 
 ## Menu

@@ -7,19 +7,6 @@
       <p>Retraites over vertragen, creëren en de reis naar binnen.</p>
     </div>
 
-    <nav aria-label="Snelle links">
-      <h2 class="site-footer__kop">Snelle links</h2>
-      <ul class="kale-lijst">
-        {% for item in site.menu %}
-          {% if item.url %}<li><a href="{{ item.url }}">{{ item.tekst }}</a></li>{% endif %}
-          {#- Subitems (bijv. van "Over ons") staan er gewoon onder -#}
-          {% for sub in item.sub | zichtbaar %}
-          <li><a href="{{ sub.url }}">{{ sub.tekst }}</a></li>
-          {% endfor %}
-        {% endfor %}
-      </ul>
-    </nav>
-
     <div>
       <h2 class="site-footer__kop">Contact</h2>
       <ul class="kale-lijst">

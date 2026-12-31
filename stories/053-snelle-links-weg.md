@@ -1,6 +1,6 @@
 # 053 — "Snelle links" weg uit de voettekst
 
-**Status:** Concept
+**Status:** Gebouwd — ter review (goedgekeurd door Daan op 31 dec 2026)
 **Bron:** Daan, 31 dec 2026
 **Geldt voor:** alle vier de stijlen
 **Afhankelijk van:** 052
@@ -34,8 +34,8 @@ De links onder "Snelle links" zijn dezelfde als in het menu, en het menu blijft 
 Geen.
 
 ## Definition of Done
-- [ ] Alle acceptatiecriteria gehaald en per criterium gerapporteerd
-- [ ] Alleen bestanden binnen de scope gewijzigd
-- [ ] Geen echte persoonsgegevens, prijzen of data die niet bevestigd zijn
-- [ ] Op mobiel en desktop gecontroleerd
-- [ ] Status bijgewerkt naar `Gebouwd — ter review`
+- [x] Alle acceptatiecriteria gehaald en per criterium gerapporteerd
+- [x] Alleen bestanden binnen de scope gewijzigd
+- [x] Geen echte persoonsgegevens, prijzen of data die niet bevestigd zijn
+- [x] Op mobiel en desktop gecontroleerd
+- [x] Status bijgewerkt naar `Gebouwd — ter review`
