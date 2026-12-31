@@ -1,99 +1,54 @@
 ---
 layout: layouts/base.njk
 ---
-{# Homepagina. De teksten staan in src/_data/home.yaml. #}
+{# Homepagina: onze visie (story 052). De teksten en foto's staan in
+   src/_data/home.yaml. De teksten en hun volgorde zijn in alle stijlen
+   gelijk. De foto's hebben data-vorm: elke stijl kiest in zijn eigen
+   bestand (src/css/stijlen/) welke hij toont en waar ze staan. #}
 
 {# Gegevens over de organisatie, voor zoekmachines #}
 <script type="application/ld+json">
 {{ site | organisatieGegevens | jsonLd | safe }}
 </script>
 
-{# 1. Hero: getekend landschap (per thema) met naam, slogan en knop.
-   Staat er een foto in src/images/ (home.yaml), dan toont de hero die.
-   Onderdelen met data-vorm horen bij de vormgeving: elke opzet kiest in
-   zijn stijlbestand welke hij toont (story 045). Al het andere is in alle
-   opzetten gelijk; de controle let daarop. #}
-<section class="hero">
-  {% if home.hero.afbeelding | afbeeldingBestaat %}
-  <img class="hero__foto" data-vorm src="/images/{{ home.hero.afbeelding }}"
-    {%- if home.hero.afbeeldingKlein | afbeeldingBestaat %} srcset="/images/{{ home.hero.afbeeldingKlein }} 1000w, /images/{{ home.hero.afbeelding }} 2000w" sizes="100vw"{% endif %}
-    alt="{{ home.hero.alt }}" fetchpriority="high">
-  {% endif %}
-  {% include "partials/landschap.njk" %}
-  <div class="container hero__inhoud">
-    {# De naam als tekening (wordt "geschreven", zie landschap.js); voor
-       schermlezers en zoekmachines staat de gewone tekst ernaast. #}
-    <h1 class="hero__titel">
-      <span class="sr-only">{{ site | naamHtml("begin") | safe }}</span>
-      <svg class="hero__naam" data-vorm aria-hidden="true" focusable="false"><text x="50%" y="1em" text-anchor="middle">{{ site | naam("begin") }}</text></svg>
-    </h1>
-    <svg class="hero__streek" data-vorm viewBox="0 0 300 20" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path pathLength="1" d="M6 13c40-6 80-9 124-8 50 1 96 5 164-3"/></svg>
-    {#- Dezelfde naam als gewone tekst, voor de opzetten met een band -#}
-    <p class="hero__naamkop" data-vorm aria-hidden="true">{{ site | naam("begin") }}</p>
-    <p class="hero__slogan">{{ home.hero.slogan }}</p>
-    <a class="knop" href="/retraites/">{{ home.hero.knop }}</a>
-  </div>
-  {#- loading="lazy": in een opzet zonder collage wordt hij niet opgehaald. -#}
-  {% if home.hero.collage | afbeeldingBestaat %}
-  <div class="hero__collage" data-vorm>
-    <img src="/images/{{ home.hero.collage }}"
-      {%- if home.hero.collageKlein | afbeeldingBestaat %} srcset="/images/{{ home.hero.collageKlein }} 600w, /images/{{ home.hero.collage }} 1080w" sizes="(min-width: 900px) 30rem, 100vw"{% endif %}
-      width="1080" height="1080" loading="lazy" alt="{{ home.hero.collageAlt }}">
-  </div>
-  {% endif %}
-  {% if home.hero.afbeelding | afbeeldingBestaat and home.hero.bijschrift %}
-  <p class="hero__bijschrift" data-vorm>{{ home.hero.bijschrift }}</p>
-  {% endif %}
+{# loading="lazy": foto's die een stijl niet toont, worden niet opgehaald #}
+{% macro fotos(lijst) %}
+{% for foto in lijst %}
+<img class="visie__foto visie__foto--{{ foto.code }}" data-vorm
+  src="/images/edities/2025-zomer/{{ foto.bestand }}.jpg"
+  srcset="/images/edities/2025-zomer/{{ foto.bestand }}-klein.jpg {{ foto.klein }}w, /images/edities/2025-zomer/{{ foto.bestand }}.jpg {{ foto.breed }}w"
+  sizes="(min-width: 1101px) 55vw, 100vw" loading="lazy" alt="{{ foto.alt }}">
+{% endfor %}
+{% endmacro %}
+{% set naam = site | naam("begin") %}
 
-</section>
+<div class="visie">
+  <section class="visie__blok visie__top">
+    <h1 class="visie__naam">{{ naam }}</h1>
+    {{ fotos(home.fotosPerBlok.top) }}
+  </section>
 
-{# 2. Even uit de drukte (home.yaml, intro) #}
-<section class="sectie" aria-labelledby="intro-kop">
-  <div class="container home-intro">
-    <h2 class="sectie__kop" id="intro-kop">{{ home.intro.kop }}</h2>
-    {% for alinea in home.intro.tekst %}<p>{{ alinea }}</p>{% endfor %}
-  </div>
-</section>
+  <section class="visie__blok visie__intro">
+    <p class="visie__groot">{{ home.opening | replace("[Naam]", naam) }}</p>
+    <div class="visie__tekst">
+      {% for alinea in home.visie %}<p>{{ alinea | replace("[Naam]", naam) }}</p>{% endfor %}
+    </div>
+    {{ fotos(home.fotosPerBlok.visie) }}
+  </section>
 
-{# 4. Eerstvolgende retraite: de eerste retraite met een datum in de toekomst #}
-{% set eerstvolgende = collections.komendeRetraites[0] %}
-<section class="sectie home-eerstvolgende-sectie" aria-labelledby="eerstvolgende-kop">
-  <div class="container">
-    <h2 class="sectie__kop" id="eerstvolgende-kop">{{ home.eerstvolgende.kop }}</h2>
-    {% if eerstvolgende %}
-      <div class="home-eerstvolgende">
-        {% set retraite = eerstvolgende %}
-        {% include "partials/retraite-kaart.njk" %}
-      </div>
-      <p class="home-eerstvolgende__meer"><a href="/retraites/">{{ home.eerstvolgende.alleLink }} →</a></p>
-    {% elif site.interesselijst.url %}
-      <p class="retraite-leeg">{{ home.eerstvolgende.leeg }}</p>
-      {% include "partials/interesselijst.njk" %}
-    {% else %}
-      <p class="retraite-leeg">{{ home.eerstvolgende.leeg }} <a href="/contact/">{{ home.eerstvolgende.leegLink }}</a>.</p>
-    {% endif %}
-  </div>
-</section>
+  <section class="visie__blok visie__werkwijze">
+    <div class="visie__tekst">
+      {% for alinea in home.werkwijze %}<p>{{ alinea | replace("[Naam]", naam) }}</p>{% endfor %}
+    </div>
+    {{ fotos(home.fotosPerBlok.werkwijze) }}
+  </section>
 
-{% include "partials/penseelstreek.njk" %}
+  <section class="visie__blok visie__overtuiging">
+    <p class="visie__groot">{{ home.overtuiging }}</p>
+  </section>
 
-{# 5. Ervaringen van deelnemers (src/_data/ervaringen.yaml) #}
-{% if ervaringen and ervaringen.length %}
-<section class="sectie" aria-labelledby="ervaringen-kop">
-  <div class="container">
-    <h2 class="sectie__kop" id="ervaringen-kop">{{ home.ervaringen.kop }}</h2>
-    {% include "partials/ervaringen.njk" %}
-  </div>
-</section>
-{% endif %}
-
-{# 6. Houd me op de hoogte (alleen als de link in site.yaml staat; staat hij
-   al bij "Eerstvolgende retraite" omdat er niets gepland is, dan niet nog eens) #}
-{% if site.interesselijst.url and eerstvolgende %}
-<section class="sectie sectie--compact">
-  <div class="container">
-    {% include "partials/interesselijst.njk" %}
-  </div>
-</section>
-{% endif %}
-
+  <section class="visie__blok visie__quote">
+    <blockquote>“{{ home.quote }}”</blockquote>
+    {{ fotos(home.fotosPerBlok.quote) }}
+  </section>
+</div>

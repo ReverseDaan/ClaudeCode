@@ -33,6 +33,6 @@ jobs:
       - name: Controle
         run: node lib/controle.js _site /ClaudeCode/
 
-      # Verschillen de opzetten alleen in vormgeving? (story 045)
+      # Verschillen de stijlen alleen in vormgeving? (story 045)
       - name: Stijlcontrole
         run: node lib/stijlcontrole.js _site /ClaudeCode/

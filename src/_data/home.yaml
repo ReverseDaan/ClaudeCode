@@ -1,48 +1,93 @@
 # ------------------------------------------------------------------
-# Teksten van de homepagina, per blok van boven naar beneden.
-# Pas de tekst tussen de aanhalingstekens aan; laat de namen
-# vóór de dubbele punt (zoals "slogan:") staan.
+# Teksten en foto's van de homepagina, van boven naar beneden (story 052).
+# Home vertelt onze visie en verkoopt niets: geen data, prijzen of knoppen.
+# Pas de tekst tussen de aanhalingstekens aan; laat de namen vóór de
+# dubbele punt staan. De teksten zijn in alle stijlen gelijk.
+# Waar "[Naam]" staat, vult de site de naam uit site.yaml in.
 # ------------------------------------------------------------------
 
-hero:
-  # Korte zin onder de naam, bovenaan de pagina.
-  slogan: "Waar stilte, natuur en verbinding samenkomen tot een groter geheel"
-  knop: "Bekijk de retraites"
-  # Foto voor de achtergrond: de bestandsnaam in src/images/.
-  # Zolang het bestand er niet is, zie je het getekende landschap.
-  afbeelding: "hero-retraite-2025.jpg"
-  # Kleinere versie (1000 px breed) voor telefoons. Mag leeg blijven.
-  afbeeldingKlein: "hero-retraite-2025-klein.jpg"
-  # Korte beschrijving van de foto voor wie hem niet kan zien.
-  alt: "Een geschilderd portret op een houten ezel in een ruimte met daglicht; op de achtergrond staan meer ezels met schilderijen."
-  # Klein bijschrift onderin de foto. Leeg laten voor geen bijschrift.
-  bijschrift: "Werk uit de retraite van 2025"
+# De grote zin direct onder de foto's
+opening: "[Naam] organiseert retraites in Nederland voor iedereen die zich even wil onttrekken aan de waan van de dag."
 
-  # De fotocollage: bestandsnaam in src/images/, een kleinere versie (600 px)
-  # voor telefoons, en een korte beschrijving voor wie hem niet kan zien.
-  # Of je de collage of de grote foto ziet, hangt af van de opzet (stijl).
-  collage: "collage-editie-1.jpg"
-  collageKlein: "collage-editie-1-klein.jpg"
-  collageAlt: "Vijf foto's uit de retraite van 2025: een maaltijd aan een lange tafel in het bos, een ontbijt met een handgeschreven kaartje, geschilderde portretten op ezels, kaartjes met woorden van deelnemers, en twee mensen die samen een handpan bespelen."
+# Elke regel met een streepje is een alinea
+visie:
+  - "Wij creëren ervaringsplekken die uitnodigen om te vertragen, uit te zoomen, te verdiepen, te experimenteren en te verbinden."
+  - "Het maakt niet uit wat jouw reden is om deel te nemen, of je nou met levensvraagstukken zit of gewoon lekker wil onthaasten."
 
-ervaringen:
-  # Kop boven de ervaringen van deelnemers. De quotes zelf staan in
-  # src/_data/ervaringen.yaml.
-  kop: "Wat deelnemers zeggen"
+werkwijze:
+  - "Als basisingrediënten voor jouw ervaring brengen we stilte, creativiteit, yoga en gezonde voeding samen op een mooie plek in de natuur."
+  - "[Naam] werkt samen met kunstenaars en creatieve geesten die hun makerschap delen. Daarmee is geen retraite hetzelfde. Afhankelijk van de samenwerking, kunstvorm, plek en seizoen wordt het programma gesmeed."
 
-intro:
-  # Het blok "Even uit de drukte" direct onder het landschap.
-  # Elke regel met een streepje in "tekst" is een alinea.
-  kop: "Even uit de drukte"
-  tekst:
-    - "Een paar dagen weg uit de drukte, in de natuur. Je maakt iets met je handen, mediteert en wandelt, en gebruikt wat je maakt om rustig naar binnen te kijken."
-    - "Je hoeft niet te kunnen tekenen: het gaat om wat het maken met je doet, niet om het resultaat."
+overtuiging: "We zijn ervan overtuigd dat wie zijn creatieve kracht omarmt, gegrond en levendig in de wereld staat!"
 
-eerstvolgende:
-  # Blok met de eerstvolgende retraite. Welke dat is, bepaalt de site zelf:
-  # de eerste retraite in de toekomst.
-  kop: "Eerstvolgende retraite"
-  leeg: "Er staat op dit moment geen nieuwe retraite gepland."
-  leegLink: "Laat het ons weten als je bericht wilt"
-  # Link onder de kaart
-  alleLink: "Alle retraites"
+# Eén quote van een deelnemer, zonder naam. De aanhalingstekens zet de site erom.
+quote: "Wat ik mooi vond, was vooral dat het totaal niet ongemakkelijk voelde om niets te zeggen. Dat voelde heel vertrouwd."
+
+# De foto's, per blok. Elke stijl kiest in zijn eigen bestand
+# (src/css/stijlen/) welke hij laat zien. Per foto:
+#  - code:    korte naam, gebruikt in de stijlbestanden
+#  - bestand: naam in src/images/edities/2025-zomer/, zonder .jpg. Er hoort
+#             een kleine versie bij die eindigt op -klein.jpg.
+#  - breed / klein: de breedte in pixels van de grote en de kleine versie
+#  - alt:     beschrijving voor wie de foto niet kan zien
+fotos:
+  - &ezel
+    code: "ezel"
+    bestand: "aan-de-ezel"
+    breed: 1300
+    klein: 650
+    alt: "Een deelnemer met rode krullen schildert lachend aan een ezel in het bos"
+  - &koffie
+    code: "koffie"
+    bestand: "lachend-met-koffie"
+    breed: 1000
+    klein: 500
+    alt: "Een lachende vrouw met een dikke sjaal en een mok"
+  - &ontbijt
+    code: "ontbijt"
+    bestand: "ontbijt"
+    breed: 1400
+    klein: 700
+    alt: "Kommen yoghurt met noten en een handgeschreven kaartje"
+  - &bank
+    code: "bank"
+    bestand: "samen-op-de-bank"
+    breed: 1300
+    klein: 650
+    alt: "Twee mannen zitten naast elkaar op een houten bank"
+  - &lunch
+    code: "lunch"
+    bestand: "lunch"
+    breed: 1400
+    klein: 700
+    alt: "Deelnemers aan een lange tafel in het bos"
+  - &handpan
+    code: "handpan"
+    bestand: "handpan"
+    breed: 1008
+    klein: 504
+    alt: "Twee mannen in het gras met een handpan"
+  - &vijver
+    code: "vijver"
+    bestand: "schilderen-buiten"
+    breed: 1100
+    klein: 550
+    alt: "Twee mensen schilderen samen bij een vijver"
+  - &portretten
+    code: "portretten"
+    bestand: "portretten"
+    breed: 1400
+    klein: 700
+    alt: "Geschilderde portretten op ezels in een schuur"
+  - &bos
+    code: "bos"
+    bestand: "schilderen-bos"
+    breed: 1000
+    klein: 500
+    alt: "Een deelnemer mengt verf bij een ezel tussen de bomen"
+
+fotosPerBlok:
+  top: [*ezel, *koffie, *ontbijt, *bank, *lunch, *handpan]
+  visie: [*ezel, *handpan, *koffie, *vijver, *portretten, *bos]
+  werkwijze: [*bank, *handpan, *portretten]
+  quote: [*bos]

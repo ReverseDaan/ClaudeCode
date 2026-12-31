@@ -1,0 +1,142 @@
+/* ==================================================================
+   Stijl 1: Jasje, linnen groen met kastanje en koper
+
+   Alleen vormgeving. Elke regel begint met [data-thema="jasje"], zodat
+   hij de andere stijlen niet raakt. Geen teksten, en geen onderdelen
+   verbergen of verplaatsen: dat ziet de controle (lib/stijlcontrole.js).
+   Alleen onderdelen met data-vorm in de HTML (de foto's op Home) mag een
+   stijl aan- of uitzetten. De gedeelde basis staat in ../style.css.
+   ================================================================== */
+
+[data-thema="jasje"] {
+  --kleur-mos: #455543;          /* linnen jasje: links en accenten */
+  --kleur-mos-donker: #422314;
+  --kleur-zand: #e9ebec;         /* schildersdoek: de achtergrond */
+  --kleur-zand-donker: #d6dadc;
+  --kleur-bruin: #422314;        /* kastanje: tekst */
+  --kleur-bruin-zacht: #63483a;
+  --kleur-oker: #a9522b;         /* koper: accent */
+  --knop: #a9522b;
+  --knop-hover: #8c4122;
+  --knop-tekst: #ffffff;
+  --balk: #422314;
+  --balk-tekst: #ffffff;
+  --band: #455543;
+  --band-tekst: #ffffff;
+  --voet: #455543;
+  --voet-tekst: #ffffff;
+}
+
+/* Home: kleuren per blok */
+[data-thema="jasje"] .visie__top {
+  background: #455543;
+  color: #fff;
+}
+
+[data-thema="jasje"] .visie__werkwijze {
+  background: #37434d;
+  color: #fff;
+}
+
+[data-thema="jasje"] .visie__overtuiging {
+  background: #a9522b;
+  color: #fff;
+}
+
+[data-thema="jasje"] .visie__quote {
+  background: #422314;
+  color: #fff;
+}
+
+/* Home: foto's */
+[data-thema="jasje"] .visie__top .visie__foto--ezel,
+[data-thema="jasje"] .visie__intro .visie__foto--vijver,
+[data-thema="jasje"] .visie__werkwijze .visie__foto--bank {
+  display: block;
+}
+
+[data-thema="jasje"] .visie__top .visie__foto--ezel {
+  aspect-ratio: 1;
+  object-position: 66% 50%;
+}
+
+[data-thema="jasje"] .visie__intro .visie__foto--vijver {
+  object-position: 45% 50%;
+}
+
+[data-thema="jasje"] .visie__werkwijze .visie__foto--bank {
+  object-position: 50% 40%;
+}
+
+/* Telefoon: foto's tot aan de rand, boven de tekst */
+@media (max-width: 1100px) {
+  [data-thema="jasje"] .visie__intro,
+  [data-thema="jasje"] .visie__werkwijze {
+    padding-top: 0;
+  }
+
+  [data-thema="jasje"] .visie__intro .visie__foto,
+  [data-thema="jasje"] .visie__werkwijze .visie__foto {
+    order: -1;
+    width: 100cqw;
+    margin-inline: calc(-1 * var(--rand));
+  }
+
+  [data-thema="jasje"] .visie__intro .visie__foto {
+    border-top: 14px solid #a9522b;
+  }
+}
+
+/* Laptop */
+@media (min-width: 1101px) {
+  [data-thema="jasje"] .visie__top {
+    display: grid;
+    grid-template-columns: minmax(0, calc(50% - 3.1rem)) minmax(0, 1fr);
+    grid-template-rows: 42.5rem;
+  }
+
+  [data-thema="jasje"] .visie__naam {
+    align-self: end;
+    padding: 0 0 3.5rem var(--rand);
+    font-size: min(8.7cqw, 7rem);
+  }
+
+  [data-thema="jasje"] .visie__intro {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    grid-template-rows: auto 1fr;
+    column-gap: 4.5rem;
+  }
+
+  [data-thema="jasje"] .visie__intro .visie__groot {
+    font-size: min(3.5cqw, 2.8rem);
+  }
+
+  [data-thema="jasje"] .visie__intro .visie__foto {
+    grid-area: 1 / 2 / 3 / 3;
+    /* zo hoog als de tekst ernaast */
+    height: 0;
+    min-height: 100%;
+  }
+
+  [data-thema="jasje"] .visie__werkwijze {
+    display: grid;
+    grid-template-columns: minmax(0, calc(50% + 3.1rem)) minmax(0, 1fr);
+    grid-template-rows: minmax(30rem, auto);
+    gap: 0;
+    padding: 0;
+  }
+
+  [data-thema="jasje"] .visie__werkwijze .visie__foto {
+    grid-area: 1 / 1;
+    /* zo hoog als de tekst ernaast */
+    height: 0;
+    min-height: 100%;
+  }
+
+  [data-thema="jasje"] .visie__werkwijze .visie__tekst {
+    grid-area: 1 / 2;
+    align-self: center;
+    padding: 3rem var(--rand) 3rem 3.5rem;
+  }
+}

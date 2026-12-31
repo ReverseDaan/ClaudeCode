@@ -23,21 +23,14 @@ export default function (eleventyConfig) {
   eleventyConfig.addPassthroughCopy("src/favicon.png");
   eleventyConfig.addPassthroughCopy("src/apple-touch-icon.png");
 
-  // Lettertypes: alleen de bestanden die de site gebruikt, uit de
-  // npm-pakketten van Fontsource. Komen op de site in /fonts/.
+  // Lettertypes: ons eigen handschrift uit src/fonts/, en van Alegreya Sans
+  // alleen de bestanden die de site gebruikt (npm-pakket van Fontsource).
+  eleventyConfig.addPassthroughCopy("src/fonts");
+  const alegreya = "node_modules/@fontsource/alegreya-sans/files/";
   eleventyConfig.addPassthroughCopy({
-    "node_modules/@fontsource/cormorant-garamond/files/cormorant-garamond-latin-500-normal.woff2": "fonts/cormorant-garamond-latin-500-normal.woff2",
-    "node_modules/@fontsource/cormorant-garamond/files/cormorant-garamond-latin-600-normal.woff2": "fonts/cormorant-garamond-latin-600-normal.woff2",
-    "node_modules/@fontsource/cormorant-garamond/files/cormorant-garamond-latin-500-italic.woff2": "fonts/cormorant-garamond-latin-500-italic.woff2",
-    "node_modules/@fontsource/source-sans-3/files/source-sans-3-latin-400-normal.woff2": "fonts/source-sans-3-latin-400-normal.woff2",
-    "node_modules/@fontsource/source-sans-3/files/source-sans-3-latin-600-normal.woff2": "fonts/source-sans-3-latin-600-normal.woff2",
-    "node_modules/@fontsource/fraunces/files/fraunces-latin-500-normal.woff2": "fonts/fraunces-latin-500-normal.woff2",
-    "node_modules/@fontsource/fraunces/files/fraunces-latin-600-normal.woff2": "fonts/fraunces-latin-600-normal.woff2",
-    "node_modules/@fontsource/fraunces/files/fraunces-latin-500-italic.woff2": "fonts/fraunces-latin-500-italic.woff2",
-    "node_modules/@fontsource/fraunces/files/fraunces-latin-600-italic.woff2": "fonts/fraunces-latin-600-italic.woff2",
-    "node_modules/@fontsource/nunito/files/nunito-latin-500-normal.woff2": "fonts/nunito-latin-500-normal.woff2",
-    "node_modules/@fontsource/nunito/files/nunito-latin-600-normal.woff2": "fonts/nunito-latin-600-normal.woff2",
-    "node_modules/@fontsource/nunito/files/nunito-latin-700-normal.woff2": "fonts/nunito-latin-700-normal.woff2",
+    [alegreya + "alegreya-sans-latin-400-normal.woff2"]: "fonts/alegreya-sans-latin-400-normal.woff2",
+    [alegreya + "alegreya-sans-latin-400-italic.woff2"]: "fonts/alegreya-sans-latin-400-italic.woff2",
+    [alegreya + "alegreya-sans-latin-700-normal.woff2"]: "fonts/alegreya-sans-latin-700-normal.woff2",
   });
 
   // Zorgt dat links als "/css/style.css" ook werken als de site in een

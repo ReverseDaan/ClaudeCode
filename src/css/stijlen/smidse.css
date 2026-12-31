@@ -1,0 +1,113 @@
+/* ==================================================================
+   Stijl 4: Smidse, gloeiend rood met roet, as en bluswater
+
+   Alleen vormgeving. Elke regel begint met [data-thema="smidse"], zodat
+   hij de andere stijlen niet raakt. Geen teksten, en geen onderdelen
+   verbergen of verplaatsen: dat ziet de controle (lib/stijlcontrole.js).
+   Alleen onderdelen met data-vorm in de HTML (de foto's op Home) mag een
+   stijl aan- of uitzetten. De gedeelde basis staat in ../style.css.
+   ================================================================== */
+
+[data-thema="smidse"] {
+  --kleur-mos: #1f506e;          /* donker bluswater: links en accenten */
+  --kleur-mos-donker: #2a201c;
+  --kleur-zand: #d9cec5;         /* as: de achtergrond */
+  --kleur-zand-donker: #c6b8ac;
+  --kleur-bruin: #2a201c;        /* roet: tekst */
+  --kleur-bruin-zacht: #513f36;
+  --kleur-oker: #b43e17;         /* gloeiend ijzer: accent */
+  --knop: #a9d6ea;               /* bluswater */
+  --knop-hover: #c4e4f1;
+  --knop-tekst: #2a201c;
+  --balk: #2a201c;
+  --balk-tekst: #ffffff;
+  --band: #b43e17;
+  --band-tekst: #ffffff;
+  --voet: #d9cec5;
+  --voet-tekst: #2a201c;
+}
+
+/* Home: kleuren per blok */
+[data-thema="smidse"] .visie__top {
+  background: #b43e17;
+  color: #fff;
+}
+
+[data-thema="smidse"] .visie__werkwijze {
+  background: #2a201c;
+  color: #fff;
+}
+
+[data-thema="smidse"] .visie__quote {
+  background: #7d4a2b;
+  color: #fff;
+}
+
+/* Home: foto's */
+[data-thema="smidse"] .visie__top .visie__foto--handpan,
+[data-thema="smidse"] .visie__intro .visie__foto--bos {
+  display: block;
+}
+
+[data-thema="smidse"] .visie__foto--handpan { aspect-ratio: 1; object-position: 50% 28%; }
+[data-thema="smidse"] .visie__foto--bos { object-position: 55% 50%; }
+
+@media (max-width: 1100px) {
+  [data-thema="smidse"] .visie__intro .visie__foto {
+    order: -1;
+  }
+}
+
+/* Laptop */
+@media (min-width: 1101px) {
+  [data-thema="smidse"] .visie__top {
+    display: grid;
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    grid-template-rows: 40rem;
+  }
+
+  [data-thema="smidse"] .visie__naam {
+    align-self: end;
+    padding: 0 0 3.5rem var(--rand);
+    font-size: min(11cqw, 8.9rem);
+  }
+
+  [data-thema="smidse"] .visie__top .visie__foto {
+    aspect-ratio: auto;
+  }
+
+  [data-thema="smidse"] .visie__intro {
+    display: grid;
+    grid-template-columns: minmax(0, 7fr) minmax(0, 6fr);
+    grid-template-rows: auto 1fr;
+    column-gap: 4.5rem;
+  }
+
+  [data-thema="smidse"] .visie__intro .visie__groot {
+    grid-area: 1 / 2;
+    font-size: min(3.3cqw, 2.6rem);
+  }
+
+  [data-thema="smidse"] .visie__intro .visie__tekst {
+    grid-area: 2 / 2;
+  }
+
+  [data-thema="smidse"] .visie__intro .visie__foto {
+    grid-area: 1 / 1 / 3 / 2;
+    /* zo hoog als de tekst ernaast */
+    height: 0;
+    min-height: 100%;
+  }
+
+  /* Twee alinea's naast elkaar */
+  [data-thema="smidse"] .visie__werkwijze .visie__tekst {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    gap: 4.5rem;
+  }
+}
+
+/* De lichte voettekst krijgt een lijn, zodat hij los staat van de pagina */
+[data-thema="smidse"] .site-footer {
+  border-top: 1px solid var(--kleur-zand-donker);
+}

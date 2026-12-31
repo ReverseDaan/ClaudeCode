@@ -1,6 +1,6 @@
 # 052 — Drie nieuwe huisstijlen, eigen lettertype en nieuwe homepage
 
-**Status:** Concept
+**Status:** Gebouwd — ter review (goedgekeurd door Daan op 31 dec 2026, ook namens Vincent)
 **Bron:** Daan, 31 dec 2026, met `Stile-smederij_huisstijl.html` (Jasje, Krullen, Aambeeld), het artifact "Stilte-smederij Hand" en een afbeelding "Smidse"
 **Geldt voor:** alle vier de stijlen
 **Afhankelijk van:** 045 (gelijk vertrekpunt), 051
@@ -13,7 +13,7 @@ zodat **we samen kunnen kiezen welke stijl het wordt**.
 ## Scope
 **Wel:**
 1. **Namen:** Stijl 1, Stijl 2, Stijl 3 en Stijl 4. Het onderscheid tussen Daan en Vincent vervalt, ook in de werkafspraken in CLAUDE.md en README.
-2. **Stijl 1 = Jasje, Stijl 2 = Krullen, Stijl 3 = Aambeeld.** Ze vervangen Daan opzet 1, Daan opzet 2 en Vincent opzet 1, op alle pagina's: kleuren, letters, vlakken en knoppen. Stijl 4 is het huidige Vincent opzet 2, met de nieuwe inhoud en het nieuwe lettertype.
+2. **Stijl 1 = Jasje, Stijl 2 = Krullen, Stijl 3 = Aambeeld.** De vier vervangen alle oude opzetten, op alle pagina's: kleuren, letters, vlakken en knoppen. **Stijl 4 = Smidse**, naar de afbeelding: as, gloeiend rood, roet, eikenhout en blauw. Ook met de teksten uit de HTML, dus zonder slogan, knop en retraiteblok.
 3. **Homepage uit de HTML:** de naam, vijf tekstblokken en één quote, met de indeling en foto's per stijl. De huidige onderdelen van Home vervallen: de slogan, de knop "Bekijk de retraites", "Even uit de drukte", de eerstvolgende retraite en de vier quotes.
 4. **Stijl 2, collage bovenaan:** middenonder komt de foto van de twee mannen op het bankje, in plaats van de twee schilders bij de vijver.
 5. **Eigen lettertype** "Stilte-smederij Hand" in alle stijlen: naam, koppen, quotes en grote zinnen. Langere tekst staat in Alegreya Sans (uit de HTML), omdat handschrift klein en lang minder leesbaar is.
@@ -46,13 +46,15 @@ zodat **we samen kunnen kiezen welke stijl het wordt**.
 7. Foto's elk kleiner dan ca. 200 kB, met beschrijving; geen horizontaal scrollen op 320, 375 en 1280 px.
 8. Controle en stijlcontrole groen; niets ongebruikts meer in de repo.
 
-## Open vragen voor Daan
-1. **Afbeelding "Smidse":** is die bedoeld voor Stijl 4? Voorstel: nee, Stijl 4 blijft zoals in punt 2.
-2. **Taalfoutjes** in de tabel verbeteren?
+## Besluiten van Daan (31 dec 2026)
+1. Het blok met de eerstvolgende retraite komt niet terug op Home: Home vertelt de visie en verkoopt niets.
+2. De afbeelding "Smidse" is bedoeld voor Stijl 4.
+3. De taalfoutjes zijn verbeterd zoals in de tabel.
+4. Vincent is het eens met deze story.
 
 ## Definition of Done
-- [ ] Alle acceptatiecriteria gehaald en per criterium gerapporteerd
-- [ ] Alleen bestanden binnen de scope gewijzigd
-- [ ] Geen echte persoonsgegevens, prijzen of data die niet bevestigd zijn
-- [ ] Op mobiel en desktop gecontroleerd
-- [ ] Status bijgewerkt naar `Gebouwd — ter review`
+- [x] Alle acceptatiecriteria gehaald en per criterium gerapporteerd
+- [x] Alleen bestanden binnen de scope gewijzigd
+- [x] Geen echte persoonsgegevens, prijzen of data die niet bevestigd zijn
+- [x] Op mobiel en desktop gecontroleerd
+- [x] Status bijgewerkt naar `Gebouwd — ter review`

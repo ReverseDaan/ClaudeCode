@@ -55,31 +55,27 @@ Daan een user story expliciet heeft goedgekeurd.**
 
 Eén story tegelijk. Nooit meerdere stories in één keer bouwen.
 
-### Stijlen per persoon (Daan, 9 nov 2026, story 037; afgestemd met Vincent)
+### Stijlen (Daan, 31 dec 2026, story 052; afgestemd met Vincent)
 
-De stijlwisselaar heeft vier opzetten: **Daan opzet 1** (`bos`) en **Daan
-opzet 2** (`zand`) zijn van Daan, **Vincent opzet 1** (`penseel`) en
-**Vincent opzet 2** (`ochtend`) van Vincent.
+De stijlwisselaar heeft vier stijlen: **Stijl 1** (`jasje`), **Stijl 2**
+(`krullen`), **Stijl 3** (`aambeeld`) en **Stijl 4** (`smidse`). Ze zijn van
+Daan en Vincent samen; het onderscheid per persoon is vervallen.
 
-- Vraagt **Daan** om een wijziging aan de opmaak, dan komt die alleen in
-  Daan opzet 1 en 2; vraagt **Vincent** erom, dan alleen in Vincent opzet 1
-  en 2. Tenzij het verzoek expliciet iets anders zegt.
-- Elke opzet heeft een eigen bestand, `src/css/stijlen/<code>.css` (story
-  045). Elke regel daarin begint met `[data-thema="<code>"]`. `style.css` is
-  de gedeelde basis: die alleen wijzigen als het verzoek zegt dat het voor
-  alle stijlen is, of na een vraag.
-- **Een opzet verandert alleen de vormgeving** (Daan, 30 dec 2026). Teksten,
-  foto's, onderdelen, volgorde en menu zijn in alle opzetten gelijk. Maak dus
-  geen proeftekst of extra onderdeel voor één opzet: een voorstel voor andere
-  tekst geldt meteen voor alle vier, of wacht.
-- Uitzondering: onderdelen met `data-vorm` in de HTML (bovenaan Home: collage
-  of grote foto met bijschrift, penseelstreek). Die mag een opzet aan-
-  of uitzetten. Een nieuw `data-vorm` alleen na akkoord van Daan.
+- Noemt een verzoek een stijl, dan geldt het alleen voor die stijl. Is niet
+  duidelijk voor welke stijl een opmaakwijziging is: eerst vragen.
+- Elke stijl heeft een eigen bestand, `src/css/stijlen/<code>.css`. Elke regel
+  daarin begint met `[data-thema="<code>"]`. `style.css` is de gedeelde basis:
+  die alleen wijzigen als het verzoek zegt dat het voor alle stijlen is, of na
+  een vraag.
+- **Een stijl verandert alleen de vormgeving.** Teksten, volgorde en menu zijn
+  in alle stijlen gelijk. Een voorstel voor andere tekst geldt meteen voor alle
+  vier, of wacht.
+- Op **Home** mogen foto's, kleurvlakken en indeling per stijl verschillen. De
+  foto's hebben `data-vorm` in de HTML; elke stijl zet de zijne aan. Een nieuw
+  `data-vorm` op een andere pagina alleen na akkoord van Daan.
 - `lib/stijlcontrole.js` bewaakt dit en maakt de workflow Controle rood.
-- Is niet duidelijk wie de vraag stelt, of kan een opmaakwijziging niet
-  zonder de gedeelde basis of de opzet van de ander te raken: eerst vragen.
 - Zet bij elke story bij "Bron" wie hem vraagt, en in de scope voor welke
-  opzetten hij geldt.
+  stijlen hij geldt.
 
 ## Besluiten (2 november 2026)
 
@@ -87,8 +83,9 @@ Daan heeft de pagina-opzet goedgekeurd (`docs/pagina-opzet.md`, story-overzicht
 US-01 t/m US-19). Daarin zijn deze punten besloten:
 
 - **Menu en pagina's** (Daan, 30 dec 2026, story 051): Home · Over ons (Even
-  kennismaken · Wat kun je verwachten) · Retraites · Contact. Dit gaat vóór het
-  siteplan. "Over ons" is zelf geen pagina, alleen de kop van het uitklapmenu
+  kennismaken · Wat kun je verwachten) · Retraites. "Contact" is uit het menu (Daan,
+  31 dec 2026, story 052); de contactpagina bestaat nog en het mailadres staat
+  onderaan elke pagina. Dit gaat vóór het siteplan. "Over ons" is zelf geen pagina, alleen de kop van het uitklapmenu
   (story 042). Adressen: `/over-ons/kennismaken/`, `/over-ons/aanbod/`,
   `/retraites/` en per retraite `/retraites/<naam>/`.
 - **Aanmelden** gaat vanaf de pagina van een retraite, met een blok dat in beeld
@@ -98,6 +95,9 @@ US-01 t/m US-19). Daarin zijn deze punten besloten:
 - **De stichting is verborgen** zolang er geen stichting is (Daan, 30 dec 2026,
   story 047): `tonen: false` in `stichting.yaml`. Dan is er geen pagina, geen
   link en geen KvK/RSIN/zetel op de site.
+- **Home vertelt de visie en verkoopt niets** (Daan, 31 dec 2026, story 052):
+  geen slogan, knop, eerstvolgende retraite, data of prijzen op Home. Voeg ze
+  niet opnieuw toe zonder vraag.
 - **Taal: eerst alles in het Nederlands**, maar zo opgezet dat Engels later onder
   `/en/` kan worden toegevoegd (aparte fase, US-19). Zet teksten daarom in data-
   of Markdown-bestanden en niet in templates.
@@ -148,20 +148,18 @@ en gebruik tot die tijd placeholders.
 
 ## Look & feel
 
-- Sfeer: rustig, natuurlijk en warm, met veel witruimte en het gevoel van vertragen.
-- Hoofdbeeld: een bosrijke omgeving.
-- Kleuren (als CSS-variabelen in `src/css/style.css`):
-  - mosgroen (primair)
-  - zand- en aardetinten (achtergronden en vlakken)
-  - donkerbruin voor tekst (geen puur zwart)
-  - zacht oker als accent voor knoppen
-- Typografie: een elegant schreeflettertype voor koppen en een rustig, goed
-  leesbaar sans-serif voor de lopende tekst.
-- Kunstaccenten: subtiele penseelstreek-achtige scheidingslijnen en
-  handgetekende accenten, zelf gemaakt in SVG/CSS (geen externe illustraties).
-- Foto's: tijdelijk placeholders. De eigen foto's komen later in `src/images/`.
-  Elke placeholder krijgt een duidelijke bestandsnaam (bijv. `hero-bos.jpg`)
-  en een zinnige `alt`-tekst.
+- Sfeer: rustig, natuurlijk en ambachtelijk, met veel witruimte en grote
+  kleurvlakken. Rechte hoeken.
+- Kleuren per stijl (als CSS-variabelen bovenin `src/css/stijlen/<code>.css`):
+  - Stijl 1 t/m 3: linnen jasje `#455543`, schildersdoek `#e9ebec`, koper
+    `#a9522b`, kastanje `#422314`, aambeeld `#37434d`, krul `#7e4f40`
+  - Stijl 4: as `#d9cec5`, gloeiend ijzer `#b43e17`, roet `#2a201c`, eikenhout
+    `#7d4a2b`, bluswater `#a9d6ea`
+- Typografie: ons eigen lettertype **Stilte-smederij Hand** (`src/fonts/`, naar
+  het handschrift van Daan) voor de naam, koppen, quotes en grote zinnen, vanaf
+  ongeveer 24 px en nooit cursief. **Alegreya Sans** voor de lopende tekst.
+- Foto's: de eigen foto's staan in `src/images/`, met een kleine versie
+  (`-klein.jpg`), elk onder ca. 200 kB en met een zinnige `alt`-tekst.
 - **Mobile first.** Op mobiel moet de site er minstens zo goed uitzien als
   op desktop.
 - Toegankelijk: voldoende contrast, zichtbare focus-stijlen, semantische
@@ -172,8 +170,8 @@ en gebruik tot die tijd placeholders.
 - **Eleventy (11ty)**: een static site generator op Node.js met
   Nunjucks-templates. De output is gewone HTML/CSS die overal gehost kan worden.
 - **Inhoud los van opmaak**:
-  - `src/_data/site.yaml`: naam, slogan, contactgegevens, social media, menu
-  - `src/_data/home.yaml`: teksten van de homepagina-secties
+  - `src/_data/site.yaml`: naam, contactgegevens, social media, menu
+  - `src/_data/home.yaml`: teksten en foto's van de homepagina
   - `src/_data/ervaringen.yaml`: quotes van deelnemers
   - `src/retraites/*.md`: één bestand per retraite, met de gegevens in
     front matter (titel, datum, locatie, prijs, plekken, aanmeldlink) en de
@@ -194,7 +192,7 @@ en gebruik tot die tijd placeholders.
 - Formulieren (interesselijst, aanmelden): via Google Forms (zie Besluiten).
   Er is geen eigen backend.
 - **Geen externe bronnen**: lettertypes, scripts en stijlen komen van de site
-  zelf (lettertypes via de npm-pakketten van Fontsource). De
+  zelf (eigen lettertype in `src/fonts/`, Alegreya Sans via Fontsource). De
   Content-Security-Policy in `base.njk` blokkeert al het andere; gebruik dus
   geen `style="…"`-attributen en geen inline `<script>` (alleen de
   speculation rules in `base.njk` en JSON-LD voor zoekmachines zijn toegestaan).
@@ -227,11 +225,11 @@ claudecode/
 ├── lib/
 │   ├── retraites.js        # controle en sortering van retraites (gebruikt in eleventy.config.js)
 │   ├── controle.js         # controle van de gebouwde site (workflow Controle)
-│   └── stijlcontrole.js    # verschillen de opzetten alleen in vormgeving? (workflow Controle)
+│   └── stijlcontrole.js    # verschillen de stijlen alleen in vormgeving? (workflow Controle)
 ├── .gitignore              # o.a. node_modules/ en _site/
 └── src/
     ├── _data/
-    │   ├── site.yaml       # naam, slogan, contact, social, menu
+    │   ├── site.yaml       # naam, contact, social, menu
     │   ├── home.yaml       # teksten homepagina
     │   ├── ervaringen.yaml # deelnemersquotes
     │   ├── personen.yaml   # begeleiders en bestuursleden
@@ -256,23 +254,20 @@ claudecode/
     │       ├── aanbod-individueel.njk # los aanbod uit aanbod.yaml (Even kennismaken)
     │       ├── vorige-edities.njk  # vorige edities uit edities.yaml (Retraites)
     │       ├── aanmeldstappen.njk  # de drie stappen van het aanmelden
-    │       ├── landschap.njk       # getekend landschap achter de hero (per stijl)
-    │       ├── overgang-penseel.njk # het penseel bij een overgang (Penseel & papier)
-    │       ├── penseelstreek.njk   # SVG-scheidingslijn
-    │       └── stijlwisselaar.njk  # tijdelijke knop om de vier opzetten te vergelijken
+    │       └── stijlwisselaar.njk  # tijdelijke knop om de vier stijlen te vergelijken
     ├── retraites/
     │   ├── retraites.json  # standaardinstellingen voor alle retraites (tag, geen eigen pagina)
     │   └── 2027-04-voorjaar.md     # de voorjaarsretraite 2027
     ├── css/
     │   ├── fonts.css       # lettertypes (eigen site, geen Google)
-    │   ├── style.css       # gedeelde basis voor alle opzetten
-    │   └── stijlen/        # per opzet één bestand: bos, zand, penseel, ochtend
+    │   ├── style.css       # gedeelde basis voor alle stijlen
+    │   └── stijlen/        # per stijl één bestand: jasje, krullen, aambeeld, smidse
+    ├── fonts/          # ons eigen lettertype, Stilte-smederij Hand
     ├── js/
-    │   ├── vooraf.js       # draait in de <head>: js-class en onthouden thema
-    │   ├── landschap.js    # Home: naam schrijven en diepte (stijl 3)
+    │   ├── vooraf.js       # draait in de <head>: js-class en onthouden stijl
     │   ├── menu.js
     │   └── stijlwisselaar.js
-    ├── images/             # eigen foto's: deelkaart.jpg (+ bron .svg), hero-retraite-2025.jpg (+ -klein), collage-editie-1.jpg (+ -klein), persoon-daan-2.jpg; edities/ voor de foto's per vorige editie
+    ├── images/             # eigen foto's: deelkaart.jpg (+ bron .svg), persoon-daan-2.jpg; edities/ voor de foto's per vorige editie
     ├── index.njk           # Home
     ├── over-ons/
     │   ├── kennismaken.md  # Even kennismaken (wie we zijn, waarom, hoe we werken)
@@ -361,10 +356,11 @@ Extra stories (buiten het stappenplan):
 - [x] Story 049: links `[tekst](https://adres)` in aanbod, bio's, antwoorden en edities (filter `metLinks`); Daans aanbod "Live meditaties": ter review
 - [x] Story 050: vorige editie "Schilderen op de Veluwe" met quotes bij de foto's in een kader (veld `quote`), "Mede mogelijk gemaakt door" met losse links: ter review
 - [x] Story 051: "Kalender" heet "Retraites" (`/retraites/`), één knop "Bekijken", aanmelden op de pagina van de retraite met een meebewegend blok; Aanmelden, Veelgestelde vragen, Praktische informatie en "Verder kijken" weg; opgeruimd: ter review
+- [x] Story 052: vier nieuwe huisstijlen (Stijl 1 t/m 4: Jasje, Krullen, Aambeeld, Smidse), eigen lettertype, Home met de visie, "Contact" uit het menu, oude stijlen opgeruimd: ter review
 - [ ] Story 021: retraites "in voorbereiding": in de wacht (nog niet tonen; Daan, 3 nov 2026)
 
 ## Menu
 
-Home · Over ons (Even kennismaken · Wat kun je verwachten) · Retraites · Contact
+Home · Over ons (Even kennismaken · Wat kun je verwachten) · Retraites
 
 "Over de stichting" komt terug onder Over ons zodra er een stichting is.
